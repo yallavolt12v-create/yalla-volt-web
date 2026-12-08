@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يلا فولت | Yalla Volt - توصيل وتركيب بطاريات السيارات في قطر</title>
+  <meta name="description" content="خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد. فحص مجاني للبطارية والدينامو في موقعك." />
+  <meta name="theme-color" content="#09173C" />
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#09173C',
+              light: '#102357',
+              lighter: '#193275',
+            },
+            electric: {
+              DEFAULT: '#00D2FF',
+              hover: '#22D3EE',
+            },
+            coral: {
+              DEFAULT: '#FF4B4B',
+              hover: '#F43F5E',
+            },
+            whatsapp: {
+              DEFAULT: '#25D366',
+              hover: '#1EBE5D',
+            },
+          },
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: #09173C;
+      color: #FFFFFF;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.16) 0%, rgba(255, 75, 75, 0.06) 35%, rgba(9, 23, 60, 0) 65%);
+    }
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-navy text-white antialiased selection:bg-electric selection:text-navy">
+
+  <!-- 1. Top Navbar -->
+  <header class="sticky top-0 z-40 border-b border-[#22D3EE]/20 bg-navy/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group min-w-0">
+        <img
+          id="navbar-mascot-logo"
+          alt="شعار يلا فولت"
+          class="h-12 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
+        />
+        <div class="flex flex-col leading-tight min-w-0">
+          <span data-i18n-html="nav_brand" class="text-base font-extrabold tracking-wide text-white sm:text-lg truncate">
+            يلا فولت <span class="text-coral">|</span> Yalla Volt
+          </span>
+          <span data-i18n="nav_subtitle" class="text-[11px] font-medium text-slate-300 hidden sm:block">
+            خدمة بطاريات السيارات المتنقلة - قطر
+          </span>
+        </div>
+      </a>
+
+      <!-- Language Toggle + Compact WhatsApp CTA -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <button
+          id="lang-toggle"
+          type="button"
+          onclick="toggleLanguage()"
+          aria-label="Switch Language"
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/40 bg-navy-light px-3 py-1.5 text-xs font-extrabold text-electric transition-all hover:border-electric hover:bg-electric/10 active:scale-95 sm:px-3.5 sm:py-2 sm:text-sm"
+        >
+          <i data-lucide="globe" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+          <span id="lang-toggle-label">EN</span>
+        </button>
+
+        <a
+          data-wa-link
+          href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-whatsapp/20 transition-all hover:bg-whatsapp-hover active:scale-95 sm:px-4 sm:py-2.5 sm:text-sm"
+        >
+          <i data-lucide="message-circle" class="h-4 w-4"></i>
+          <span data-i18n="nav_wa">اطلب عبر واتساب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section class="hero-glow relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Hero Text & CTAs -->
+          <div class="text-center lg:col-span-7 rtl:lg:text-right ltr:lg:text-left">
+            <!-- Status Badge -->
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-electric/10 px-4 py-1.5 text-xs font-bold text-electric sm:text-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral"></span>
+              </span>
+              <span data-i18n="hero_badge">فنيونا جاهزون للانطلاق الآن في جميع مناطق قطر</span>
+            </div>
+
+            <h1 class="text-3xl font-black leading-snug text-white sm:text-4xl lg:text-5xl lg:leading-tight">
+              <span data-i18n="hero_h1_line1">بطارية سيارتك تعطلت في قطر؟</span>
+              <span data-i18n="hero_h1_line2" class="mt-1 block text-electric">نوصلك ونركبها بمكانك!</span>
+            </h1>
+
+            <p data-i18n="hero_sub" class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+              خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:justify-center lg:justify-start">
+              <!-- Primary CTA: WhatsApp -->
+              <a
+                data-wa-link
+                href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-3 rounded-2xl bg-whatsapp px-7 py-4 text-lg font-extrabold text-white shadow-xl shadow-whatsapp/25 transition-all hover:-translate-y-0.5 hover:bg-whatsapp-hover active:scale-95"
+              >
+                <i data-lucide="message-circle" class="h-6 w-6"></i>
+                <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
+              </a>
+
+              <!-- Secondary CTA: Direct Call -->
+              <a
+                href="tel:+97470032233"
+                class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-[#22D3EE]/40 bg-navy-light/90 px-7 py-4 text-lg font-bold text-white transition-all hover:-translate-y-0.5 hover:border-electric hover:bg-navy-light active:scale-95"
+              >
+                <i data-lucide="phone-call" class="h-5 w-5 text-coral"></i>
+                <span data-i18n="cta_call">اتصال مباشر</span>
+              </a>
+            </div>
+
+            <!-- Quick Trust Indicators -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-semibold text-slate-300 lg:justify-start">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="h-4 w-4 text-electric"></i>
+                <span data-i18n="trust_1">وصول سريع لموقعك</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="h-4 w-4 text-electric"></i>
+                <span data-i18n="trust_2">فحص مجاني للدينامو</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield-check" class="h-4 w-4 text-electric"></i>
+                <span data-i18n="trust_3">ضمان معتمد وفاتورة رسمية</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Brand Visual -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <!-- Ambient Cyan Glow -->
+              <div class="pointer-events-none absolute inset-x-8 top-4 h-36 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+              <div class="relative flex items-center justify-center py-2">
+                <img
+                  id="hero-mascot-banner"
+                  alt="شعار يلا فولت لخدمة البطاريات المتنقلة في قطر"
+                  class="animate-float h-auto w-full object-contain opacity-0 transition-opacity duration-300"
+                />
+              </div>
+
+              <!-- Quick Emergency Info Strip -->
+              <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+                <div class="rounded-xl bg-navy-light/70 p-2.5 border border-[#22D3EE]/20">
+                  <div data-i18n="stat_1_val" class="text-base font-extrabold text-electric sm:text-lg">100%</div>
+                  <div data-i18n="stat_1_lbl" class="text-[11px] font-medium text-slate-300">بطاريات أصلية</div>
+                </div>
+                <div class="rounded-xl bg-navy-light/70 p-2.5 border border-[#22D3EE]/20">
+                  <div data-i18n="stat_2_val" class="text-base font-extrabold text-coral sm:text-lg">مجاني</div>
+                  <div data-i18n="stat_2_lbl" class="text-[11px] font-medium text-slate-300">فحص وتوصيل</div>
+                </div>
+                <div class="rounded-xl bg-navy-light/70 p-2.5 border border-[#22D3EE]/20">
+                  <div data-i18n="stat_3_val" class="text-base font-extrabold text-electric sm:text-lg">كل قطر</div>
+                  <div data-i18n="stat_3_lbl" class="text-[11px] font-medium text-slate-300">تغطية شاملة</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why Choose Yalla Volt -->
+    <section id="features" class="border-t border-[#22D3EE]/20 bg-navy-light/40 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="feat_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">مميزات الخدمة</span>
+          <h2 data-i18n="feat_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">ليش تختار يلا فولت؟</h2>
+          <p data-i18n="feat_sub" class="mt-3 text-sm text-slate-300 sm:text-base">
+            نوفّر لك تجربة سريعة، موثوقة، ومريحة بدون ما تحتاج سطحة أو تضيع وقتك في الورش.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1 -->
+          <div class="group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric/15 text-electric transition-colors group-hover:bg-electric group-hover:text-navy">
+              <i data-lucide="zap" class="h-6 w-6"></i>
+            </div>
+            <h3 data-i18n="feat_1_title" class="text-lg font-extrabold text-white">وصول سريع لموقعك</h3>
+            <p data-i18n="feat_1_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
+              نصلك أينما كنت في البيت، العمل، أو على الطريق.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-coral/15 text-coral transition-colors group-hover:bg-coral group-hover:text-white">
+              <i data-lucide="battery-charging" class="h-6 w-6"></i>
+            </div>
+            <h3 data-i18n="feat_2_title" class="text-lg font-extrabold text-white">بطاريات أصلية 100%</h3>
+            <p data-i18n="feat_2_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
+              متوفر لجميع أنواع السيارات (اليابانية، الكورية، الأمريكية، والأوروبية).
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric/15 text-electric transition-colors group-hover:bg-electric group-hover:text-navy">
+              <i data-lucide="activity" class="h-6 w-6"></i>
+            </div>
+            <h3 data-i18n="feat_3_title" class="text-lg font-extrabold text-white">فحص مجاني شامل</h3>
+            <p data-i18n="feat_3_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
+              فحص البطارية القديمة والدينامو قبل التركيب للتأكد من المشكلة.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-coral/15 text-coral transition-colors group-hover:bg-coral group-hover:text-white">
+              <i data-lucide="shield-check" class="h-6 w-6"></i>
+            </div>
+            <h3 data-i18n="feat_4_title" class="text-lg font-extrabold text-white">ضمان حقيقي</h3>
+            <p data-i18n="feat_4_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
+              ضمان شامل على البطارية مع فاتورة رسمية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section id="how-it-works" class="border-t border-[#22D3EE]/20 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="steps_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">بكل سهولة</span>
+          <h2 data-i18n="steps_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">كيف تطلب الخدمة في 3 خطوات؟</h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <!-- Step 1 -->
+          <div class="relative rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 sm:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
+                1
+              </span>
+              <i data-lucide="map-pin" class="h-6 w-6 text-coral"></i>
+            </div>
+            <h3 data-i18n="step_1_title" class="text-lg font-extrabold text-white">الخطوة 1</h3>
+            <p data-i18n="step_1_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+              اضغط على زر الواتساب وأرسل لنا موقعك (Location) ونوع سيارتك.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 sm:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
+                2
+              </span>
+              <i data-lucide="navigation" class="h-6 w-6 text-coral"></i>
+            </div>
+            <h3 data-i18n="step_2_title" class="text-lg font-extrabold text-white">الخطوة 2</h3>
+            <p data-i18n="step_2_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+              نحدد لك البطارية المناسبة والسعر فوراً ونرسل أقرب فني.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 sm:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
+                3
+              </span>
+              <i data-lucide="wrench" class="h-6 w-6 text-coral"></i>
+            </div>
+            <h3 data-i18n="step_3_title" class="text-lg font-extrabold text-white">الخطوة 3</h3>
+            <p data-i18n="step_3_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+              فحص وتركيب البطارية في مكانك خلال دقائق.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Coverage & Contact Section -->
+    <section id="coverage" class="border-t border-[#22D3EE]/20 bg-navy-light/40 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+
+          <!-- Coverage Areas -->
+          <div class="lg:col-span-7">
+            <span data-i18n="cov_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">نطاق الخدمة</span>
+            <h2 data-i18n="cov_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">مناطق التغطية والتواصل</h2>
+            <p data-i18n="cov_desc" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              فنيونا منتشرون في الدوحة وكافة المناطق الحيوية لنصلك بأسرع وقت ممكن أينما تعطلت سيارتك:
+            </p>
+
+            <!-- Area Pills -->
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_doha">الدوحة</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_sadd">السد</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_rayyan">الريان</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_wakrah">الوكرة</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_lusail">لوسيل</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_khor">الخور</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
+                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_ind">المنطقة الصناعية</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-xl border border-coral/40 bg-coral/15 px-3.5 py-2 text-sm font-bold text-coral">
+                <i data-lucide="compass" class="h-4 w-4"></i> <span data-i18n="area_all">وجميع مناطق قطر</span>
+              </span>
+            </div>
+
+            <!-- Working Hours Badge -->
+            <div class="mt-6 inline-flex items-center gap-2.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-4 py-2.5 text-sm font-bold text-slate-200">
+              <i data-lucide="clock" class="h-5 w-5 text-electric flex-shrink-0"></i>
+              <span data-i18n="hours_text">ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)</span>
+            </div>
+          </div>
+
+          <!-- Contact Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-[#22D3EE]/20 bg-navy-light p-6 shadow-2xl sm:p-8">
+              <h3 data-i18n="contact_title" class="text-xl font-black text-white sm:text-2xl">تحتاج بطارية الآن؟</h3>
+              <p data-i18n="contact_desc" class="mt-2 text-sm text-slate-300">
+                تواصل معنا مباشرة وسيتوجه إليك أقرب فني فوراً مع البطارية المناسبة لسيارتك.
+              </p>
+
+              <div class="mt-6 flex flex-col gap-3.5">
+                <a
+                  data-wa-link
+                  href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-whatsapp px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-whatsapp/25 transition-all hover:bg-whatsapp-hover active:scale-95"
+                >
+                  <i data-lucide="message-circle" class="h-5 w-5"></i>
+                  <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
+                </a>
+
+                <a
+                  href="tel:+97470032233"
+                  class="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-[#22D3EE]/25 bg-navy px-6 py-4 text-base font-bold text-white transition-all hover:border-electric hover:text-electric active:scale-95"
+                >
+                  <i data-lucide="phone" class="h-5 w-5 text-coral"></i>
+                  <span><span data-i18n="contact_call_label">اتصال مباشر:</span> <span dir="ltr" class="font-extrabold">+974 7003 2233</span></span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="border-t border-[#22D3EE]/20 bg-navy py-8 pb-24 sm:pb-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 rtl:sm:text-right ltr:sm:text-left">
+      <div class="flex items-center gap-2 text-sm font-bold text-white">
+        <i data-lucide="zap" class="h-4 w-4 text-coral fill-coral"></i>
+        <span data-i18n="footer_brand">يلا فولت - قطر</span>
+      </div>
+      <p data-i18n="footer_copy" class="text-xs text-slate-400 sm:text-sm">
+        © 2026 يلا فولت - قطر. جميع الحقوق محفوظة.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky Floating WhatsApp Button -->
+  <a
+    data-wa-link
+    href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل معنا عبر واتساب"
+    class="fixed bottom-5 rtl:left-5 ltr:right-5 z-50 flex items-center gap-2.5 rounded-full bg-whatsapp px-4 py-3.5 text-white shadow-2xl shadow-whatsapp/40 transition-transform hover:scale-105 active:scale-95 sm:px-5"
+  >
+    <span class="relative flex h-6 w-6 items-center justify-center">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40"></span>
+      <i data-lucide="message-circle" class="relative h-6 w-6"></i>
+    </span>
+    <span data-i18n="float_wa" class="text-sm font-extrabold">واتساب سريع</span>
+  </a>
+
+  <script>
+    const translations = {
+      ar: {
+        page_title: 'يلا فولت | Yalla Volt - توصيل وتركيب بطاريات السيارات في قطر',
+        nav_brand: 'يلا فولت <span class="text-coral">|</span> Yalla Volt',
+        nav_subtitle: 'خدمة بطاريات السيارات المتنقلة - قطر',
+        nav_wa: 'اطلب عبر واتساب',
+        lang_btn: 'EN',
+        hero_badge: 'فنيونا جاهزون للانطلاق الآن في جميع مناطق قطر',
+        hero_h1_line1: 'بطارية سيارتك تعطلت في قطر؟',
+        hero_h1_line2: 'نوصلك ونركبها بمكانك!',
+        hero_sub: 'خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.',
+        cta_wa: 'راسلنا على واتساب الآن',
+        cta_call: 'اتصال مباشر',
+        trust_1: 'وصول سريع لموقعك',
+        trust_2: 'فحص مجاني للدينامو',
+        trust_3: 'ضمان معتمد وفاتورة رسمية',
+        stat_1_val: '100%',
+        stat_1_lbl: 'بطاريات أصلية',
+        stat_2_val: 'مجاني',
+        stat_2_lbl: 'فحص وتوصيل',
+        stat_3_val: 'كل قطر',
+        stat_3_lbl: 'تغطية شاملة',
+        feat_eyebrow: 'مميزات الخدمة',
+        feat_title: 'ليش تختار يلا فولت؟',
+        feat_sub: 'نوفّر لك تجربة سريعة، موثوقة، ومريحة بدون ما تحتاج سطحة أو تضيع وقتك في الورش.',
+        feat_1_title: 'وصول سريع لموقعك',
+        feat_1_desc: 'نصلك أينما كنت في البيت، العمل، أو على الطريق.',
+        feat_2_title: 'بطاريات أصلية 100%',
+        feat_2_desc: 'متوفر لجميع أنواع السيارات (اليابانية، الكورية، الأمريكية، والأوروبية).',
+        feat_3_title: 'فحص مجاني شامل',
+        feat_3_desc: 'فحص البطارية القديمة والدينامو قبل التركيب للتأكد من المشكلة.',
+        feat_4_title: 'ضمان حقيقي',
+        feat_4_desc: 'ضمان شامل على البطارية مع فاتورة رسمية.',
+        steps_eyebrow: 'بكل سهولة',
+        steps_title: 'كيف تطلب الخدمة في 3 خطوات؟',
+        step_1_title: 'الخطوة 1',
+        step_1_desc: 'اضغط على زر الواتساب وأرسل لنا موقعك (Location) ونوع سيارتك.',
+        step_2_title: 'الخطوة 2',
+        step_2_desc: 'نحدد لك البطارية المناسبة والسعر فوراً ونرسل أقرب فني.',
+        step_3_title: 'الخطوة 3',
+        step_3_desc: 'فحص وتركيب البطارية في مكانك خلال دقائق.',
+        cov_eyebrow: 'نطاق الخدمة',
+        cov_title: 'مناطق التغطية والتواصل',
+        cov_desc: 'فنيونا منتشرون في الدوحة وكافة المناطق الحيوية لنصلك بأسرع وقت ممكن أينما تعطلت سيارتك:',
+        area_doha: 'الدوحة',
+        area_sadd: 'السد',
+        area_rayyan: 'الريان',
+        area_wakrah: 'الوكرة',
+        area_lusail: 'لوسيل',
+        area_khor: 'الخور',
+        area_ind: 'المنطقة الصناعية',
+        area_all: 'وجميع مناطق قطر',
+        hours_text: 'ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)',
+        contact_title: 'تحتاج بطارية الآن؟',
+        contact_desc: 'تواصل معنا مباشرة وسيتوجه إليك أقرب فني فوراً مع البطارية المناسبة لسيارتك.',
+        contact_call_label: 'اتصال مباشر:',
+        footer_brand: 'يلا فولت - قطر',
+        footer_copy: '© 2026 يلا فولت - قطر. جميع الحقوق محفوظة.',
+        float_wa: 'واتساب سريع',
+        wa_url: 'https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9'
+      },
+      en: {
+        page_title: 'Yalla Volt | يلا فولت - Mobile Car Battery Delivery & Installation in Qatar',
+        nav_brand: 'Yalla Volt <span class="text-coral">|</span> يلا فولت',
+        nav_subtitle: 'Mobile Car Battery Service - Qatar',
+        nav_wa: 'Order via WhatsApp',
+        lang_btn: 'عربي',
+        hero_badge: 'Technicians Ready to Dispatch Across All of Qatar',
+        hero_h1_line1: 'Car Battery Dead in Qatar?',
+        hero_h1_line2: 'We Come & Replace It On-Site!',
+        hero_sub: 'Fast mobile car battery delivery and on-site installation in Doha and all areas of Qatar with an official warranty.',
+        cta_wa: 'Message Us on WhatsApp Now',
+        cta_call: 'Direct Call',
+        trust_1: 'Fast Arrival to Your Location',
+        trust_2: 'Free Alternator Check',
+        trust_3: 'Official Warranty & Invoice',
+        stat_1_val: '100%',
+        stat_1_lbl: 'Original Batteries',
+        stat_2_val: 'FREE',
+        stat_2_lbl: 'Check & Delivery',
+        stat_3_val: 'All Qatar',
+        stat_3_lbl: 'Full Coverage',
+        feat_eyebrow: 'Service Benefits',
+        feat_title: 'Why Choose Yalla Volt?',
+        feat_sub: 'We deliver a fast, reliable, and hassle-free experience—no tow truck needed and no waiting at workshops.',
+        feat_1_title: 'Fast On-Site Arrival',
+        feat_1_desc: 'We reach you wherever you are—at home, work, or on the road.',
+        feat_2_title: '100% Original Batteries',
+        feat_2_desc: 'Available for all car makes (Japanese, Korean, American, and European).',
+        feat_3_title: 'Free Full Diagnostic',
+        feat_3_desc: 'Free testing of your old battery and alternator before installation.',
+        feat_4_title: 'Real Warranty',
+        feat_4_desc: 'Comprehensive battery warranty backed by an official invoice.',
+        steps_eyebrow: 'Simple Process',
+        steps_title: 'How It Works in 3 Easy Steps',
+        step_1_title: 'Step 1',
+        step_1_desc: 'Tap the WhatsApp button and send us your location and car model.',
+        step_2_title: 'Step 2',
+        step_2_desc: 'We recommend the right battery with an instant quote and dispatch the nearest technician.',
+        step_3_title: 'Step 3',
+        step_3_desc: 'On-site battery testing and installation in minutes.',
+        cov_eyebrow: 'Service Area',
+        cov_title: 'Coverage Areas & Contact',
+        cov_desc: 'Our mobile technicians are stationed across Doha and key areas to reach you fast wherever you are stranded:',
+        area_doha: 'Doha',
+        area_sadd: 'Al Sadd',
+        area_rayyan: 'Al Rayyan',
+        area_wakrah: 'Al Wakrah',
+        area_lusail: 'Lusail',
+        area_khor: 'Al Khor',
+        area_ind: 'Industrial Area',
+        area_all: 'And All of Qatar',
+        hours_text: 'Working Hours: Daily, 7 days a week (Fast all-day emergency service)',
+        contact_title: 'Need a Battery Right Now?',
+        contact_desc: 'Contact us directly and our nearest technician will head to you immediately with the right battery.',
+        contact_call_label: 'Direct Call:',
+        footer_brand: 'Yalla Volt - Qatar',
+        footer_copy: '© 2026 Yalla Volt - Qatar. All rights reserved.',
+        float_wa: 'Quick WhatsApp',
+        wa_url: 'https://wa.me/97470032233?text=Hello%20Yalla%20Volt%2C%20I%20need%20a%20car%20battery%20replacement%20service'
+      }
+    };
+
+    let currentLang = 'ar';
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ar';
+      const t = translations[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      document.querySelectorAll('[data-wa-link]').forEach((el) => {
+        el.setAttribute('href', t.wa_url);
+      });
+
+      const toggleLabel = document.getElementById('lang-toggle-label');
+      if (toggleLabel) toggleLabel.textContent = t.lang_btn;
+    }
+
+    function toggleLanguage() {
+      const nextLang = currentLang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('yalla_lang', nextLang);
+      applyLanguage(nextLang);
+    }
+
+    (function initLanguage() {
+      const savedLang = localStorage.getItem('yalla_lang');
+      if (savedLang === 'ar' || savedLang === 'en') {
+        applyLanguage(savedLang);
+      } else {
+        const deviceLang = (navigator.language || navigator.userLanguage || 'ar').toLowerCase();
+        applyLanguage(deviceLang.startsWith('ar') ? 'ar' : 'en');
+      }
+    })();
+
+    (function renderTransparentBrandAssets() {
+      const heroImg = document.getElementById('hero-mascot-banner');
+      const logoImg = document.getElementById('navbar-mascot-logo');
+      if (!heroImg && !logoImg) return;
+
+      const srcImg = new Image();
+      srcImg.onload = function () {
+        const w = srcImg.width;
+        const h = srcImg.height;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(srcImg, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        // Sample background royal blue safely inside any 3px edge compression artifact
+        const sampleX = Math.min(12, w - 1);
+        const sampleY = Math.min(12, h - 1);
+        const sampleIdx = (sampleY * w + sampleX) * 4;
+        const bgR = data[sampleIdx];
+        const bgG = data[sampleIdx + 1];
+        const bgB = data[sampleIdx + 2];
+
+        const hardThreshold = 40;
+        const softThreshold = 72;
+
+        // Clear outer 3px JPG border artifact cleanly
+        const margin = 4;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (x < margin || x >= w - margin || y < margin || y >= h - margin) {
+              data[(y * w + x) * 4 + 3] = 0;
+            }
+          }
+        }
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0;
+        let tail = 0;
+
+        function colorDist(idx) {
+          const i = idx * 4;
+          const dr = data[i] - bgR;
+          const dg = data[i + 1] - bgG;
+          const db = data[i + 2] - bgB;
+          return Math.sqrt(dr * dr + dg * dg + db * db);
+        }
+
+        function enqueueIfBg(x, y) {
+          if (x < margin || x >= w - margin || y < margin || y >= h - margin) return;
+          const idx = y * w + x;
+          if (visited[idx]) return;
+          if (colorDist(idx) < softThreshold) {
+            visited[idx] = 1;
+            queue[tail++] = idx;
+          }
+        }
+
+        // Seed BFS flood-fill from inset outer edges
+        for (let x = margin; x < w - margin; x++) {
+          enqueueIfBg(x, margin);
+          enqueueIfBg(x, h - margin - 1);
+        }
+        for (let y = margin; y < h - margin; y++) {
+          enqueueIfBg(margin, y);
+          enqueueIfBg(w - margin - 1, y);
+        }
+
+        while (head < tail) {
+          const idx = queue[head++];
+          const dist = colorDist(idx);
+          const i = idx * 4;
+
+          if (dist <= hardThreshold) {
+            data[i + 3] = 0;
+          } else {
+            const alphaFactor = (dist - hardThreshold) / (softThreshold - hardThreshold);
+            data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
+          }
+
+          if (dist < softThreshold) {
+            const x = idx % w;
+            const y = (idx - x) / w;
+            enqueueIfBg(x + 1, y);
+            enqueueIfBg(x - 1, y);
+            enqueueIfBg(x, y + 1);
+            enqueueIfBg(x, y - 1);
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+
+        if (heroImg) {
+          heroImg.src = canvas.toDataURL('image/png');
+          heroImg.classList.remove('opacity-0');
+        }
+
+        if (logoImg) {
+          const sx = Math.round(w * 0.09);
+          const sy = Math.round(h * 0.03);
+          const sw = Math.round(w * 0.30);
+          const sh = Math.round(h * 0.94);
+
+          const navCanvas = document.createElement('canvas');
+          navCanvas.width = sw;
+          navCanvas.height = sh;
+          const navCtx = navCanvas.getContext('2d');
+          navCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+          logoImg.src = navCanvas.toDataURL('image/png');
+          logoImg.classList.remove('opacity-0');
+        }
+      };
+      srcImg.src = 'assets/yalla-volt-banner.jpg';
+    })();
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
