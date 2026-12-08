@@ -74,16 +74,16 @@
 
   <!-- 1. Top Navbar -->
   <header class="sticky top-0 z-40 border-b border-[#22D3EE]/20 bg-navy/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2.5 group min-w-0">
+      <a href="#" class="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0">
         <img
           id="navbar-mascot-logo"
           alt="شعار يلا فولت"
-          class="h-12 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
+          class="h-9 sm:h-12 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
         />
-        <div class="flex flex-col leading-tight min-w-0">
-          <span data-i18n-html="nav_brand" class="text-base font-extrabold tracking-wide text-white sm:text-lg truncate">
+        <div class="flex flex-col leading-tight">
+          <span data-i18n-html="nav_brand" class="text-[13px] font-extrabold tracking-wide text-white whitespace-nowrap sm:text-lg">
             يلا فولت <span class="text-coral">|</span> Yalla Volt
           </span>
           <span data-i18n="nav_subtitle" class="text-[11px] font-medium text-slate-300 hidden sm:block">
@@ -93,13 +93,13 @@
       </a>
 
       <!-- Language Toggle + Compact WhatsApp CTA -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
         <button
           id="lang-toggle"
           type="button"
           onclick="toggleLanguage()"
           aria-label="Switch Language"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#22D3EE]/40 bg-navy-light px-3 py-1.5 text-xs font-extrabold text-electric transition-all hover:border-electric hover:bg-electric/10 active:scale-95 sm:px-3.5 sm:py-2 sm:text-sm"
+          class="inline-flex items-center gap-1 rounded-full border border-[#22D3EE]/40 bg-navy-light px-2.5 py-1.5 text-[11px] font-extrabold text-electric transition-all hover:border-electric hover:bg-electric/10 active:scale-95 sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
         >
           <i data-lucide="globe" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
           <span id="lang-toggle-label">EN</span>
@@ -110,9 +110,9 @@
           href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-3.5 py-2 text-xs font-bold text-white shadow-lg shadow-whatsapp/20 transition-all hover:bg-whatsapp-hover active:scale-95 sm:px-4 sm:py-2.5 sm:text-sm"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-whatsapp px-2.5 py-1.5 text-[11px] font-bold text-white whitespace-nowrap shadow-lg shadow-whatsapp/20 transition-all hover:bg-whatsapp-hover active:scale-95 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
         >
-          <i data-lucide="message-circle" class="h-4 w-4"></i>
+          <i data-lucide="message-circle" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
           <span data-i18n="nav_wa">اطلب عبر واتساب</span>
         </a>
       </div>
@@ -121,7 +121,7 @@
 
   <main>
     <!-- 2. Hero Section -->
-    <section class="hero-glow relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <section class="hero-glow relative overflow-hidden pt-10 pb-24 sm:pt-16 sm:pb-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
@@ -420,7 +420,7 @@
   </main>
 
   <!-- 6. Footer -->
-  <footer class="border-t border-[#22D3EE]/20 bg-navy py-8 pb-24 sm:pb-8">
+  <footer class="border-t border-[#22D3EE]/20 bg-navy py-8 pb-28 sm:pb-8">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 rtl:sm:text-right ltr:sm:text-left">
       <div class="flex items-center gap-2 text-sm font-bold text-white">
         <i data-lucide="zap" class="h-4 w-4 text-coral fill-coral"></i>
@@ -439,13 +439,13 @@
     target="_blank"
     rel="noopener noreferrer"
     aria-label="تواصل معنا عبر واتساب"
-    class="fixed bottom-5 rtl:left-5 ltr:right-5 z-50 flex items-center gap-2.5 rounded-full bg-whatsapp px-4 py-3.5 text-white shadow-2xl shadow-whatsapp/40 transition-transform hover:scale-105 active:scale-95 sm:px-5"
+    class="fixed bottom-4 rtl:left-4 ltr:right-4 sm:bottom-5 sm:rtl:left-5 sm:ltr:right-5 z-50 flex items-center gap-2.5 rounded-full bg-whatsapp p-3.5 sm:px-5 sm:py-3.5 text-white shadow-2xl shadow-whatsapp/40 transition-transform hover:scale-105 active:scale-95"
   >
     <span class="relative flex h-6 w-6 items-center justify-center">
       <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40"></span>
       <i data-lucide="message-circle" class="relative h-6 w-6"></i>
     </span>
-    <span data-i18n="float_wa" class="text-sm font-extrabold">واتساب سريع</span>
+    <span data-i18n="float_wa" class="hidden sm:inline text-sm font-extrabold">واتساب سريع</span>
   </a>
 
   <script>
@@ -511,48 +511,48 @@
         wa_url: 'https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9'
       },
       en: {
-        page_title: 'Yalla Volt | يلا فولت - Mobile Car Battery Delivery & Installation in Qatar',
+        page_title: 'Yalla Volt | يلا فولت - 24/7 Mobile Car Battery Replacement in Qatar',
         nav_brand: 'Yalla Volt <span class="text-coral">|</span> يلا فولت',
-        nav_subtitle: 'Mobile Car Battery Service - Qatar',
+        nav_subtitle: 'Mobile Car Battery Service • Qatar',
         nav_wa: 'Order via WhatsApp',
         lang_btn: 'عربي',
-        hero_badge: 'Technicians Ready to Dispatch Across All of Qatar',
-        hero_h1_line1: 'Car Battery Dead in Qatar?',
-        hero_h1_line2: 'We Come & Replace It On-Site!',
-        hero_sub: 'Fast mobile car battery delivery and on-site installation in Doha and all areas of Qatar with an official warranty.',
-        cta_wa: 'Message Us on WhatsApp Now',
-        cta_call: 'Direct Call',
-        trust_1: 'Fast Arrival to Your Location',
-        trust_2: 'Free Alternator Check',
+        hero_badge: '24/7 Mobile Technicians Across Qatar',
+        hero_h1_line1: 'Car Won’t Start in Qatar?',
+        hero_h1_line2: 'We Replace Your Battery On-Site!',
+        hero_sub: 'Fast mobile car battery delivery and installation in Doha and across Qatar with an official warranty.',
+        cta_wa: 'Chat on WhatsApp Now',
+        cta_call: 'Call Us Now',
+        trust_1: 'Fast On-Site Arrival',
+        trust_2: 'Free Battery & Alternator Check',
         trust_3: 'Official Warranty & Invoice',
         stat_1_val: '100%',
-        stat_1_lbl: 'Original Batteries',
+        stat_1_lbl: 'Genuine Batteries',
         stat_2_val: 'FREE',
         stat_2_lbl: 'Check & Delivery',
-        stat_3_val: 'All Qatar',
+        stat_3_val: 'Qatar-Wide',
         stat_3_lbl: 'Full Coverage',
-        feat_eyebrow: 'Service Benefits',
+        feat_eyebrow: 'Why Yalla Volt',
         feat_title: 'Why Choose Yalla Volt?',
-        feat_sub: 'We deliver a fast, reliable, and hassle-free experience—no tow truck needed and no waiting at workshops.',
+        feat_sub: 'A fast, reliable, and hassle-free roadside solution—no tow truck needed and no waiting at repair shops.',
         feat_1_title: 'Fast On-Site Arrival',
-        feat_1_desc: 'We reach you wherever you are—at home, work, or on the road.',
-        feat_2_title: '100% Original Batteries',
-        feat_2_desc: 'Available for all car makes (Japanese, Korean, American, and European).',
+        feat_1_desc: 'We come to you wherever you are—at home, work, or stranded on the road.',
+        feat_2_title: '100% Genuine Batteries',
+        feat_2_desc: 'Top brands in stock for all Japanese, Korean, American, and European vehicles.',
         feat_3_title: 'Free Full Diagnostic',
-        feat_3_desc: 'Free testing of your old battery and alternator before installation.',
-        feat_4_title: 'Real Warranty',
-        feat_4_desc: 'Comprehensive battery warranty backed by an official invoice.',
-        steps_eyebrow: 'Simple Process',
-        steps_title: 'How It Works in 3 Easy Steps',
+        feat_3_desc: 'Complimentary battery and alternator testing before replacement to pinpoint the exact issue.',
+        feat_4_title: 'Official Warranty',
+        feat_4_desc: 'Full manufacturer warranty backed by an official invoice for peace of mind.',
+        steps_eyebrow: 'How It Works',
+        steps_title: 'Get Back on the Road in 3 Easy Steps',
         step_1_title: 'Step 1',
-        step_1_desc: 'Tap the WhatsApp button and send us your location and car model.',
+        step_1_desc: 'Tap WhatsApp and share your live location along with your car make and model.',
         step_2_title: 'Step 2',
-        step_2_desc: 'We recommend the right battery with an instant quote and dispatch the nearest technician.',
+        step_2_desc: 'Get an instant quote for the right battery as we dispatch the nearest technician.',
         step_3_title: 'Step 3',
-        step_3_desc: 'On-site battery testing and installation in minutes.',
-        cov_eyebrow: 'Service Area',
-        cov_title: 'Coverage Areas & Contact',
-        cov_desc: 'Our mobile technicians are stationed across Doha and key areas to reach you fast wherever you are stranded:',
+        step_3_desc: 'We test and install your new battery right where you are in minutes.',
+        cov_eyebrow: 'Service Coverage',
+        cov_title: 'Coverage Areas & Direct Contact',
+        cov_desc: 'Our mobile service vans are stationed across Doha and major areas to reach you fast wherever you need help:',
         area_doha: 'Doha',
         area_sadd: 'Al Sadd',
         area_rayyan: 'Al Rayyan',
@@ -560,14 +560,14 @@
         area_lusail: 'Lusail',
         area_khor: 'Al Khor',
         area_ind: 'Industrial Area',
-        area_all: 'And All of Qatar',
-        hours_text: 'Working Hours: Daily, 7 days a week (Fast all-day emergency service)',
+        area_all: 'All Areas of Qatar',
+        hours_text: 'Open 7 Days a Week • Fast All-Day Roadside Assistance',
         contact_title: 'Need a Battery Right Now?',
-        contact_desc: 'Contact us directly and our nearest technician will head to you immediately with the right battery.',
-        contact_call_label: 'Direct Call:',
+        contact_desc: 'Reach out now and our nearest technician will head straight to your location with the exact battery for your car.',
+        contact_call_label: 'Call Us:',
         footer_brand: 'Yalla Volt - Qatar',
         footer_copy: '© 2026 Yalla Volt - Qatar. All rights reserved.',
-        float_wa: 'Quick WhatsApp',
+        float_wa: 'WhatsApp Us',
         wa_url: 'https://wa.me/97470032233?text=Hello%20Yalla%20Volt%2C%20I%20need%20a%20car%20battery%20replacement%20service'
       }
     };
