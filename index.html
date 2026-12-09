@@ -947,8 +947,8 @@
       <div id="guide-mascot-3d" class="relative flex items-center justify-center">
         <img
           id="guide-mascot-img"
-          src="images/mascot-wave.png"
-          onerror="this.onerror=null;this.src='images/logo-main.png';"
+          src="images/mascot-animated.webp"
+          onerror="this.onerror=null;this.src='images/mascot-wave.png';"
           alt="Yalla Volt Mascot"
           class="w-[75px] sm:w-[95px] h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,210,255,0.38)] transition-transform duration-300"
         />
@@ -1481,10 +1481,6 @@
         const navLogo = document.getElementById('navbar-mascot-logo');
         if (heroImg) heroImg.src = url;
         if (navLogo) navLogo.src = url;
-      });
-      loadCleanAsset('images/mascot-wave.png', (url) => {
-        const guideImg = document.getElementById('guide-mascot-img');
-        if (guideImg) guideImg.src = url;
       });
     })();
 
