@@ -947,8 +947,8 @@
       <div id="guide-mascot-3d" class="relative flex items-center justify-center">
         <img
           id="guide-mascot-img"
-          src="images/mascot-wave.png"
-          alt="Yalla Volt Mascot Companion"
+          src="images/mascot-animated.webp"
+          alt="Yalla Volt Mascot"
           class="h-16 w-16 sm:h-20 sm:w-20 object-contain transition-transform duration-300"
         />
       </div>
@@ -1481,14 +1481,6 @@
         if (heroImg) heroImg.src = url;
         if (navLogo) navLogo.src = url;
       });
-      ['images/mascot-wave.png', 'images/mascot-run.png', 'images/mascot-thumbsup.png'].forEach((src) => {
-        loadCleanAsset(src, (url) => {
-          if (currentPoseSrc === src) {
-            const guideImg = document.getElementById('guide-mascot-img');
-            if (guideImg) guideImg.src = url;
-          }
-        });
-      });
     })();
 
     // Interactive Mascot: Desktop 3D Tilt & Tap/Click Turbo Charge
@@ -1517,47 +1509,40 @@
       }, 2000);
     }
 
-    // Smart Mascot Companion State, 3-Pose Swapping, Reactions & Tap Toggle
+    // Smart Mascot Companion State (Animated WebP), Reactions & Tap Toggle
     const guideStates = {
       hero: {
-        img: 'images/mascot-wave.png',
         pose: 'pose-hero',
         ar: 'أهلاً بك! بطاريتك تعطلت؟ أنا جاهز للانطلاق إليك! ⚡',
         en: "Hi! Battery dead? I'm ready to roll to you! ⚡"
       },
       estimator: {
-        img: 'images/mascot-run.png',
         pose: 'pose-estimator',
         ar: 'اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! 🚗',
         en: 'Pick your car & area for instant arrival time! 🚗'
       },
       brands: {
-        img: 'images/mascot-thumbsup.png',
         pose: 'pose-brands',
         ar: 'بطاريات أصلية 100% وضمان رسمي مع فاتورة 🛡️',
         en: '100% genuine batteries & official warranty 🛡️'
       },
       faq: {
-        img: 'images/mascot-wave.png',
         pose: 'pose-faq',
         ar: 'عندك سؤال؟ اضغط على أي سؤال للتفاصيل 👇',
         en: 'Got a question? Tap any FAQ below 👇'
       },
       estimator_pick: {
-        img: 'images/mascot-run.png',
         pose: 'pose-estimator',
         ar: 'ممتاز! أقرب فني انطلق إليك الآن 🚀',
         en: 'Awesome! Nearest technician is on the way 🚀'
       },
       faq_open: {
-        img: 'images/mascot-thumbsup.png',
         pose: 'pose-brands',
         ar: 'معلومة تهمك! وإذا احتجت مساعدة راسلنا واتساب 💡',
         en: 'Good to know! Need help? Tap WhatsApp anytime 💡'
       }
     };
     let currentGuideSection = 'hero';
-    let currentPoseSrc = 'images/mascot-wave.png';
     let isGuideBubbleOpen = true;
     let reactionLockUntil = 0;
 
@@ -1574,16 +1559,10 @@
         btn.classList.remove('pose-hero', 'pose-estimator', 'pose-brands', 'pose-faq');
         btn.classList.add(st.pose);
       }
-      if (img && currentPoseSrc !== st.img) {
-        currentPoseSrc = st.img;
-        loadCleanAsset(st.img, (url) => {
-          img.src = url;
-          if (withPop) {
-            img.classList.remove('pose-pop');
-            void img.getBoundingClientRect();
-            img.classList.add('pose-pop');
-          }
-        });
+      if (img && withPop) {
+        img.classList.remove('pose-pop');
+        void img.getBoundingClientRect();
+        img.classList.add('pose-pop');
       }
     }
 
