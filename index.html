@@ -96,32 +96,58 @@
     .turbo-pulse-active {
       animation: turboPulse 0.7s ease-out forwards;
     }
-    /* Floating Guide Mascot Dynamic Poses */
+    /* Floating Companion Mascot Dynamic Poses & Reactions */
+    @keyframes guideWave {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-5deg); }
+      75% { transform: translateY(-2px) rotate(4deg); }
+    }
     @keyframes guideNod {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(5deg) translateY(-3px); }
+      0%, 100% { transform: rotate(0deg) translateY(0); box-shadow: 0 0 16px rgba(0, 210, 255, 0.35); }
+      50% { transform: rotate(5deg) translateY(-3px); box-shadow: 0 0 24px rgba(0, 210, 255, 0.65); }
     }
-    @keyframes guideBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-5px) scale(1.04); }
+    @keyframes guideCurious {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-4px); }
     }
-    @keyframes guideTapBounce {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.18) rotate(-6deg); }
-      70% { transform: scale(0.94) rotate(3deg); }
-      100% { transform: scale(1) rotate(0deg); }
+    @keyframes companionTurboJump {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-14px) scale(1.14) rotate(-6deg); }
+      60% { transform: translateY(2px) scale(0.95) rotate(3deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes companionSparkNod {
+      0% { transform: rotate(0deg) scale(1); }
+      35% { transform: rotate(10deg) scale(1.12); }
+      70% { transform: rotate(-5deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes companionSpinBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      40% { transform: scale(1.16) rotate(180deg); }
+      75% { transform: scale(0.94) rotate(350deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+    .pose-hero {
+      animation: guideWave 2.2s ease-in-out infinite;
     }
     .pose-estimator {
-      transform: rotate(-6deg) translateY(-2px);
+      transform: rotate(-7deg) translateY(-2px);
     }
     .pose-brands {
       animation: guideNod 2.4s ease-in-out infinite;
     }
     .pose-faq {
-      animation: guideBounce 1.8s ease-in-out infinite;
+      animation: guideCurious 2s ease-in-out infinite;
     }
-    .guide-tap-bounce {
-      animation: guideTapBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    .companion-turbo-jump {
+      animation: companionTurboJump 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .companion-spark-nod {
+      animation: companionSparkNod 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .companion-spin-bounce {
+      animation: companionSpinBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
     /* Spotlight + Mobile Touch Cards */
     .spotlight-card {
@@ -203,8 +229,9 @@
       <a href="#" class="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0">
         <img
           id="navbar-mascot-logo"
+          src="assets/yalla-volt-banner.jpg"
           alt="شعار يلا فولت"
-          class="h-9 sm:h-11 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
+          class="h-9 w-9 sm:h-11 sm:w-11 rounded-xl object-cover object-[22%_center] flex-shrink-0 transition-all duration-200 group-hover:scale-105"
         />
         <div class="flex flex-col leading-tight">
           <span data-i18n-html="nav_brand" class="text-[13px] font-extrabold tracking-wide text-white whitespace-nowrap sm:text-lg">
@@ -342,8 +369,9 @@
                 <div id="hero-mascot-tilt" class="w-full">
                   <img
                     id="hero-mascot-banner"
+                    src="assets/yalla-volt-banner.jpg"
                     alt="شعار يلا فولت لخدمة البطاريات المتنقلة في قطر"
-                    class="animate-float h-auto w-full object-contain opacity-0 transition-all duration-300"
+                    class="animate-float h-auto w-full object-contain transition-all duration-300"
                   />
                 </div>
               </div>
@@ -885,30 +913,31 @@
     </div>
   </footer>
 
-  <!-- Interactive Floating Mini-Mascot Guide (Opposite corner from WhatsApp button) -->
+  <!-- Interactive Floating Mascot Robot Companion (Opposite corner from WhatsApp button) -->
   <div
     id="floating-guide"
-    class="fixed bottom-4 rtl:right-3 ltr:left-3 sm:bottom-5 sm:rtl:right-5 sm:ltr:left-5 z-40 flex items-end gap-2 opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+    class="fixed bottom-4 rtl:right-3 ltr:left-3 sm:bottom-5 sm:rtl:right-5 sm:ltr:left-5 z-40 flex items-end gap-2 transition-all duration-300"
   >
     <button
       id="guide-mascot-btn"
       type="button"
       onclick="toggleGuideBubble()"
-      aria-label="Yalla Volt Guide"
-      class="relative flex-shrink-0 rounded-full p-1 transition-transform hover:scale-105 focus:outline-none"
+      aria-label="Yalla Volt Companion"
+      class="relative flex h-13 w-13 sm:h-15 sm:w-15 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#22D3EE]/60 bg-navy shadow-[0_0_20px_rgba(0,210,255,0.35)] transition-transform duration-200 hover:scale-105 focus:outline-none"
     >
       <img
         id="guide-mascot-img"
-        alt="Yalla Volt Guide Mascot"
-        class="h-12 w-auto sm:h-14 object-contain drop-shadow-[0_4px_12px_rgba(0,210,255,0.4)] transition-transform duration-300"
+        src="assets/yalla-volt-banner.jpg"
+        alt="Yalla Volt Mascot Companion"
+        class="h-12 w-12 sm:h-14 sm:w-14 object-cover object-[22%_center] transition-transform duration-300"
       />
     </button>
 
     <div
       id="guide-speech-bubble"
-      class="mb-2 max-w-[195px] sm:max-w-[245px] rounded-2xl rtl:rounded-br-sm ltr:rounded-bl-sm border border-[#22D3EE]/40 bg-navy-light/95 px-3 py-2 text-[11px] sm:text-xs font-bold leading-snug text-white shadow-xl backdrop-blur-md transition-all duration-200"
+      class="mb-1.5 max-w-[190px] sm:max-w-[250px] rounded-2xl rtl:rounded-br-sm ltr:rounded-bl-sm border border-[#22D3EE]/45 bg-navy-light/95 px-3 py-2 text-[11px] sm:text-xs font-bold leading-snug text-white shadow-xl backdrop-blur-md transition-all duration-200"
     >
-      <span id="guide-speech-text">اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! ⚡</span>
+      <span id="guide-speech-text">أهلاً بك! بطاريتك تعطلت؟ أنا جاهز للانطلاق إليك! ⚡</span>
     </div>
   </div>
 
@@ -1184,11 +1213,17 @@
     function selectCar(car) {
       selectedCar = car;
       updateEstimator();
+      if (typeof triggerCompanionReaction === 'function') {
+        triggerCompanionReaction('estimator_pick', 'companion-turbo-jump');
+      }
     }
 
     function selectArea(area) {
       selectedArea = area;
       updateEstimator();
+      if (typeof triggerCompanionReaction === 'function') {
+        triggerCompanionReaction('estimator_pick', 'companion-turbo-jump');
+      }
     }
 
     function updateEstimator() {
@@ -1239,14 +1274,19 @@
     function toggleFaq(index) {
       const panels = document.querySelectorAll('.faq-panel');
       const chevrons = document.querySelectorAll('.faq-chevron');
+      let opened = false;
       panels.forEach((panel, i) => {
         const isTarget = i === index;
         const shouldOpen = isTarget && panel.classList.contains('hidden');
+        if (shouldOpen) opened = true;
         panel.classList.toggle('hidden', !shouldOpen);
         if (chevrons[i]) {
           chevrons[i].classList.toggle('rotate-180', shouldOpen);
         }
       });
+      if (opened && typeof triggerCompanionReaction === 'function') {
+        triggerCompanionReaction('faq_open', 'companion-spark-nod');
+      }
     }
 
     let currentLang = 'ar';
@@ -1298,126 +1338,134 @@
       }
     })();
 
+    try {
+      if (window.lucide) lucide.createIcons();
+    } catch (e) {}
+
     (function renderTransparentBrandAssets() {
       const heroImg = document.getElementById('hero-mascot-banner');
       if (!heroImg) return;
 
       const srcImg = new Image();
       srcImg.onload = function () {
-        const w = srcImg.width;
-        const h = srcImg.height;
+        try {
+          const w = srcImg.width;
+          const h = srcImg.height;
 
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(srcImg, 0, 0, w, h);
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(srcImg, 0, 0, w, h);
 
-        const imgData = ctx.getImageData(0, 0, w, h);
-        const data = imgData.data;
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
 
-        // Sample background royal blue safely inside any 3px edge compression artifact
-        const sampleX = Math.min(12, w - 1);
-        const sampleY = Math.min(12, h - 1);
-        const sampleIdx = (sampleY * w + sampleX) * 4;
-        const bgR = data[sampleIdx];
-        const bgG = data[sampleIdx + 1];
-        const bgB = data[sampleIdx + 2];
+          // Sample background royal blue safely inside any 3px edge compression artifact
+          const sampleX = Math.min(12, w - 1);
+          const sampleY = Math.min(12, h - 1);
+          const sampleIdx = (sampleY * w + sampleX) * 4;
+          const bgR = data[sampleIdx];
+          const bgG = data[sampleIdx + 1];
+          const bgB = data[sampleIdx + 2];
 
-        const hardThreshold = 40;
-        const softThreshold = 72;
+          const hardThreshold = 40;
+          const softThreshold = 72;
 
-        // Clear outer 3px JPG border artifact cleanly
-        const margin = 4;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            if (x < margin || x >= w - margin || y < margin || y >= h - margin) {
-              data[(y * w + x) * 4 + 3] = 0;
+          // Clear outer 3px JPG border artifact cleanly
+          const margin = 4;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (x < margin || x >= w - margin || y < margin || y >= h - margin) {
+                data[(y * w + x) * 4 + 3] = 0;
+              }
             }
           }
-        }
 
-        const visited = new Uint8Array(w * h);
-        const queue = new Int32Array(w * h);
-        let head = 0;
-        let tail = 0;
+          const visited = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0;
+          let tail = 0;
 
-        function colorDist(idx) {
-          const i = idx * 4;
-          const dr = data[i] - bgR;
-          const dg = data[i + 1] - bgG;
-          const db = data[i + 2] - bgB;
-          return Math.sqrt(dr * dr + dg * dg + db * db);
-        }
-
-        function enqueueIfBg(x, y) {
-          if (x < margin || x >= w - margin || y < margin || y >= h - margin) return;
-          const idx = y * w + x;
-          if (visited[idx]) return;
-          if (colorDist(idx) < softThreshold) {
-            visited[idx] = 1;
-            queue[tail++] = idx;
-          }
-        }
-
-        // Seed BFS flood-fill from inset outer edges
-        for (let x = margin; x < w - margin; x++) {
-          enqueueIfBg(x, margin);
-          enqueueIfBg(x, h - margin - 1);
-        }
-        for (let y = margin; y < h - margin; y++) {
-          enqueueIfBg(margin, y);
-          enqueueIfBg(w - margin - 1, y);
-        }
-
-        while (head < tail) {
-          const idx = queue[head++];
-          const dist = colorDist(idx);
-          const i = idx * 4;
-
-          if (dist <= hardThreshold) {
-            data[i + 3] = 0;
-          } else {
-            const alphaFactor = (dist - hardThreshold) / (softThreshold - hardThreshold);
-            data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
+          function colorDist(idx) {
+            const i = idx * 4;
+            const dr = data[i] - bgR;
+            const dg = data[i + 1] - bgG;
+            const db = data[i + 2] - bgB;
+            return Math.sqrt(dr * dr + dg * dg + db * db);
           }
 
-          if (dist < softThreshold) {
-            const x = idx % w;
-            const y = (idx - x) / w;
-            enqueueIfBg(x + 1, y);
-            enqueueIfBg(x - 1, y);
-            enqueueIfBg(x, y + 1);
-            enqueueIfBg(x, y - 1);
+          function enqueueIfBg(x, y) {
+            if (x < margin || x >= w - margin || y < margin || y >= h - margin) return;
+            const idx = y * w + x;
+            if (visited[idx]) return;
+            if (colorDist(idx) < softThreshold) {
+              visited[idx] = 1;
+              queue[tail++] = idx;
+            }
           }
-        }
 
-        ctx.putImageData(imgData, 0, 0);
-        heroImg.src = canvas.toDataURL('image/png');
-        heroImg.classList.remove('opacity-0');
-
-        const navLogo = document.getElementById('navbar-mascot-logo');
-        const guideLogo = document.getElementById('guide-mascot-img');
-        if (navLogo || guideLogo) {
-          const sx = Math.round(w * 0.09);
-          const sy = Math.round(h * 0.03);
-          const sw = Math.round(w * 0.30);
-          const sh = Math.round(h * 0.94);
-
-          const mascotCanvas = document.createElement('canvas');
-          mascotCanvas.width = sw;
-          mascotCanvas.height = sh;
-          const mCtx = mascotCanvas.getContext('2d');
-          mCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
-          const mascotPng = mascotCanvas.toDataURL('image/png');
-
-          if (navLogo) {
-            navLogo.src = mascotPng;
-            navLogo.classList.remove('opacity-0');
+          // Seed BFS flood-fill from inset outer edges
+          for (let x = margin; x < w - margin; x++) {
+            enqueueIfBg(x, margin);
+            enqueueIfBg(x, h - margin - 1);
           }
-          if (guideLogo) {
-            guideLogo.src = mascotPng;
+          for (let y = margin; y < h - margin; y++) {
+            enqueueIfBg(margin, y);
+            enqueueIfBg(w - margin - 1, y);
           }
+
+          while (head < tail) {
+            const idx = queue[head++];
+            const dist = colorDist(idx);
+            const i = idx * 4;
+
+            if (dist <= hardThreshold) {
+              data[i + 3] = 0;
+            } else {
+              const alphaFactor = (dist - hardThreshold) / (softThreshold - hardThreshold);
+              data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
+            }
+
+            if (dist < softThreshold) {
+              const x = idx % w;
+              const y = (idx - x) / w;
+              enqueueIfBg(x + 1, y);
+              enqueueIfBg(x - 1, y);
+              enqueueIfBg(x, y + 1);
+              enqueueIfBg(x, y - 1);
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          heroImg.src = canvas.toDataURL('image/png');
+
+          const navLogo = document.getElementById('navbar-mascot-logo');
+          const guideLogo = document.getElementById('guide-mascot-img');
+          if (navLogo || guideLogo) {
+            const sx = Math.round(w * 0.09);
+            const sy = Math.round(h * 0.03);
+            const sw = Math.round(w * 0.30);
+            const sh = Math.round(h * 0.94);
+
+            const mascotCanvas = document.createElement('canvas');
+            mascotCanvas.width = sw;
+            mascotCanvas.height = sh;
+            const mCtx = mascotCanvas.getContext('2d');
+            mCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            const mascotPng = mascotCanvas.toDataURL('image/png');
+
+            if (navLogo) {
+              navLogo.src = mascotPng;
+              navLogo.className = 'h-9 sm:h-11 w-auto object-contain flex-shrink-0 transition-all duration-200 group-hover:scale-105';
+            }
+            if (guideLogo) {
+              guideLogo.src = mascotPng;
+              guideLogo.className = 'h-11 w-11 sm:h-13 sm:w-13 object-contain transition-transform duration-300';
+            }
+          }
+        } catch (err) {
+          // Graceful fallback to original JPG if canvas is tainted (e.g. file://)
         }
       };
       srcImg.src = 'assets/yalla-volt-banner.jpg';
@@ -1449,60 +1497,107 @@
       }, 2000);
     }
 
-    // Smart Guide Mascot State & Tap Toggle
+    // Smart Robot Companion State, Reactions & Tap Toggle
     const guideMessages = {
+      hero: {
+        ar: 'أهلاً بك! بطاريتك تعطلت؟ أنا جاهز للانطلاق إليك! ⚡',
+        en: "Hi! Car battery dead? I'm ready to roll to you! ⚡"
+      },
       estimator: {
-        ar: 'اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! ⚡',
-        en: 'Pick your car & area for instant ETA! ⚡'
+        ar: 'اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! 🚗',
+        en: 'Pick your car & area for instant arrival time! 🚗'
       },
       brands: {
-        ar: 'بطاريات أصلية 100% وضمان رسمي معتمد 🛡️',
+        ar: 'بطاريات أصلية 100% وضمان رسمي مع فاتورة 🛡️',
         en: '100% genuine batteries & official warranty 🛡️'
       },
       faq: {
         ar: 'عندك سؤال؟ اضغط على أي سؤال للتفاصيل 👇',
-        en: 'Have a question? Tap any FAQ below 👇'
+        en: 'Got a question? Tap any FAQ item below 👇'
+      },
+      estimator_pick: {
+        ar: 'ممتاز! أقرب فني جاهز للانطلاق إليك الآن 🚀',
+        en: 'Awesome! Nearest technician is ready to dispatch 🚀'
+      },
+      faq_open: {
+        ar: 'معلومة تهمك! وإذا احتجت مساعدة راسلنا واتساب 💡',
+        en: 'Good to know! Need help? Tap WhatsApp anytime 💡'
       }
     };
-    let currentGuideSection = 'estimator';
+    let currentGuideSection = 'hero';
     let isGuideBubbleOpen = true;
+    let reactionLockUntil = 0;
 
     function updateGuideBubbleText() {
       const textEl = document.getElementById('guide-speech-text');
       if (!textEl) return;
-      const msgObj = guideMessages[currentGuideSection] || guideMessages.estimator;
+      const msgObj = guideMessages[currentGuideSection] || guideMessages.hero;
       textEl.textContent = currentLang === 'ar' ? msgObj.ar : msgObj.en;
+    }
+
+    function openGuideBubble() {
+      const bubble = document.getElementById('guide-speech-bubble');
+      if (!bubble) return;
+      isGuideBubbleOpen = true;
+      bubble.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+    }
+
+    function triggerCompanionReaction(msgKey, animClass) {
+      const btn = document.getElementById('guide-mascot-btn');
+      currentGuideSection = msgKey;
+      reactionLockUntil = Date.now() + 3500;
+      updateGuideBubbleText();
+      openGuideBubble();
+
+      if (btn && animClass) {
+        btn.classList.remove('companion-turbo-jump', 'companion-spark-nod', 'companion-spin-bounce');
+        void btn.offsetWidth;
+        btn.classList.add(animClass);
+      }
     }
 
     function toggleGuideBubble() {
       const bubble = document.getElementById('guide-speech-bubble');
-      const img = document.getElementById('guide-mascot-img');
-      if (!bubble || !img) return;
+      const btn = document.getElementById('guide-mascot-btn');
+      if (!bubble || !btn) return;
 
       isGuideBubbleOpen = !isGuideBubbleOpen;
       bubble.classList.toggle('opacity-0', !isGuideBubbleOpen);
       bubble.classList.toggle('scale-90', !isGuideBubbleOpen);
       bubble.classList.toggle('pointer-events-none', !isGuideBubbleOpen);
 
-      img.classList.remove('guide-tap-bounce');
-      void img.offsetWidth;
-      img.classList.add('guide-tap-bounce');
+      btn.classList.remove('companion-turbo-jump', 'companion-spark-nod', 'companion-spin-bounce');
+      void btn.offsetWidth;
+      btn.classList.add('companion-spin-bounce');
     }
 
     (function initInteractiveMotion() {
-      // 1. Desktop 3D Perspective Tilt + Subtle Tracking on Hero Mascot
+      // 1. Desktop Cursor Tracking on Hero Mascot & Floating Companion
       const heroSec = document.getElementById('hero-section');
       const tiltEl = document.getElementById('hero-mascot-tilt');
-      if (heroSec && tiltEl && window.matchMedia('(pointer: fine)').matches) {
-        heroSec.addEventListener('mousemove', (e) => {
-          const rect = heroSec.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          tiltEl.style.transform = `perspective(800px) translate3d(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
-        });
-        heroSec.addEventListener('mouseleave', () => {
-          tiltEl.style.transform = 'perspective(800px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
-        });
+      const guideBtn = document.getElementById('guide-mascot-btn');
+      if (window.matchMedia('(pointer: fine)').matches) {
+        if (heroSec && tiltEl) {
+          heroSec.addEventListener('mousemove', (e) => {
+            const rect = heroSec.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            tiltEl.style.transform = `perspective(800px) translate3d(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
+          });
+          heroSec.addEventListener('mouseleave', () => {
+            tiltEl.style.transform = 'perspective(800px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
+          });
+        }
+        if (guideBtn) {
+          document.addEventListener('mousemove', (e) => {
+            const rect = guideBtn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
+            const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 360));
+            guideBtn.style.transform = `perspective(400px) rotateY(${(dx * 14).toFixed(1)}deg) rotateX(${(-dy * 12).toFixed(1)}deg)`;
+          }, { passive: true });
+        }
       }
 
       // 2. Cursor-tracking spotlight on feature & review cards
@@ -1544,9 +1639,8 @@
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       }
 
-      // 4. Top 3px Electric-Cyan Scroll Progress Bar + Smart Floating Guide
+      // 4. Top 3px Electric-Cyan Scroll Progress Bar + Smart Companion Section Poses
       const progressBar = document.getElementById('scroll-progress');
-      const floatingGuide = document.getElementById('floating-guide');
       const guideImg = document.getElementById('guide-mascot-img');
       const estSec = document.getElementById('estimator');
       const featSec = document.getElementById('features');
@@ -1559,40 +1653,29 @@
           progressBar.style.width = `${pct.toFixed(1)}%`;
         }
 
-        if (floatingGuide && heroSec && guideImg) {
-          const heroBottom = heroSec.getBoundingClientRect().bottom;
-          const pastHero = heroBottom < 120;
-          floatingGuide.classList.toggle('opacity-0', !pastHero);
-          floatingGuide.classList.toggle('translate-y-6', !pastHero);
-          floatingGuide.classList.toggle('pointer-events-none', !pastHero);
-          floatingGuide.classList.toggle('opacity-100', pastHero);
-          floatingGuide.classList.toggle('translate-y-0', pastHero);
-          floatingGuide.classList.toggle('pointer-events-auto', pastHero);
+        if (guideImg) {
+          const viewMid = window.innerHeight * 0.45;
+          let nextSec = 'hero';
+          let nextPose = 'pose-hero';
 
-          if (pastHero) {
-            const viewMid = window.innerHeight * 0.45;
-            let nextSec = 'estimator';
-            let nextPose = 'pose-estimator';
-
-            if (revSec && revSec.getBoundingClientRect().top <= viewMid) {
-              nextSec = 'faq';
-              nextPose = 'pose-faq';
-            } else if (featSec && featSec.getBoundingClientRect().top <= viewMid) {
-              nextSec = 'brands';
-              nextPose = 'pose-brands';
-            } else if (estSec && estSec.getBoundingClientRect().top <= viewMid) {
-              nextSec = 'estimator';
-              nextPose = 'pose-estimator';
-            }
-
-            if (nextSec !== currentGuideSection) {
-              currentGuideSection = nextSec;
-              updateGuideBubbleText();
-            }
-
-            guideImg.classList.remove('pose-estimator', 'pose-brands', 'pose-faq');
-            guideImg.classList.add(nextPose);
+          if (revSec && revSec.getBoundingClientRect().top <= viewMid) {
+            nextSec = 'faq';
+            nextPose = 'pose-faq';
+          } else if (featSec && featSec.getBoundingClientRect().top <= viewMid) {
+            nextSec = 'brands';
+            nextPose = 'pose-brands';
+          } else if (estSec && estSec.getBoundingClientRect().top <= viewMid) {
+            nextSec = 'estimator';
+            nextPose = 'pose-estimator';
           }
+
+          if (Date.now() > reactionLockUntil && nextSec !== currentGuideSection) {
+            currentGuideSection = nextSec;
+            updateGuideBubbleText();
+          }
+
+          guideImg.classList.remove('pose-hero', 'pose-estimator', 'pose-brands', 'pose-faq');
+          guideImg.classList.add(nextPose);
         }
       };
 
@@ -1600,8 +1683,6 @@
       updateGuideBubbleText();
       updateScrollEffects();
     })();
-
-    lucide.createIcons();
   </script>
 </body>
 </html>
