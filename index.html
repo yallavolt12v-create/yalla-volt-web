@@ -76,12 +76,10 @@
   <header class="sticky top-0 z-40 border-b border-[#22D3EE]/20 bg-navy/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0">
-        <img
-          id="navbar-mascot-logo"
-          alt="شعار يلا فولت"
-          class="h-9 sm:h-12 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
-        />
+      <a href="#" class="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0">
+        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-electric/15 border border-[#22D3EE]/35 text-electric flex-shrink-0 transition-transform group-hover:scale-105">
+          <i data-lucide="zap" class="h-4 w-4 sm:h-5 sm:w-5 fill-electric"></i>
+        </span>
         <div class="flex flex-col leading-tight">
           <span data-i18n-html="nav_brand" class="text-[13px] font-extrabold tracking-wide text-white whitespace-nowrap sm:text-lg">
             يلا فولت <span class="text-coral">|</span> Yalla Volt
@@ -218,6 +216,129 @@
             </div>
           </div>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 Trusted Brands Strip -->
+    <section aria-label="Trusted Battery Brands" class="border-t border-[#22D3EE]/20 bg-navy-light/50 py-6">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p data-i18n="brands_title" class="text-center text-xs font-bold tracking-wider text-slate-300 uppercase sm:text-sm">
+          ماركات عالمية أصلية متوفرة لدينا
+        </p>
+        <div class="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-3">
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">AMARON</div>
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">VARTA</div>
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">BOSCH</div>
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">ACDelco</div>
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">SOLITE</div>
+          <div class="flex items-center justify-center rounded-xl border border-[#22D3EE]/20 bg-navy/80 px-3 py-2.5 text-sm font-extrabold tracking-wide text-white transition-colors hover:border-electric">HANKOOK</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.7 Interactive Quick Battery & Arrival Estimator -->
+    <section id="estimator" class="border-t border-[#22D3EE]/20 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="est_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">تقدير فوري</span>
+          <h2 data-i18n="est_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">احسب وقت الوصول والبطارية المناسبة لسيارتك</h2>
+          <p data-i18n="est_sub" class="mt-2.5 text-sm text-slate-300 sm:text-base">
+            اختر نوع سيارتك ومنطقتك في قطر لمعرفة وقت الوصول المتوقع وطلب الفني فوراً.
+          </p>
+        </div>
+
+        <div class="mt-9 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+          <!-- Controls -->
+          <div class="rounded-3xl border border-[#22D3EE]/20 bg-navy-light p-6 sm:p-7 lg:col-span-7">
+            <!-- Step A: Car Type -->
+            <div>
+              <label data-i18n="est_car_label" class="block text-sm font-extrabold text-electric">
+                1. اختر نوع السيارة
+              </label>
+              <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <button
+                  type="button"
+                  data-car="sedan"
+                  onclick="selectCar('sedan')"
+                  class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
+                >
+                  <i data-lucide="car" class="h-4 w-4"></i>
+                  <span data-i18n="car_sedan">سيدان</span>
+                </button>
+                <button
+                  type="button"
+                  data-car="suv"
+                  onclick="selectCar('suv')"
+                  class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
+                >
+                  <i data-lucide="truck" class="h-4 w-4"></i>
+                  <span data-i18n="car_suv">دفع رباعي / SUV</span>
+                </button>
+                <button
+                  type="button"
+                  data-car="luxury"
+                  onclick="selectCar('luxury')"
+                  class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
+                >
+                  <i data-lucide="shield" class="h-4 w-4"></i>
+                  <span data-i18n="car_luxury">فاخرة / أوروبية</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step B: Area in Qatar -->
+            <div class="mt-6">
+              <label data-i18n="est_area_label" class="block text-sm font-extrabold text-electric">
+                2. اختر منطقتك في قطر
+              </label>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" data-area="sadd" onclick="selectArea('sadd')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_sadd">السد</button>
+                <button type="button" data-area="lusail" onclick="selectArea('lusail')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_lusail">لوسيل</button>
+                <button type="button" data-area="westbay" onclick="selectArea('westbay')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_westbay">الخليج الغربي</button>
+                <button type="button" data-area="wakrah" onclick="selectArea('wakrah')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_wakrah">الوكرة</button>
+                <button type="button" data-area="rayyan" onclick="selectArea('rayyan')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_rayyan">الريان</button>
+                <button type="button" data-area="industrial" onclick="selectArea('industrial')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_industrial">المنطقة الصناعية</button>
+                <button type="button" data-area="other" onclick="selectArea('other')" class="est-area-btn rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-bold transition-all active:scale-95" data-i18n="est_area_other">منطقة أخرى</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Card -->
+          <div class="flex flex-col justify-between rounded-3xl border border-[#22D3EE]/30 bg-gradient-to-br from-navy-light to-navy p-6 shadow-2xl sm:p-7 lg:col-span-5">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-electric/10 px-3 py-1 text-xs font-bold text-electric">
+                <i data-lucide="clock" class="h-3.5 w-3.5"></i>
+                <span data-i18n="est_result_badge">وقت الوصول المتوقع</span>
+              </div>
+
+              <div id="est-eta-text" class="mt-3 text-2xl font-black text-white sm:text-3xl">
+                20–30 دقيقة إلى السد
+              </div>
+              <p id="est-spec-text" class="mt-2 text-sm font-medium text-slate-300">
+                بطاريات أصلية مناسبة لسيارات السيدان مع فحص مجاني للدينامو.
+              </p>
+
+              <!-- Memory-Saver Confirmation -->
+              <div class="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#22D3EE]/20 bg-navy/80 p-3.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                <i data-lucide="cpu" class="h-5 w-5 text-electric flex-shrink-0 mt-0.5"></i>
+                <span data-i18n="est_memory_saver">
+                  نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء التبديل للحفاظ على برمجة كمبيوتر السيارة وإعدادات الشاشة.
+                </span>
+              </div>
+            </div>
+
+            <a
+              id="est-wa-cta"
+              href="https://wa.me/97470032233"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-whatsapp px-5 py-4 text-sm font-extrabold text-white shadow-xl shadow-whatsapp/25 transition-all hover:bg-whatsapp-hover active:scale-95 sm:text-base"
+            >
+              <i data-lucide="message-circle" class="h-5 w-5"></i>
+              <span data-i18n="est_cta_btn">اطلب عبر واتساب بهذه التفاصيل</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -419,14 +540,196 @@
     </section>
   </main>
 
-  <!-- 6. Footer -->
-  <footer class="border-t border-[#22D3EE]/20 bg-navy py-8 pb-28 sm:pb-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 rtl:sm:text-right ltr:sm:text-left">
-      <div class="flex items-center gap-2 text-sm font-bold text-white">
-        <i data-lucide="zap" class="h-4 w-4 text-coral fill-coral"></i>
-        <span data-i18n="footer_brand">يلا فولت - قطر</span>
+  <!-- 5.2 Payment Methods & Guarantee Bar -->
+  <section aria-label="Payment Methods and Guarantee" class="border-t border-[#22D3EE]/20 bg-navy py-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col items-center justify-between gap-5 rounded-2xl border border-[#22D3EE]/25 bg-navy-light/70 p-5 sm:p-6 lg:flex-row">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <span data-i18n="pay_label" class="text-xs font-extrabold text-electric sm:text-sm">طرق الدفع المتوفرة:</span>
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
+            <i data-lucide="banknote" class="h-4 w-4 text-whatsapp"></i>
+            <span data-i18n="pay_cash">نقداً (كاش)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
+            <i data-lucide="credit-card" class="h-4 w-4 text-electric"></i>
+            <span data-i18n="pay_pos">بطاقة / جهاز دفع متنقل</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
+            <i data-lucide="smartphone" class="h-4 w-4 text-white"></i>
+            <span>Apple Pay</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
+            <i data-lucide="send" class="h-4 w-4 text-coral"></i>
+            <span data-i18n="pay_fawran">تحويل فوران (Fawran)</span>
+          </span>
+        </div>
+
+        <div class="inline-flex items-center gap-2 rounded-xl border border-whatsapp/40 bg-whatsapp/10 px-4 py-2 text-xs font-extrabold text-whatsapp sm:text-sm">
+          <i data-lucide="file-check-2" class="h-4 w-4 flex-shrink-0"></i>
+          <span data-i18n="pay_warranty">فاتورة رسمية وضمان 12–24 شهراً</span>
+        </div>
       </div>
-      <p data-i18n="footer_copy" class="text-xs text-slate-400 sm:text-sm">
+    </div>
+  </section>
+
+  <!-- 5.5 Customer Reviews -->
+  <section id="reviews" class="border-t border-[#22D3EE]/20 bg-navy-light/30 py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <span data-i18n="rev_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">آراء عملائنا</span>
+        <h2 data-i18n="rev_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">تقييمات السائقين في الدوحة</h2>
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <!-- Review 1 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
+          <div class="flex items-center gap-1 text-amber-400">
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+          </div>
+          <p data-i18n="rev_1_text" class="mt-3 text-sm leading-relaxed text-slate-200">
+            "السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال 25 دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"
+          </p>
+          <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+            <span data-i18n="rev_1_name" class="font-extrabold text-white">خالد المنصوري</span>
+            <span data-i18n="rev_1_area" class="font-bold text-electric">لوسيل</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
+          <div class="flex items-center gap-1 text-amber-400">
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+          </div>
+          <p data-i18n="rev_2_text" class="mt-3 text-sm leading-relaxed text-slate-200">
+            "أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."
+          </p>
+          <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+            <span data-i18n="rev_2_name" class="font-extrabold text-white">طارق الكواري</span>
+            <span data-i18n="rev_2_area" class="font-bold text-electric">السد</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
+          <div class="flex items-center gap-1 text-amber-400">
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+          </div>
+          <p data-i18n="rev_3_text" class="mt-3 text-sm leading-relaxed text-slate-200">
+            "تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."
+          </p>
+          <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs">
+            <span data-i18n="rev_3_name" class="font-extrabold text-white">عمر السليطي</span>
+            <span data-i18n="rev_3_area" class="font-bold text-electric">الوكرة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5.8 Interactive FAQ Accordion -->
+  <section id="faq" class="border-t border-[#22D3EE]/20 py-14 sm:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center">
+        <span data-i18n="faq_eyebrow" class="text-xs font-bold tracking-wider text-electric uppercase sm:text-sm">الأسئلة الشائعة</span>
+        <h2 data-i18n="faq_title" class="mt-2 text-2xl font-black text-white sm:text-3xl">أسئلة تهمك قبل الطلب</h2>
+      </div>
+
+      <div class="mt-9 space-y-3">
+        <!-- FAQ 1 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
+          <button type="button" onclick="toggleFaq(0)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
+            <span data-i18n="faq_1_q">كم مدة الضمان على البطاريات؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
+            <span data-i18n="faq_1_a">نوفر ضماناً رسمياً يتراوح بين 12 إلى 24 شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.</span>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
+          <button type="button" onclick="toggleFaq(1)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
+            <span data-i18n="faq_2_q">هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
+            <span data-i18n="faq_2_a">لا إطلاقاً. نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.</span>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
+          <button type="button" onclick="toggleFaq(2)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
+            <span data-i18n="faq_3_q">هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
+            <span data-i18n="faq_3_a">نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.</span>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
+          <button type="button" onclick="toggleFaq(3)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
+            <span data-i18n="faq_4_q">ما هي طرق الدفع المتاحة عندكم؟</span>
+            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
+            <span data-i18n="faq_4_a">نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل (POS)، وApple Pay، بالإضافة إلى التحويل الفوري (فوران).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer -->
+  <footer class="border-t border-[#22D3EE]/20 bg-navy py-10 pb-28 sm:pb-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col items-center justify-between gap-6 border-b border-white/10 pb-6 text-center md:flex-row md:text-start">
+        <div class="flex flex-col items-center gap-1.5 md:items-start">
+          <div class="flex items-center gap-2 text-base font-extrabold text-white">
+            <i data-lucide="zap" class="h-4 w-4 text-coral fill-coral"></i>
+            <span data-i18n="footer_brand">يلا فولت - قطر</span>
+          </div>
+          <span data-i18n="footer_hours" class="text-xs font-semibold text-electric">
+            متاحون 24/7 على مدار الساعة في جميع مناطق قطر
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="tel:+97470032233"
+            class="inline-flex items-center gap-2 rounded-xl border border-[#22D3EE]/25 bg-navy-light px-4 py-2 text-xs font-bold text-white transition-colors hover:border-electric sm:text-sm"
+          >
+            <i data-lucide="phone" class="h-4 w-4 text-coral"></i>
+            <span dir="ltr">+974 7003 2233</span>
+          </a>
+          <a
+            data-wa-link
+            href="https://wa.me/97470032233"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-whatsapp-hover sm:text-sm"
+          >
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span data-i18n="footer_wa">واتساب</span>
+          </a>
+        </div>
+      </div>
+
+      <p data-i18n="footer_copy" class="mt-6 text-center text-xs text-slate-400 sm:text-sm">
         © 2026 يلا فولت - قطر. جميع الحقوق محفوظة.
       </p>
     </div>
@@ -508,6 +811,53 @@
         footer_brand: 'يلا فولت - قطر',
         footer_copy: '© 2026 يلا فولت - قطر. جميع الحقوق محفوظة.',
         float_wa: 'واتساب سريع',
+        brands_title: 'ماركات عالمية أصلية متوفرة لدينا',
+        est_eyebrow: 'تقدير فوري',
+        est_title: 'احسب وقت الوصول والبطارية المناسبة لسيارتك',
+        est_sub: 'اختر نوع سيارتك ومنطقتك في قطر لمعرفة وقت الوصول المتوقع وطلب الفني فوراً.',
+        est_car_label: '1. اختر نوع السيارة',
+        car_sedan: 'سيدان',
+        car_suv: 'دفع رباعي / SUV',
+        car_luxury: 'فاخرة / أوروبية',
+        est_area_label: '2. اختر منطقتك في قطر',
+        est_area_sadd: 'السد',
+        est_area_lusail: 'لوسيل',
+        est_area_westbay: 'الخليج الغربي',
+        est_area_wakrah: 'الوكرة',
+        est_area_rayyan: 'الريان',
+        est_area_industrial: 'المنطقة الصناعية',
+        est_area_other: 'منطقة أخرى',
+        est_result_badge: 'وقت الوصول المتوقع',
+        est_memory_saver: 'نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء التبديل للحفاظ على برمجة كمبيوتر السيارة وإعدادات الشاشة.',
+        est_cta_btn: 'اطلب عبر واتساب بهذه التفاصيل',
+        pay_label: 'طرق الدفع المتوفرة:',
+        pay_cash: 'نقداً (كاش)',
+        pay_pos: 'بطاقة / جهاز دفع متنقل',
+        pay_fawran: 'تحويل فوران (Fawran)',
+        pay_warranty: 'فاتورة رسمية وضمان 12–24 شهراً',
+        rev_eyebrow: 'آراء عملائنا',
+        rev_title: 'تقييمات السائقين في الدوحة',
+        rev_1_text: '"السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال 25 دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"',
+        rev_1_name: 'خالد المنصوري',
+        rev_1_area: 'لوسيل',
+        rev_2_text: '"أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."',
+        rev_2_name: 'طارق الكواري',
+        rev_2_area: 'السد',
+        rev_3_text: '"تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."',
+        rev_3_name: 'عمر السليطي',
+        rev_3_area: 'الوكرة',
+        faq_eyebrow: 'الأسئلة الشائعة',
+        faq_title: 'أسئلة تهمك قبل الطلب',
+        faq_1_q: 'كم مدة الضمان على البطاريات؟',
+        faq_1_a: 'نوفر ضماناً رسمياً يتراوح بين 12 إلى 24 شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.',
+        faq_2_q: 'هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟',
+        faq_2_a: 'لا إطلاقاً. نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.',
+        faq_3_q: 'هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟',
+        faq_3_a: 'نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.',
+        faq_4_q: 'ما هي طرق الدفع المتاحة عندكم؟',
+        faq_4_a: 'نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل (POS)، وApple Pay، بالإضافة إلى التحويل الفوري (فوران).',
+        footer_hours: 'متاحون 24/7 على مدار الساعة في جميع مناطق قطر',
+        footer_wa: 'واتساب',
         wa_url: 'https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9'
       },
       en: {
@@ -568,9 +918,159 @@
         footer_brand: 'Yalla Volt - Qatar',
         footer_copy: '© 2026 Yalla Volt - Qatar. All rights reserved.',
         float_wa: 'WhatsApp Us',
+        brands_title: 'Trusted Genuine Battery Brands in Stock',
+        est_eyebrow: 'Instant Estimate',
+        est_title: 'Quick Battery & Arrival Estimator',
+        est_sub: 'Select your car type and location in Qatar to see your estimated arrival time and order immediately.',
+        est_car_label: '1. Select Your Car Type',
+        car_sedan: 'Sedan',
+        car_suv: 'SUV / 4x4',
+        car_luxury: 'Luxury / European',
+        est_area_label: '2. Select Your Area in Qatar',
+        est_area_sadd: 'Al Sadd',
+        est_area_lusail: 'Lusail',
+        est_area_westbay: 'West Bay',
+        est_area_wakrah: 'Al Wakrah',
+        est_area_rayyan: 'Al Rayyan',
+        est_area_industrial: 'Industrial Area',
+        est_area_other: 'Other Area',
+        est_result_badge: 'Estimated Arrival Time',
+        est_memory_saver: 'A Memory-Saver device is connected during replacement so your ECU, radio, and car computer settings are never lost.',
+        est_cta_btn: 'Order via WhatsApp with These Details',
+        pay_label: 'Accepted Payments:',
+        pay_cash: 'Cash',
+        pay_pos: 'On-Site Card / POS',
+        pay_fawran: 'Fawran Transfer',
+        pay_warranty: 'Official Invoice & 12–24 Month Warranty',
+        rev_eyebrow: 'Customer Reviews',
+        rev_title: 'Trusted by Drivers Across Doha',
+        rev_1_text: '"My car wouldn’t start in Lusail late at night. Messaged them on WhatsApp and the technician arrived in 25 mins, used a memory saver, and gave me an official warranty invoice."',
+        rev_1_name: 'Khalid Al-Mansoori',
+        rev_1_area: 'Lusail',
+        rev_2_text: '"Fastest roadside service in Al Sadd. They tested my old battery and alternator for free before replacing it, and I paid right at my car with Apple Pay / Card."',
+        rev_2_name: 'Tariq Al-Kuwari',
+        rev_2_area: 'Al Sadd',
+        rev_3_text: '"Clear pricing upfront with zero hidden fees. Reached Al Wakrah in 30 minutes and installed a genuine Amaron battery with full warranty."',
+        rev_3_name: 'Omar Al-Sulaiti',
+        rev_3_area: 'Al Wakrah',
+        faq_eyebrow: 'FAQ',
+        faq_title: 'Frequently Asked Questions',
+        faq_1_q: 'How long is the battery warranty?',
+        faq_1_a: 'All batteries include an official 12 to 24-month warranty depending on the brand and model, backed by a printed/digital invoice.',
+        faq_2_q: 'Will my car computer or radio settings be lost during replacement?',
+        faq_2_a: 'No. Our technicians connect a Memory-Saver device before disconnecting the old battery so your ECU, screen, and settings stay intact.',
+        faq_3_q: 'Do you test the battery and alternator before replacing it?',
+        faq_3_a: 'Yes! We run a complimentary digital battery and alternator charging check first to confirm the battery is actually the issue.',
+        faq_4_q: 'What payment methods do you accept on-site?',
+        faq_4_a: 'We accept Cash, On-Site Card / POS terminal, Apple Pay, and Qatar’s instant Fawran bank transfer.',
+        footer_hours: 'Open 24/7 Across All Areas of Qatar',
+        footer_wa: 'WhatsApp',
         wa_url: 'https://wa.me/97470032233?text=Hello%20Yalla%20Volt%2C%20I%20need%20a%20car%20battery%20replacement%20service'
       }
     };
+
+    const estimatorData = {
+      areas: {
+        sadd: { ar: 'السد', en: 'Al Sadd', mins: '20–30' },
+        lusail: { ar: 'لوسيل', en: 'Lusail', mins: '25–35' },
+        westbay: { ar: 'الخليج الغربي', en: 'West Bay', mins: '20–30' },
+        wakrah: { ar: 'الوكرة', en: 'Al Wakrah', mins: '25–40' },
+        rayyan: { ar: 'الريان', en: 'Al Rayyan', mins: '20–35' },
+        industrial: { ar: 'المنطقة الصناعية', en: 'Industrial Area', mins: '20–30' },
+        other: { ar: 'موقعك في قطر', en: 'Your Location in Qatar', mins: '25–45' }
+      },
+      cars: {
+        sedan: {
+          ar: 'سيدان',
+          en: 'Sedan',
+          specAr: 'بطاريات أصلية قياسية وEFB مناسبة لسيارات السيدان مع فحص مجاني للدينامو.',
+          specEn: 'Genuine Standard & EFB batteries ideal for sedans, with free alternator check.'
+        },
+        suv: {
+          ar: 'دفع رباعي / SUV',
+          en: 'SUV / 4x4',
+          specAr: 'بطاريات عالية القدرة (High-CCA) تتحمل حرارة الصيف لسيارات الدفع الرباعي.',
+          specEn: 'Heavy-duty High-CCA batteries built for Qatar heat and SUVs/4x4s.'
+        },
+        luxury: {
+          ar: 'فاخرة / أوروبية',
+          en: 'Luxury / European',
+          specAr: 'بطاريات AGM أصلية (Varta / Bosch) مخصصة للسيارات الأوروبية والفاخرة.',
+          specEn: 'Genuine AGM batteries (Varta / Bosch) engineered for luxury & European cars.'
+        }
+      }
+    };
+
+    let selectedCar = 'sedan';
+    let selectedArea = 'sadd';
+
+    function selectCar(car) {
+      selectedCar = car;
+      updateEstimator();
+    }
+
+    function selectArea(area) {
+      selectedArea = area;
+      updateEstimator();
+    }
+
+    function updateEstimator() {
+      const areaObj = estimatorData.areas[selectedArea];
+      const carObj = estimatorData.cars[selectedCar];
+      const isAr = currentLang === 'ar';
+
+      document.querySelectorAll('.est-car-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-car') === selectedCar;
+        btn.classList.toggle('border-electric', active);
+        btn.classList.toggle('bg-electric/15', active);
+        btn.classList.toggle('text-electric', active);
+        btn.classList.toggle('border-[#22D3EE]/20', !active);
+        btn.classList.toggle('bg-navy', !active);
+        btn.classList.toggle('text-slate-200', !active);
+      });
+
+      document.querySelectorAll('.est-area-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-area') === selectedArea;
+        btn.classList.toggle('border-electric', active);
+        btn.classList.toggle('bg-electric/15', active);
+        btn.classList.toggle('text-electric', active);
+        btn.classList.toggle('border-[#22D3EE]/20', !active);
+        btn.classList.toggle('bg-navy', !active);
+        btn.classList.toggle('text-slate-200', !active);
+      });
+
+      const etaEl = document.getElementById('est-eta-text');
+      const specEl = document.getElementById('est-spec-text');
+      const waCta = document.getElementById('est-wa-cta');
+
+      if (etaEl) {
+        etaEl.textContent = isAr
+          ? `${areaObj.mins} دقيقة إلى ${areaObj.ar}`
+          : `${areaObj.mins} mins to ${areaObj.en}`;
+      }
+      if (specEl) {
+        specEl.textContent = isAr ? carObj.specAr : carObj.specEn;
+      }
+      if (waCta) {
+        const msg = isAr
+          ? `السلام عليكم يلا فولت، أحتاج خدمة بطارية سيارة.\nنوع السيارة: ${carObj.ar}\nالمنطقة: ${areaObj.ar}`
+          : `Hello Yalla Volt, I need a mobile car battery replacement.\nCar Type: ${carObj.en}\nArea: ${areaObj.en}`;
+        waCta.setAttribute('href', `https://wa.me/97470032233?text=${encodeURIComponent(msg)}`);
+      }
+    }
+
+    function toggleFaq(index) {
+      const panels = document.querySelectorAll('.faq-panel');
+      const chevrons = document.querySelectorAll('.faq-chevron');
+      panels.forEach((panel, i) => {
+        const isTarget = i === index;
+        const shouldOpen = isTarget && panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !shouldOpen);
+        if (chevrons[i]) {
+          chevrons[i].classList.toggle('rotate-180', shouldOpen);
+        }
+      });
+    }
 
     let currentLang = 'ar';
 
@@ -598,6 +1098,8 @@
 
       const toggleLabel = document.getElementById('lang-toggle-label');
       if (toggleLabel) toggleLabel.textContent = t.lang_btn;
+
+      updateEstimator();
     }
 
     function toggleLanguage() {
@@ -618,8 +1120,7 @@
 
     (function renderTransparentBrandAssets() {
       const heroImg = document.getElementById('hero-mascot-banner');
-      const logoImg = document.getElementById('navbar-mascot-logo');
-      if (!heroImg && !logoImg) return;
+      if (!heroImg) return;
 
       const srcImg = new Image();
       srcImg.onload = function () {
@@ -712,27 +1213,8 @@
         }
 
         ctx.putImageData(imgData, 0, 0);
-
-        if (heroImg) {
-          heroImg.src = canvas.toDataURL('image/png');
-          heroImg.classList.remove('opacity-0');
-        }
-
-        if (logoImg) {
-          const sx = Math.round(w * 0.09);
-          const sy = Math.round(h * 0.03);
-          const sw = Math.round(w * 0.30);
-          const sh = Math.round(h * 0.94);
-
-          const navCanvas = document.createElement('canvas');
-          navCanvas.width = sw;
-          navCanvas.height = sh;
-          const navCtx = navCanvas.getContext('2d');
-          navCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
-
-          logoImg.src = navCanvas.toDataURL('image/png');
-          logoImg.classList.remove('opacity-0');
-        }
+        heroImg.src = canvas.toDataURL('image/png');
+        heroImg.classList.remove('opacity-0');
       };
       srcImg.src = 'assets/yalla-volt-banner.jpg';
     })();
