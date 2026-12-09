@@ -45,9 +45,6 @@
     };
   </script>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <style>
     html, body {
       overflow-x: hidden;
@@ -96,58 +93,90 @@
     .turbo-pulse-active {
       animation: turboPulse 0.7s ease-out forwards;
     }
-    /* Floating Companion Mascot Dynamic Poses & Reactions */
-    @keyframes guideWave {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-4px) rotate(-5deg); }
-      75% { transform: translateY(-2px) rotate(4deg); }
+    /* Multi-Part 3D SVG Robot Mascot Animations */
+    @keyframes robotBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-3px) scaleY(1.02); }
     }
-    @keyframes guideNod {
-      0%, 100% { transform: rotate(0deg) translateY(0); box-shadow: 0 0 16px rgba(0, 210, 255, 0.35); }
-      50% { transform: rotate(5deg) translateY(-3px); box-shadow: 0 0 24px rgba(0, 210, 255, 0.65); }
+    @keyframes armWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-18deg); }
     }
-    @keyframes guideCurious {
-      0%, 100% { transform: rotate(-4deg) translateY(0); }
-      50% { transform: rotate(4deg) translateY(-4px); }
+    @keyframes armCheer {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(16deg) translateY(-4px); }
     }
-    @keyframes companionTurboJump {
-      0% { transform: translateY(0) scale(1); }
-      30% { transform: translateY(-14px) scale(1.14) rotate(-6deg); }
-      60% { transform: translateY(2px) scale(0.95) rotate(3deg); }
-      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    @keyframes legBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
     }
-    @keyframes companionSparkNod {
-      0% { transform: rotate(0deg) scale(1); }
-      35% { transform: rotate(10deg) scale(1.12); }
-      70% { transform: rotate(-5deg) scale(1.04); }
-      100% { transform: rotate(0deg) scale(1); }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
     }
-    @keyframes companionSpinBounce {
-      0% { transform: scale(1) rotate(0deg); }
-      40% { transform: scale(1.16) rotate(180deg); }
-      75% { transform: scale(0.94) rotate(350deg); }
-      100% { transform: scale(1) rotate(360deg); }
+    @keyframes somersaultJump {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-22px) rotate(180deg) scale(1.15); }
+      70% { transform: translateY(-6px) rotate(360deg) scale(1.05); }
+      85% { transform: translateY(2px) rotate(360deg) scale(0.96); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
     }
-    .pose-hero {
-      animation: guideWave 2.2s ease-in-out infinite;
+    @keyframes sparkBurst {
+      0% { opacity: 0; transform: scale(0.6); }
+      30% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 0; transform: scale(1.45); }
     }
-    .pose-estimator {
+    #robot-svg {
+      animation: robotBreathe 3.2s ease-in-out infinite;
+      transform-origin: center bottom;
+      filter: drop-shadow(0 8px 16px rgba(0, 210, 255, 0.28));
+    }
+    .robot-eye-group {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.2s ease-in-out infinite;
+    }
+    .robot-arm-right {
+      transform-box: fill-box;
+      transform-origin: 15% 20%;
+    }
+    .robot-arm-left {
+      transform-box: fill-box;
+      transform-origin: 85% 20%;
+    }
+    .robot-legs {
+      animation: legBounce 2.2s ease-in-out infinite;
+    }
+    /* Section Poses */
+    .pose-hero .robot-arm-right {
+      animation: armWave 1.6s ease-in-out infinite;
+    }
+    .pose-estimator #robot-svg {
       transform: rotate(-7deg) translateY(-2px);
     }
-    .pose-brands {
-      animation: guideNod 2.4s ease-in-out infinite;
+    .pose-estimator .robot-arm-left {
+      animation: armCheer 1.4s ease-in-out infinite;
     }
-    .pose-faq {
-      animation: guideCurious 2s ease-in-out infinite;
+    .pose-brands #robot-svg {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.65));
     }
-    .companion-turbo-jump {
-      animation: companionTurboJump 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    .pose-brands .robot-arm-left,
+    .pose-brands .robot-arm-right {
+      animation: armCheer 1.8s ease-in-out infinite;
     }
-    .companion-spark-nod {
-      animation: companionSparkNod 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    .pose-faq #robot-head-cap {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: rotate(7deg);
     }
-    .companion-spin-bounce {
-      animation: companionSpinBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    .companion-somersault {
+      animation: somersaultJump 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .sparks-active {
+      animation: sparkBurst 0.75s ease-out forwards;
     }
     /* Spotlight + Mobile Touch Cards */
     .spotlight-card {
@@ -231,7 +260,7 @@
           id="navbar-mascot-logo"
           src="assets/yalla-volt-banner.jpg"
           alt="شعار يلا فولت"
-          class="h-9 w-9 sm:h-11 sm:w-11 rounded-xl object-cover object-[22%_center] flex-shrink-0 transition-all duration-200 group-hover:scale-105"
+          class="h-10 w-11 sm:h-11 sm:w-12 object-cover object-[22%_center] mix-blend-lighten flex-shrink-0 transition-transform duration-200 group-hover:scale-105"
         />
         <div class="flex flex-col leading-tight">
           <span data-i18n-html="nav_brand" class="text-[13px] font-extrabold tracking-wide text-white whitespace-nowrap sm:text-lg">
@@ -252,7 +281,7 @@
           aria-label="Switch Language"
           class="inline-flex items-center gap-1 rounded-full border border-[#22D3EE]/40 bg-navy-light px-2.5 py-1.5 text-[11px] font-extrabold text-electric transition-all hover:border-electric hover:bg-electric/10 active:scale-95 sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-sm"
         >
-          <i data-lucide="globe" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+          <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span id="lang-toggle-label">EN</span>
         </button>
 
@@ -263,7 +292,7 @@
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 rounded-xl bg-whatsapp px-2.5 py-1.5 text-[11px] font-bold text-white whitespace-nowrap shadow-lg shadow-whatsapp/20 transition-all hover:bg-whatsapp-hover active:scale-95 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
         >
-          <i data-lucide="message-circle" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+          <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
           <span data-i18n="nav_wa">اطلب عبر واتساب</span>
         </a>
       </div>
@@ -306,7 +335,7 @@
                 rel="noopener noreferrer"
                 class="btn-shimmer inline-flex items-center justify-center gap-3 rounded-2xl bg-whatsapp px-7 py-4 text-lg font-extrabold text-white shadow-xl shadow-whatsapp/25 transition-all hover:-translate-y-0.5 hover:bg-whatsapp-hover active:scale-95"
               >
-                <i data-lucide="message-circle" class="h-6 w-6"></i>
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                 <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
               </a>
 
@@ -315,7 +344,7 @@
                 href="tel:+97470032233"
                 class="inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-[#22D3EE]/40 bg-navy-light/90 px-7 py-4 text-lg font-bold text-white transition-all hover:-translate-y-0.5 hover:border-electric hover:bg-navy-light active:scale-95"
               >
-                <i data-lucide="phone-call" class="h-5 w-5 text-coral"></i>
+                <svg class="h-5 w-5 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg>
                 <span data-i18n="cta_call">اتصال مباشر</span>
               </a>
             </div>
@@ -323,15 +352,15 @@
             <!-- Quick Trust Indicators -->
             <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-semibold text-slate-300 lg:justify-start">
               <div class="flex items-center gap-2">
-                <i data-lucide="clock" class="h-4 w-4 text-electric"></i>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span data-i18n="trust_1">وصول سريع لموقعك</span>
               </div>
               <div class="flex items-center gap-2">
-                <i data-lucide="check-circle-2" class="h-4 w-4 text-electric"></i>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span data-i18n="trust_2">فحص مجاني للدينامو</span>
               </div>
               <div class="flex items-center gap-2">
-                <i data-lucide="shield-check" class="h-4 w-4 text-electric"></i>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
                 <span data-i18n="trust_3">ضمان معتمد وفاتورة رسمية</span>
               </div>
             </div>
@@ -371,7 +400,7 @@
                     id="hero-mascot-banner"
                     src="assets/yalla-volt-banner.jpg"
                     alt="شعار يلا فولت لخدمة البطاريات المتنقلة في قطر"
-                    class="animate-float h-auto w-full object-contain transition-all duration-300"
+                    class="animate-float h-auto w-full object-contain mix-blend-lighten transition-all duration-300"
                   />
                 </div>
               </div>
@@ -441,7 +470,7 @@
                   onclick="selectCar('sedan')"
                   class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
                 >
-                  <i data-lucide="car" class="h-4 w-4"></i>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
                   <span data-i18n="car_sedan">سيدان</span>
                 </button>
                 <button
@@ -450,7 +479,7 @@
                   onclick="selectCar('suv')"
                   class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
                 >
-                  <i data-lucide="truck" class="h-4 w-4"></i>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                   <span data-i18n="car_suv">دفع رباعي / SUV</span>
                 </button>
                 <button
@@ -459,7 +488,7 @@
                   onclick="selectCar('luxury')"
                   class="est-car-btn flex items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-all active:scale-95"
                 >
-                  <i data-lucide="shield" class="h-4 w-4"></i>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
                   <span data-i18n="car_luxury">فاخرة / أوروبية</span>
                 </button>
               </div>
@@ -486,7 +515,7 @@
           <div class="flex flex-col justify-between rounded-3xl border border-[#22D3EE]/30 bg-gradient-to-br from-navy-light to-navy p-6 shadow-2xl sm:p-7 lg:col-span-5">
             <div>
               <div class="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/30 bg-electric/10 px-3 py-1 text-xs font-bold text-electric">
-                <i data-lucide="clock" class="h-3.5 w-3.5"></i>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span data-i18n="est_result_badge">وقت الوصول المتوقع</span>
               </div>
 
@@ -499,7 +528,7 @@
 
               <!-- Memory-Saver Confirmation -->
               <div class="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#22D3EE]/20 bg-navy/80 p-3.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                <i data-lucide="cpu" class="h-5 w-5 text-electric flex-shrink-0 mt-0.5"></i>
+                <svg class="h-5 w-5 text-electric flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
                 <span data-i18n="est_memory_saver">
                   نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء التبديل للحفاظ على برمجة كمبيوتر السيارة وإعدادات الشاشة.
                 </span>
@@ -513,7 +542,7 @@
               rel="noopener noreferrer"
               class="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-whatsapp px-5 py-4 text-sm font-extrabold text-white shadow-xl shadow-whatsapp/25 transition-all hover:bg-whatsapp-hover active:scale-95 sm:text-base"
             >
-              <i data-lucide="message-circle" class="h-5 w-5"></i>
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
               <span data-i18n="est_cta_btn">اطلب عبر واتساب بهذه التفاصيل</span>
             </a>
           </div>
@@ -536,7 +565,7 @@
           <!-- Card 1 -->
           <div class="spotlight-card touch-card reveal group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
             <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric/15 text-electric transition-colors group-hover:bg-electric group-hover:text-navy">
-              <i data-lucide="zap" class="h-6 w-6"></i>
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
             </div>
             <h3 data-i18n="feat_1_title" class="text-lg font-extrabold text-white">وصول سريع لموقعك</h3>
             <p data-i18n="feat_1_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
@@ -547,7 +576,7 @@
           <!-- Card 2 -->
           <div style="transition-delay: 75ms;" class="spotlight-card touch-card reveal group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
             <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-coral/15 text-coral transition-colors group-hover:bg-coral group-hover:text-white">
-              <i data-lucide="battery-charging" class="h-6 w-6"></i>
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
             </div>
             <h3 data-i18n="feat_2_title" class="text-lg font-extrabold text-white">بطاريات أصلية 100%</h3>
             <p data-i18n="feat_2_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
@@ -558,7 +587,7 @@
           <!-- Card 3 -->
           <div style="transition-delay: 150ms;" class="spotlight-card touch-card reveal group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
             <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-electric/15 text-electric transition-colors group-hover:bg-electric group-hover:text-navy">
-              <i data-lucide="activity" class="h-6 w-6"></i>
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
             </div>
             <h3 data-i18n="feat_3_title" class="text-lg font-extrabold text-white">فحص مجاني شامل</h3>
             <p data-i18n="feat_3_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
@@ -569,7 +598,7 @@
           <!-- Card 4 -->
           <div style="transition-delay: 225ms;" class="spotlight-card touch-card reveal group rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6 transition-all hover:border-electric hover:-translate-y-1">
             <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-coral/15 text-coral transition-colors group-hover:bg-coral group-hover:text-white">
-              <i data-lucide="shield-check" class="h-6 w-6"></i>
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <h3 data-i18n="feat_4_title" class="text-lg font-extrabold text-white">ضمان حقيقي</h3>
             <p data-i18n="feat_4_desc" class="mt-2 text-sm leading-relaxed text-slate-300">
@@ -595,7 +624,7 @@
               <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
                 1
               </span>
-              <i data-lucide="map-pin" class="h-6 w-6 text-coral"></i>
+              <svg class="h-6 w-6 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
             <h3 data-i18n="step_1_title" class="text-lg font-extrabold text-white">الخطوة 1</h3>
             <p data-i18n="step_1_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -609,7 +638,7 @@
               <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
                 2
               </span>
-              <i data-lucide="navigation" class="h-6 w-6 text-coral"></i>
+              <svg class="h-6 w-6 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
             </div>
             <h3 data-i18n="step_2_title" class="text-lg font-extrabold text-white">الخطوة 2</h3>
             <p data-i18n="step_2_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -623,7 +652,7 @@
               <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-electric text-lg font-black text-navy shadow-lg shadow-electric/20">
                 3
               </span>
-              <i data-lucide="wrench" class="h-6 w-6 text-coral"></i>
+              <svg class="h-6 w-6 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             </div>
             <h3 data-i18n="step_3_title" class="text-lg font-extrabold text-white">الخطوة 3</h3>
             <p data-i18n="step_3_desc" class="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -650,34 +679,34 @@
             <!-- Area Pills -->
             <div class="mt-6 flex flex-wrap gap-2.5">
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_doha">الدوحة</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_doha">الدوحة</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_sadd">السد</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_sadd">السد</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_rayyan">الريان</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_rayyan">الريان</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_wakrah">الوكرة</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_wakrah">الوكرة</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_lusail">لوسيل</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_lusail">لوسيل</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_khor">الخور</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_khor">الخور</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy-light px-3.5 py-2 text-sm font-semibold text-white">
-                <i data-lucide="map-pin" class="h-4 w-4 text-electric"></i> <span data-i18n="area_ind">المنطقة الصناعية</span>
+                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> <span data-i18n="area_ind">المنطقة الصناعية</span>
               </span>
               <span class="inline-flex items-center gap-1.5 rounded-xl border border-coral/40 bg-coral/15 px-3.5 py-2 text-sm font-bold text-coral">
-                <i data-lucide="compass" class="h-4 w-4"></i> <span data-i18n="area_all">وجميع مناطق قطر</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span data-i18n="area_all">وجميع مناطق قطر</span>
               </span>
             </div>
 
             <!-- Working Hours Badge -->
             <div class="mt-6 inline-flex items-center gap-2.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-4 py-2.5 text-sm font-bold text-slate-200">
-              <i data-lucide="clock" class="h-5 w-5 text-electric flex-shrink-0"></i>
+              <svg class="h-5 w-5 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span data-i18n="hours_text">ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)</span>
             </div>
           </div>
@@ -698,7 +727,7 @@
                   rel="noopener noreferrer"
                   class="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-whatsapp px-6 py-4 text-base font-extrabold text-white shadow-lg shadow-whatsapp/25 transition-all hover:bg-whatsapp-hover active:scale-95"
                 >
-                  <i data-lucide="message-circle" class="h-5 w-5"></i>
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                   <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
                 </a>
 
@@ -706,7 +735,7 @@
                   href="tel:+97470032233"
                   class="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-[#22D3EE]/25 bg-navy px-6 py-4 text-base font-bold text-white transition-all hover:border-electric hover:text-electric active:scale-95"
                 >
-                  <i data-lucide="phone" class="h-5 w-5 text-coral"></i>
+                  <svg class="h-5 w-5 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <span><span data-i18n="contact_call_label">اتصال مباشر:</span> <span dir="ltr" class="font-extrabold">+974 7003 2233</span></span>
                 </a>
               </div>
@@ -725,25 +754,25 @@
         <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <span data-i18n="pay_label" class="text-xs font-extrabold text-electric sm:text-sm">طرق الدفع المتوفرة:</span>
           <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
-            <i data-lucide="banknote" class="h-4 w-4 text-whatsapp"></i>
+            <svg class="h-4 w-4 text-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
             <span data-i18n="pay_cash">نقداً (كاش)</span>
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
-            <i data-lucide="credit-card" class="h-4 w-4 text-electric"></i>
+            <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
             <span data-i18n="pay_pos">بطاقة / جهاز دفع متنقل</span>
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
-            <i data-lucide="smartphone" class="h-4 w-4 text-white"></i>
+            <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
             <span>Apple Pay</span>
           </span>
           <span class="inline-flex items-center gap-1.5 rounded-xl border border-[#22D3EE]/20 bg-navy px-3 py-1.5 text-xs font-bold text-white sm:text-sm">
-            <i data-lucide="send" class="h-4 w-4 text-coral"></i>
+            <svg class="h-4 w-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
             <span data-i18n="pay_fawran">تحويل فوران (Fawran)</span>
           </span>
         </div>
 
         <div class="inline-flex items-center gap-2 rounded-xl border border-whatsapp/40 bg-whatsapp/10 px-4 py-2 text-xs font-extrabold text-whatsapp sm:text-sm">
-          <i data-lucide="file-check-2" class="h-4 w-4 flex-shrink-0"></i>
+          <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
           <span data-i18n="pay_warranty">فاتورة رسمية وضمان 12–24 شهراً</span>
         </div>
       </div>
@@ -762,11 +791,11 @@
         <!-- Review 1 -->
         <div class="spotlight-card touch-card reveal rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
           <div class="flex items-center gap-1 text-amber-400">
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <p data-i18n="rev_1_text" class="mt-3 text-sm leading-relaxed text-slate-200">
             "السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال 25 دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"
@@ -780,11 +809,11 @@
         <!-- Review 2 -->
         <div style="transition-delay: 90ms;" class="spotlight-card touch-card reveal rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
           <div class="flex items-center gap-1 text-amber-400">
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <p data-i18n="rev_2_text" class="mt-3 text-sm leading-relaxed text-slate-200">
             "أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."
@@ -798,11 +827,11 @@
         <!-- Review 3 -->
         <div style="transition-delay: 180ms;" class="spotlight-card touch-card reveal rounded-2xl border border-[#22D3EE]/20 bg-navy-light p-6">
           <div class="flex items-center gap-1 text-amber-400">
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
-            <i data-lucide="star" class="h-4 w-4 fill-amber-400"></i>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="h-4 w-4 fill-amber-400" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           </div>
           <p data-i18n="rev_3_text" class="mt-3 text-sm leading-relaxed text-slate-200">
             "تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."
@@ -829,7 +858,7 @@
         <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
           <button type="button" onclick="toggleFaq(0)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
             <span data-i18n="faq_1_q">كم مدة الضمان على البطاريات؟</span>
-            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+            <svg class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
             <span data-i18n="faq_1_a">نوفر ضماناً رسمياً يتراوح بين 12 إلى 24 شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.</span>
@@ -840,7 +869,7 @@
         <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
           <button type="button" onclick="toggleFaq(1)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
             <span data-i18n="faq_2_q">هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟</span>
-            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+            <svg class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
             <span data-i18n="faq_2_a">لا إطلاقاً. نستخدم جهاز حفظ الذاكرة (Memory Saver) أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.</span>
@@ -851,7 +880,7 @@
         <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
           <button type="button" onclick="toggleFaq(2)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
             <span data-i18n="faq_3_q">هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟</span>
-            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+            <svg class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
             <span data-i18n="faq_3_a">نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.</span>
@@ -862,7 +891,7 @@
         <div class="rounded-2xl border border-[#22D3EE]/20 bg-navy-light overflow-hidden">
           <button type="button" onclick="toggleFaq(3)" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-start text-sm font-extrabold text-white sm:text-base">
             <span data-i18n="faq_4_q">ما هي طرق الدفع المتاحة عندكم؟</span>
-            <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200"></i>
+            <svg class="faq-chevron h-5 w-5 text-electric flex-shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div class="faq-panel hidden border-t border-[#22D3EE]/15 px-5 py-4 text-sm leading-relaxed text-slate-300">
             <span data-i18n="faq_4_a">نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل (POS)، وApple Pay، بالإضافة إلى التحويل الفوري (فوران).</span>
@@ -878,7 +907,7 @@
       <div class="flex flex-col items-center justify-between gap-6 border-b border-white/10 pb-6 text-center md:flex-row md:text-start">
         <div class="flex flex-col items-center gap-1.5 md:items-start">
           <div class="flex items-center gap-2 text-base font-extrabold text-white">
-            <i data-lucide="zap" class="h-4 w-4 text-coral fill-coral"></i>
+            <svg class="h-4 w-4 text-coral fill-coral" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
             <span data-i18n="footer_brand">يلا فولت - قطر</span>
           </div>
           <span data-i18n="footer_hours" class="text-xs font-semibold text-electric">
@@ -891,7 +920,7 @@
             href="tel:+97470032233"
             class="inline-flex items-center gap-2 rounded-xl border border-[#22D3EE]/25 bg-navy-light px-4 py-2 text-xs font-bold text-white transition-colors hover:border-electric sm:text-sm"
           >
-            <i data-lucide="phone" class="h-4 w-4 text-coral"></i>
+            <svg class="h-4 w-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span dir="ltr">+974 7003 2233</span>
           </a>
           <a
@@ -901,7 +930,7 @@
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-xl bg-whatsapp px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-whatsapp-hover sm:text-sm"
           >
-            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
             <span data-i18n="footer_wa">واتساب</span>
           </a>
         </div>
@@ -913,29 +942,123 @@
     </div>
   </footer>
 
-  <!-- Interactive Floating Mascot Robot Companion (Opposite corner from WhatsApp button) -->
+  <!-- Interactive Floating 3D-Styled Multi-Part SVG Robot Mascot (No Box Background) -->
   <div
     id="floating-guide"
-    class="fixed bottom-4 rtl:right-3 ltr:left-3 sm:bottom-5 sm:rtl:right-5 sm:ltr:left-5 z-40 flex items-end gap-2 transition-all duration-300"
+    class="fixed bottom-3 rtl:right-2 ltr:left-2 sm:bottom-4 sm:rtl:right-4 sm:ltr:left-4 z-40 flex items-end gap-1.5 sm:gap-2.5 transition-all duration-300"
   >
     <button
       id="guide-mascot-btn"
       type="button"
       onclick="toggleGuideBubble()"
-      aria-label="Yalla Volt Companion"
-      class="relative flex h-13 w-13 sm:h-15 sm:w-15 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#22D3EE]/60 bg-navy shadow-[0_0_20px_rgba(0,210,255,0.35)] transition-transform duration-200 hover:scale-105 focus:outline-none"
+      aria-label="Yalla Volt Mascot Companion"
+      class="pose-hero relative flex-shrink-0 bg-transparent p-0 focus:outline-none transition-transform duration-200 hover:scale-105"
     >
-      <img
-        id="guide-mascot-img"
-        src="assets/yalla-volt-banner.jpg"
-        alt="Yalla Volt Mascot Companion"
-        class="h-12 w-12 sm:h-14 sm:w-14 object-cover object-[22%_center] transition-transform duration-300"
-      />
+      <!-- Electric Sparks Overlay -->
+      <svg id="companion-sparks" class="pointer-events-none absolute -inset-2 h-24 w-24 opacity-0" viewBox="0 0 100 100" fill="none">
+        <path d="M50 4L54 16L46 16Z" fill="#00D2FF"/>
+        <path d="M90 32L78 36L82 28Z" fill="#FACC15"/>
+        <path d="M10 32L22 36L18 28Z" fill="#FF4B4B"/>
+        <path d="M84 72L72 64L78 58Z" fill="#00D2FF"/>
+        <path d="M16 72L28 64L22 58Z" fill="#FACC15"/>
+      </svg>
+
+      <!-- Multi-Part 3D-Shaded Yalla Volt Battery Robot SVG -->
+      <svg id="robot-svg" class="h-16 w-16 sm:h-20 sm:w-20 overflow-visible" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyMetal" x1="25" y1="35" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="55%" stop-color="#CBD5E1"/>
+            <stop offset="100%" stop-color="#64748B"/>
+          </linearGradient>
+          <linearGradient id="capBlue" x1="35" y1="8" x2="85" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00D2FF"/>
+            <stop offset="100%" stop-color="#1D4ED8"/>
+          </linearGradient>
+          <linearGradient id="visorRed" x1="35" y1="24" x2="88" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF4B4B"/>
+            <stop offset="100%" stop-color="#B91C1C"/>
+          </linearGradient>
+          <linearGradient id="shoeRed" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF4B4B"/>
+            <stop offset="100%" stop-color="#991B1B"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ground Shadow -->
+        <ellipse cx="60" cy="122" rx="26" ry="5" fill="#040B22" opacity="0.55"/>
+
+        <!-- Animated Legs & Sneakers -->
+        <g class="robot-legs">
+          <path d="M46 95V110" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+          <path d="M74 95V110" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+          <!-- Left Shoe -->
+          <rect x="34" y="108" width="18" height="9" rx="4.5" fill="url(#shoeRed)" stroke="#0F172A" stroke-width="1.5"/>
+          <path d="M36 115H50" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <!-- Right Shoe -->
+          <rect x="68" y="108" width="18" height="9" rx="4.5" fill="url(#shoeRed)" stroke="#0F172A" stroke-width="1.5"/>
+          <path d="M70 115H84" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Left Arm + Metallic Wrench -->
+        <g class="robot-arm-left">
+          <path d="M30 62C20 62 15 54 17 44" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="17" cy="43" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+          <!-- Wrench -->
+          <path d="M17 43L10 24" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="9" cy="21" r="5.5" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+          <rect x="6.5" y="15" width="4.5" height="6" fill="#09173C"/>
+        </g>
+
+        <!-- Right Waving Arm -->
+        <g class="robot-arm-right">
+          <path d="M90 62C101 60 106 49 102 38" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="102" cy="37" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+        </g>
+
+        <!-- 3D Battery Body -->
+        <rect x="30" y="38" width="60" height="58" rx="9" fill="url(#bodyMetal)" stroke="#1E3A8A" stroke-width="2.5"/>
+        <!-- Top Battery Lid -->
+        <rect x="27" y="34" width="66" height="10" rx="3.5" fill="#1E3A8A" stroke="#00D2FF" stroke-width="1.2"/>
+        <!-- Battery Terminals -->
+        <rect x="35" y="29" width="8" height="6" rx="1.5" fill="#FF4B4B"/>
+        <rect x="77" y="29" width="8" height="6" rx="1.5" fill="#00D2FF"/>
+
+        <!-- Expressive Eyes with Cursor-Tracking Pupils -->
+        <g class="robot-eye-group">
+          <ellipse cx="47" cy="58" rx="7.5" ry="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+          <ellipse cx="73" cy="58" rx="7.5" ry="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+          <g id="pupil-left">
+            <circle cx="47" cy="58" r="4" fill="#09173C"/>
+            <circle cx="48.5" cy="56" r="1.4" fill="#00D2FF"/>
+          </g>
+          <g id="pupil-right">
+            <circle cx="73" cy="58" r="4" fill="#09173C"/>
+            <circle cx="74.5" cy="56" r="1.4" fill="#00D2FF"/>
+          </g>
+        </g>
+
+        <!-- Cheerful Smile -->
+        <path d="M46 73C51 82 69 82 74 73Z" fill="#0F172A"/>
+        <path d="M51 79C55 81 65 81 69 79" stroke="#FF4B4B" stroke-width="2.5" stroke-linecap="round"/>
+
+        <!-- Chest Volt Bolt Emblem -->
+        <path d="M61 84L56 90H60L59 94L64 88H60L61 84Z" fill="#00D2FF"/>
+
+        <!-- Red & Blue Cap with Lightning Bolt -->
+        <g id="robot-head-cap">
+          <path d="M36 33C36 16 47 10 60 10C73 10 84 16 84 33Z" fill="url(#capBlue)" stroke="#0F172A" stroke-width="2"/>
+          <!-- Visor -->
+          <path d="M34 32C48 27 75 27 92 33C86 37 44 37 34 32Z" fill="url(#visorRed)" stroke="#0F172A" stroke-width="1.8"/>
+          <!-- Cap Lightning Emblem -->
+          <path d="M62 14L56 22H61L58 28L66 20H61L62 14Z" fill="#FF4B4B" stroke="#FACC15" stroke-width="0.9"/>
+        </g>
+      </svg>
     </button>
 
     <div
       id="guide-speech-bubble"
-      class="mb-1.5 max-w-[190px] sm:max-w-[250px] rounded-2xl rtl:rounded-br-sm ltr:rounded-bl-sm border border-[#22D3EE]/45 bg-navy-light/95 px-3 py-2 text-[11px] sm:text-xs font-bold leading-snug text-white shadow-xl backdrop-blur-md transition-all duration-200"
+      class="mb-4 max-w-[185px] sm:max-w-[240px] rounded-2xl rtl:rounded-br-sm ltr:rounded-bl-sm border border-[#22D3EE]/45 bg-navy-light/95 px-3 py-2 text-[11px] sm:text-xs font-bold leading-snug text-white shadow-xl backdrop-blur-md transition-all duration-200"
     >
       <span id="guide-speech-text">أهلاً بك! بطاريتك تعطلت؟ أنا جاهز للانطلاق إليك! ⚡</span>
     </div>
@@ -952,7 +1075,7 @@
   >
     <span class="relative flex h-6 w-6 items-center justify-center">
       <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40"></span>
-      <i data-lucide="message-circle" class="relative h-6 w-6"></i>
+      <svg class="relative h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
     </span>
     <span data-i18n="float_wa" class="hidden sm:inline text-sm font-extrabold">واتساب سريع</span>
   </a>
@@ -1214,7 +1337,7 @@
       selectedCar = car;
       updateEstimator();
       if (typeof triggerCompanionReaction === 'function') {
-        triggerCompanionReaction('estimator_pick', 'companion-turbo-jump');
+        triggerCompanionReaction('estimator_pick', 'companion-somersault');
       }
     }
 
@@ -1222,7 +1345,7 @@
       selectedArea = area;
       updateEstimator();
       if (typeof triggerCompanionReaction === 'function') {
-        triggerCompanionReaction('estimator_pick', 'companion-turbo-jump');
+        triggerCompanionReaction('estimator_pick', 'companion-somersault');
       }
     }
 
@@ -1285,7 +1408,7 @@
         }
       });
       if (opened && typeof triggerCompanionReaction === 'function') {
-        triggerCompanionReaction('faq_open', 'companion-spark-nod');
+        triggerCompanionReaction('faq_open', 'companion-somersault');
       }
     }
 
@@ -1337,10 +1460,6 @@
         applyLanguage(deviceLang.startsWith('ar') ? 'ar' : 'en');
       }
     })();
-
-    try {
-      if (window.lucide) lucide.createIcons();
-    } catch (e) {}
 
     (function renderTransparentBrandAssets() {
       const heroImg = document.getElementById('hero-mascot-banner');
@@ -1441,8 +1560,7 @@
           heroImg.src = canvas.toDataURL('image/png');
 
           const navLogo = document.getElementById('navbar-mascot-logo');
-          const guideLogo = document.getElementById('guide-mascot-img');
-          if (navLogo || guideLogo) {
+          if (navLogo) {
             const sx = Math.round(w * 0.09);
             const sy = Math.round(h * 0.03);
             const sw = Math.round(w * 0.30);
@@ -1453,16 +1571,9 @@
             mascotCanvas.height = sh;
             const mCtx = mascotCanvas.getContext('2d');
             mCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
-            const mascotPng = mascotCanvas.toDataURL('image/png');
 
-            if (navLogo) {
-              navLogo.src = mascotPng;
-              navLogo.className = 'h-9 sm:h-11 w-auto object-contain flex-shrink-0 transition-all duration-200 group-hover:scale-105';
-            }
-            if (guideLogo) {
-              guideLogo.src = mascotPng;
-              guideLogo.className = 'h-11 w-11 sm:h-13 sm:w-13 object-contain transition-transform duration-300';
-            }
+            navLogo.src = mascotCanvas.toDataURL('image/png');
+            navLogo.className = 'h-9 sm:h-11 w-auto object-contain flex-shrink-0 transition-all duration-200 group-hover:scale-105';
           }
         } catch (err) {
           // Graceful fallback to original JPG if canvas is tainted (e.g. file://)
@@ -1501,7 +1612,7 @@
     const guideMessages = {
       hero: {
         ar: 'أهلاً بك! بطاريتك تعطلت؟ أنا جاهز للانطلاق إليك! ⚡',
-        en: "Hi! Car battery dead? I'm ready to roll to you! ⚡"
+        en: "Hi! Battery dead? I'm ready to roll to you! ⚡"
       },
       estimator: {
         ar: 'اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! 🚗',
@@ -1513,7 +1624,7 @@
       },
       faq: {
         ar: 'عندك سؤال؟ اضغط على أي سؤال للتفاصيل 👇',
-        en: 'Got a question? Tap any FAQ item below 👇'
+        en: 'Got a question? Tap any FAQ below 👇'
       },
       estimator_pick: {
         ar: 'ممتاز! أقرب فني جاهز للانطلاق إليك الآن 🚀',
@@ -1542,63 +1653,76 @@
       bubble.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
     }
 
-    function triggerCompanionReaction(msgKey, animClass) {
-      const btn = document.getElementById('guide-mascot-btn');
+    function playCompanionSparksAndSomersault() {
+      const robotSvg = document.getElementById('robot-svg');
+      const sparks = document.getElementById('companion-sparks');
+      if (robotSvg) {
+        robotSvg.classList.remove('companion-somersault');
+        void robotSvg.getBoundingClientRect();
+        robotSvg.classList.add('companion-somersault');
+      }
+      if (sparks) {
+        sparks.classList.remove('sparks-active');
+        void sparks.getBoundingClientRect();
+        sparks.classList.add('sparks-active');
+      }
+    }
+
+    function triggerCompanionReaction(msgKey) {
       currentGuideSection = msgKey;
       reactionLockUntil = Date.now() + 3500;
       updateGuideBubbleText();
       openGuideBubble();
-
-      if (btn && animClass) {
-        btn.classList.remove('companion-turbo-jump', 'companion-spark-nod', 'companion-spin-bounce');
-        void btn.offsetWidth;
-        btn.classList.add(animClass);
-      }
+      playCompanionSparksAndSomersault();
     }
 
     function toggleGuideBubble() {
       const bubble = document.getElementById('guide-speech-bubble');
-      const btn = document.getElementById('guide-mascot-btn');
-      if (!bubble || !btn) return;
+      if (!bubble) return;
 
       isGuideBubbleOpen = !isGuideBubbleOpen;
       bubble.classList.toggle('opacity-0', !isGuideBubbleOpen);
       bubble.classList.toggle('scale-90', !isGuideBubbleOpen);
       bubble.classList.toggle('pointer-events-none', !isGuideBubbleOpen);
-
-      btn.classList.remove('companion-turbo-jump', 'companion-spark-nod', 'companion-spin-bounce');
-      void btn.offsetWidth;
-      btn.classList.add('companion-spin-bounce');
+      playCompanionSparksAndSomersault();
     }
 
     (function initInteractiveMotion() {
-      // 1. Desktop Cursor Tracking on Hero Mascot & Floating Companion
+      // 1. Cursor & Touch Tracking on Hero Mascot + Robot Eye Pupils
       const heroSec = document.getElementById('hero-section');
       const tiltEl = document.getElementById('hero-mascot-tilt');
       const guideBtn = document.getElementById('guide-mascot-btn');
-      if (window.matchMedia('(pointer: fine)').matches) {
-        if (heroSec && tiltEl) {
-          heroSec.addEventListener('mousemove', (e) => {
-            const rect = heroSec.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            tiltEl.style.transform = `perspective(800px) translate3d(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
-          });
-          heroSec.addEventListener('mouseleave', () => {
-            tiltEl.style.transform = 'perspective(800px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
-          });
-        }
-        if (guideBtn) {
-          document.addEventListener('mousemove', (e) => {
-            const rect = guideBtn.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
-            const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 360));
-            guideBtn.style.transform = `perspective(400px) rotateY(${(dx * 14).toFixed(1)}deg) rotateX(${(-dy * 12).toFixed(1)}deg)`;
-          }, { passive: true });
-        }
+      const pupilLeft = document.getElementById('pupil-left');
+      const pupilRight = document.getElementById('pupil-right');
+
+      if (window.matchMedia('(pointer: fine)').matches && heroSec && tiltEl) {
+        heroSec.addEventListener('mousemove', (e) => {
+          const rect = heroSec.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltEl.style.transform = `perspective(800px) translate3d(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
+        });
+        heroSec.addEventListener('mouseleave', () => {
+          tiltEl.style.transform = 'perspective(800px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
+        });
       }
+
+      const trackPupils = (clientX, clientY) => {
+        if (!guideBtn || !pupilLeft || !pupilRight) return;
+        const rect = guideBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-2.6, Math.min(2.6, (clientX - cx) / 140));
+        const dy = Math.max(-2.2, Math.min(2.2, (clientY - cy) / 140));
+        const t = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+        pupilLeft.style.transform = t;
+        pupilRight.style.transform = t;
+      };
+
+      document.addEventListener('mousemove', (e) => trackPupils(e.clientX, e.clientY), { passive: true });
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) trackPupils(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
 
       // 2. Cursor-tracking spotlight on feature & review cards
       document.querySelectorAll('.spotlight-card').forEach((card) => {
@@ -1641,7 +1765,6 @@
 
       // 4. Top 3px Electric-Cyan Scroll Progress Bar + Smart Companion Section Poses
       const progressBar = document.getElementById('scroll-progress');
-      const guideImg = document.getElementById('guide-mascot-img');
       const estSec = document.getElementById('estimator');
       const featSec = document.getElementById('features');
       const revSec = document.getElementById('reviews');
@@ -1653,7 +1776,7 @@
           progressBar.style.width = `${pct.toFixed(1)}%`;
         }
 
-        if (guideImg) {
+        if (guideBtn) {
           const viewMid = window.innerHeight * 0.45;
           let nextSec = 'hero';
           let nextPose = 'pose-hero';
@@ -1674,8 +1797,8 @@
             updateGuideBubbleText();
           }
 
-          guideImg.classList.remove('pose-hero', 'pose-estimator', 'pose-brands', 'pose-faq');
-          guideImg.classList.add(nextPose);
+          guideBtn.classList.remove('pose-hero', 'pose-estimator', 'pose-brands', 'pose-faq');
+          guideBtn.classList.add(nextPose);
         }
       };
 
