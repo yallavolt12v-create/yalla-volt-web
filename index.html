@@ -96,6 +96,33 @@
     .turbo-pulse-active {
       animation: turboPulse 0.7s ease-out forwards;
     }
+    /* Floating Guide Mascot Dynamic Poses */
+    @keyframes guideNod {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-3px); }
+    }
+    @keyframes guideBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    @keyframes guideTapBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.18) rotate(-6deg); }
+      70% { transform: scale(0.94) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .pose-estimator {
+      transform: rotate(-6deg) translateY(-2px);
+    }
+    .pose-brands {
+      animation: guideNod 2.4s ease-in-out infinite;
+    }
+    .pose-faq {
+      animation: guideBounce 1.8s ease-in-out infinite;
+    }
+    .guide-tap-bounce {
+      animation: guideTapBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
     /* Spotlight + Mobile Touch Cards */
     .spotlight-card {
       position: relative;
@@ -173,10 +200,12 @@
   <header class="sticky top-0 z-40 border-b border-[#22D3EE]/20 bg-navy/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
       <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0">
-        <span class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-electric/15 border border-[#22D3EE]/35 text-electric flex-shrink-0 transition-transform group-hover:scale-105">
-          <i data-lucide="zap" class="h-4 w-4 sm:h-5 sm:w-5 fill-electric"></i>
-        </span>
+      <a href="#" class="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0">
+        <img
+          id="navbar-mascot-logo"
+          alt="شعار يلا فولت"
+          class="h-9 sm:h-11 w-auto object-contain flex-shrink-0 opacity-0 transition-all duration-200 group-hover:scale-105"
+        />
         <div class="flex flex-col leading-tight">
           <span data-i18n-html="nav_brand" class="text-[13px] font-extrabold tracking-wide text-white whitespace-nowrap sm:text-lg">
             يلا فولت <span class="text-coral">|</span> Yalla Volt
@@ -856,6 +885,33 @@
     </div>
   </footer>
 
+  <!-- Interactive Floating Mini-Mascot Guide (Opposite corner from WhatsApp button) -->
+  <div
+    id="floating-guide"
+    class="fixed bottom-4 rtl:right-3 ltr:left-3 sm:bottom-5 sm:rtl:right-5 sm:ltr:left-5 z-40 flex items-end gap-2 opacity-0 translate-y-6 pointer-events-none transition-all duration-300"
+  >
+    <button
+      id="guide-mascot-btn"
+      type="button"
+      onclick="toggleGuideBubble()"
+      aria-label="Yalla Volt Guide"
+      class="relative flex-shrink-0 rounded-full p-1 transition-transform hover:scale-105 focus:outline-none"
+    >
+      <img
+        id="guide-mascot-img"
+        alt="Yalla Volt Guide Mascot"
+        class="h-12 w-auto sm:h-14 object-contain drop-shadow-[0_4px_12px_rgba(0,210,255,0.4)] transition-transform duration-300"
+      />
+    </button>
+
+    <div
+      id="guide-speech-bubble"
+      class="mb-2 max-w-[195px] sm:max-w-[245px] rounded-2xl rtl:rounded-br-sm ltr:rounded-bl-sm border border-[#22D3EE]/40 bg-navy-light/95 px-3 py-2 text-[11px] sm:text-xs font-bold leading-snug text-white shadow-xl backdrop-blur-md transition-all duration-200"
+    >
+      <span id="guide-speech-text">اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! ⚡</span>
+    </div>
+  </div>
+
   <!-- Sticky Floating WhatsApp Button -->
   <a
     data-wa-link
@@ -1221,6 +1277,9 @@
       if (toggleLabel) toggleLabel.textContent = t.lang_btn;
 
       updateEstimator();
+      if (typeof updateGuideBubbleText === 'function') {
+        updateGuideBubbleText();
+      }
     }
 
     function toggleLanguage() {
@@ -1336,6 +1395,30 @@
         ctx.putImageData(imgData, 0, 0);
         heroImg.src = canvas.toDataURL('image/png');
         heroImg.classList.remove('opacity-0');
+
+        const navLogo = document.getElementById('navbar-mascot-logo');
+        const guideLogo = document.getElementById('guide-mascot-img');
+        if (navLogo || guideLogo) {
+          const sx = Math.round(w * 0.09);
+          const sy = Math.round(h * 0.03);
+          const sw = Math.round(w * 0.30);
+          const sh = Math.round(h * 0.94);
+
+          const mascotCanvas = document.createElement('canvas');
+          mascotCanvas.width = sw;
+          mascotCanvas.height = sh;
+          const mCtx = mascotCanvas.getContext('2d');
+          mCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+          const mascotPng = mascotCanvas.toDataURL('image/png');
+
+          if (navLogo) {
+            navLogo.src = mascotPng;
+            navLogo.classList.remove('opacity-0');
+          }
+          if (guideLogo) {
+            guideLogo.src = mascotPng;
+          }
+        }
       };
       srcImg.src = 'assets/yalla-volt-banner.jpg';
     })();
@@ -1366,8 +1449,48 @@
       }, 2000);
     }
 
+    // Smart Guide Mascot State & Tap Toggle
+    const guideMessages = {
+      estimator: {
+        ar: 'اختر سيارتك ومنطقتك لأحسب لك وقت الوصول! ⚡',
+        en: 'Pick your car & area for instant ETA! ⚡'
+      },
+      brands: {
+        ar: 'بطاريات أصلية 100% وضمان رسمي معتمد 🛡️',
+        en: '100% genuine batteries & official warranty 🛡️'
+      },
+      faq: {
+        ar: 'عندك سؤال؟ اضغط على أي سؤال للتفاصيل 👇',
+        en: 'Have a question? Tap any FAQ below 👇'
+      }
+    };
+    let currentGuideSection = 'estimator';
+    let isGuideBubbleOpen = true;
+
+    function updateGuideBubbleText() {
+      const textEl = document.getElementById('guide-speech-text');
+      if (!textEl) return;
+      const msgObj = guideMessages[currentGuideSection] || guideMessages.estimator;
+      textEl.textContent = currentLang === 'ar' ? msgObj.ar : msgObj.en;
+    }
+
+    function toggleGuideBubble() {
+      const bubble = document.getElementById('guide-speech-bubble');
+      const img = document.getElementById('guide-mascot-img');
+      if (!bubble || !img) return;
+
+      isGuideBubbleOpen = !isGuideBubbleOpen;
+      bubble.classList.toggle('opacity-0', !isGuideBubbleOpen);
+      bubble.classList.toggle('scale-90', !isGuideBubbleOpen);
+      bubble.classList.toggle('pointer-events-none', !isGuideBubbleOpen);
+
+      img.classList.remove('guide-tap-bounce');
+      void img.offsetWidth;
+      img.classList.add('guide-tap-bounce');
+    }
+
     (function initInteractiveMotion() {
-      // 1. Desktop 3D Perspective Tilt on Hero Mascot
+      // 1. Desktop 3D Perspective Tilt + Subtle Tracking on Hero Mascot
       const heroSec = document.getElementById('hero-section');
       const tiltEl = document.getElementById('hero-mascot-tilt');
       if (heroSec && tiltEl && window.matchMedia('(pointer: fine)').matches) {
@@ -1375,10 +1498,10 @@
           const rect = heroSec.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          tiltEl.style.transform = `perspective(800px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg)`;
+          tiltEl.style.transform = `perspective(800px) translate3d(${(x * 8).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
         });
         heroSec.addEventListener('mouseleave', () => {
-          tiltEl.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+          tiltEl.style.transform = 'perspective(800px) translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg)';
         });
       }
 
@@ -1421,17 +1544,61 @@
         document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
       }
 
-      // 4. Top 3px Electric-Cyan Scroll Progress Bar
+      // 4. Top 3px Electric-Cyan Scroll Progress Bar + Smart Floating Guide
       const progressBar = document.getElementById('scroll-progress');
-      if (progressBar) {
-        const updateProgress = () => {
-          const docH = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      const floatingGuide = document.getElementById('floating-guide');
+      const guideImg = document.getElementById('guide-mascot-img');
+      const estSec = document.getElementById('estimator');
+      const featSec = document.getElementById('features');
+      const revSec = document.getElementById('reviews');
+
+      const updateScrollEffects = () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        if (progressBar) {
           progressBar.style.width = `${pct.toFixed(1)}%`;
-        };
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        updateProgress();
-      }
+        }
+
+        if (floatingGuide && heroSec && guideImg) {
+          const heroBottom = heroSec.getBoundingClientRect().bottom;
+          const pastHero = heroBottom < 120;
+          floatingGuide.classList.toggle('opacity-0', !pastHero);
+          floatingGuide.classList.toggle('translate-y-6', !pastHero);
+          floatingGuide.classList.toggle('pointer-events-none', !pastHero);
+          floatingGuide.classList.toggle('opacity-100', pastHero);
+          floatingGuide.classList.toggle('translate-y-0', pastHero);
+          floatingGuide.classList.toggle('pointer-events-auto', pastHero);
+
+          if (pastHero) {
+            const viewMid = window.innerHeight * 0.45;
+            let nextSec = 'estimator';
+            let nextPose = 'pose-estimator';
+
+            if (revSec && revSec.getBoundingClientRect().top <= viewMid) {
+              nextSec = 'faq';
+              nextPose = 'pose-faq';
+            } else if (featSec && featSec.getBoundingClientRect().top <= viewMid) {
+              nextSec = 'brands';
+              nextPose = 'pose-brands';
+            } else if (estSec && estSec.getBoundingClientRect().top <= viewMid) {
+              nextSec = 'estimator';
+              nextPose = 'pose-estimator';
+            }
+
+            if (nextSec !== currentGuideSection) {
+              currentGuideSection = nextSec;
+              updateGuideBubbleText();
+            }
+
+            guideImg.classList.remove('pose-estimator', 'pose-brands', 'pose-faq');
+            guideImg.classList.add(nextPose);
+          }
+        }
+      };
+
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      updateGuideBubbleText();
+      updateScrollEffects();
     })();
 
     lucide.createIcons();
