@@ -93,87 +93,72 @@
     .turbo-pulse-active {
       animation: turboPulse 0.7s ease-out forwards;
     }
-    /* Multi-Part 3D SVG Robot Mascot Animations */
-    @keyframes robotBreathe {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50% { transform: translateY(-3px) scaleY(1.02); }
+    /* 3D Physics Animations for Actual Yalla Volt Battery Character */
+    @keyframes poseHeroBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      35% { transform: translateY(-7px) scale(0.97, 1.04) rotate(-3deg); }
+      70% { transform: translateY(1px) scale(1.03, 0.96) rotate(2deg); }
     }
-    @keyframes armWave {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-22deg); }
-      50% { transform: rotate(8deg); }
-      75% { transform: rotate(-18deg); }
+    @keyframes shadowHeroBounce {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.55; }
+      35% { transform: scaleX(0.76) scaleY(0.8); opacity: 0.35; }
+      70% { transform: scaleX(1.06) scaleY(1.05); opacity: 0.65; }
     }
-    @keyframes armCheer {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(16deg) translateY(-4px); }
+    @keyframes poseBrandsAura {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 12px rgba(0, 210, 255, 0.4)); }
+      50% { transform: translateY(-6px) scale(1.05); filter: drop-shadow(0 0 22px rgba(0, 210, 255, 0.78)); }
     }
-    @keyframes legBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+    @keyframes poseFaqTilt {
+      0%, 100% { transform: rotateZ(-5deg) rotateY(-8deg) translateY(0); }
+      50% { transform: rotateZ(5deg) rotateY(8deg) translateY(-3px); }
     }
-    @keyframes eyeBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      96% { transform: scaleY(0.1); }
+    @keyframes mascotHighJump {
+      0% { transform: translateY(0) scale(1, 1) rotateY(0deg); }
+      18% { transform: translateY(3px) scale(1.1, 0.88) rotateY(0deg); }
+      48% { transform: translateY(-24px) scale(0.95, 1.08) rotateY(18deg); }
+      76% { transform: translateY(2px) scale(1.06, 0.94) rotateY(-6deg); }
+      100% { transform: translateY(0) scale(1, 1) rotateY(0deg); }
     }
-    @keyframes somersaultJump {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      35% { transform: translateY(-22px) rotate(180deg) scale(1.15); }
-      70% { transform: translateY(-6px) rotate(360deg) scale(1.05); }
-      85% { transform: translateY(2px) rotate(360deg) scale(0.96); }
-      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    @keyframes shadowHighJump {
+      0% { transform: scaleX(1); opacity: 0.55; }
+      18% { transform: scaleX(1.15); opacity: 0.68; }
+      48% { transform: scaleX(0.55); opacity: 0.22; }
+      76% { transform: scaleX(1.08); opacity: 0.62; }
+      100% { transform: scaleX(1); opacity: 0.55; }
     }
     @keyframes sparkBurst {
       0% { opacity: 0; transform: scale(0.6); }
       30% { opacity: 1; transform: scale(1.15); }
       100% { opacity: 0; transform: scale(1.45); }
     }
-    #robot-svg {
-      animation: robotBreathe 3.2s ease-in-out infinite;
-      transform-origin: center bottom;
-      filter: drop-shadow(0 8px 16px rgba(0, 210, 255, 0.28));
+    #guide-mascot-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .robot-eye-group {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: eyeBlink 4.2s ease-in-out infinite;
+    #guide-mascot-img {
+      filter: drop-shadow(0 6px 14px rgba(0, 210, 255, 0.32));
     }
-    .robot-arm-right {
-      transform-box: fill-box;
-      transform-origin: 15% 20%;
+    .pose-hero #guide-mascot-img {
+      animation: poseHeroBounce 2.2s ease-in-out infinite;
     }
-    .robot-arm-left {
-      transform-box: fill-box;
-      transform-origin: 85% 20%;
+    .pose-hero #guide-shadow {
+      animation: shadowHeroBounce 2.2s ease-in-out infinite;
     }
-    .robot-legs {
-      animation: legBounce 2.2s ease-in-out infinite;
+    .pose-estimator #guide-mascot-img {
+      transform: perspective(800px) rotateY(-16deg) rotateZ(-6deg) translateY(-2px);
     }
-    /* Section Poses */
-    .pose-hero .robot-arm-right {
-      animation: armWave 1.6s ease-in-out infinite;
+    .pose-brands #guide-mascot-img {
+      animation: poseBrandsAura 2.2s ease-in-out infinite;
     }
-    .pose-estimator #robot-svg {
-      transform: rotate(-7deg) translateY(-2px);
+    .pose-faq #guide-mascot-img {
+      animation: poseFaqTilt 2.6s ease-in-out infinite;
     }
-    .pose-estimator .robot-arm-left {
-      animation: armCheer 1.4s ease-in-out infinite;
+    .companion-high-jump {
+      animation: mascotHighJump 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    .pose-brands #robot-svg {
-      transform: scale(1.05);
-      filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.65));
-    }
-    .pose-brands .robot-arm-left,
-    .pose-brands .robot-arm-right {
-      animation: armCheer 1.8s ease-in-out infinite;
-    }
-    .pose-faq #robot-head-cap {
-      transform-box: fill-box;
-      transform-origin: center;
-      transform: rotate(7deg);
-    }
-    .companion-somersault {
-      animation: somersaultJump 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    .shadow-high-jump {
+      animation: shadowHighJump 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
     .sparks-active {
       animation: sparkBurst 0.75s ease-out forwards;
@@ -202,16 +187,6 @@
       border-color: #00D2FF;
       box-shadow: 0 0 22px rgba(0, 210, 255, 0.22);
     }
-    /* Scroll-triggered staggered reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
     /* Primary CTA periodic shimmer */
     .btn-shimmer {
       position: relative;
@@ -234,12 +209,8 @@
       100% { left: 160%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .animate-float, .btn-shimmer::after, .turbo-dash, .turbo-pulse-active {
+      .animate-float, .btn-shimmer::after, .companion-high-jump, .sparks-active {
         animation: none !important;
-      }
-      .reveal {
-        opacity: 1;
-        transform: none;
       }
     }
   </style>
@@ -942,7 +913,7 @@
     </div>
   </footer>
 
-  <!-- Interactive Floating 3D-Styled Multi-Part SVG Robot Mascot (No Box Background) -->
+  <!-- Interactive Floating 3D Mascot Companion (Actual Yalla Volt Character, No Box Background) -->
   <div
     id="floating-guide"
     class="fixed bottom-3 rtl:right-2 ltr:left-2 sm:bottom-4 sm:rtl:right-4 sm:ltr:left-4 z-40 flex items-end gap-1.5 sm:gap-2.5 transition-all duration-300"
@@ -952,7 +923,8 @@
       type="button"
       onclick="toggleGuideBubble()"
       aria-label="Yalla Volt Mascot Companion"
-      class="pose-hero relative flex-shrink-0 bg-transparent p-0 focus:outline-none transition-transform duration-200 hover:scale-105"
+      style="perspective: 800px;"
+      class="pose-hero relative flex flex-shrink-0 flex-col items-center bg-transparent p-0 focus:outline-none"
     >
       <!-- Electric Sparks Overlay -->
       <svg id="companion-sparks" class="pointer-events-none absolute -inset-2 h-24 w-24 opacity-0" viewBox="0 0 100 100" fill="none">
@@ -963,97 +935,21 @@
         <path d="M16 72L28 64L22 58Z" fill="#FACC15"/>
       </svg>
 
-      <!-- Multi-Part 3D-Shaded Yalla Volt Battery Robot SVG -->
-      <svg id="robot-svg" class="h-16 w-16 sm:h-20 sm:w-20 overflow-visible" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bodyMetal" x1="25" y1="35" x2="95" y2="95" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F8FAFC"/>
-            <stop offset="55%" stop-color="#CBD5E1"/>
-            <stop offset="100%" stop-color="#64748B"/>
-          </linearGradient>
-          <linearGradient id="capBlue" x1="35" y1="8" x2="85" y2="38" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#00D2FF"/>
-            <stop offset="100%" stop-color="#1D4ED8"/>
-          </linearGradient>
-          <linearGradient id="visorRed" x1="35" y1="24" x2="88" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FF4B4B"/>
-            <stop offset="100%" stop-color="#B91C1C"/>
-          </linearGradient>
-          <linearGradient id="shoeRed" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FF4B4B"/>
-            <stop offset="100%" stop-color="#991B1B"/>
-          </linearGradient>
-        </defs>
+      <!-- 3D Perspective Mascot Wrapper -->
+      <div id="guide-mascot-3d" class="relative flex items-center justify-center">
+        <img
+          id="guide-mascot-img"
+          src="assets/yalla-volt-banner.jpg"
+          alt="Yalla Volt Mascot Companion"
+          class="h-14 w-14 sm:h-16 sm:w-16 object-cover object-[22%_center] mix-blend-lighten transition-transform duration-300"
+        />
+      </div>
 
-        <!-- Ground Shadow -->
-        <ellipse cx="60" cy="122" rx="26" ry="5" fill="#040B22" opacity="0.55"/>
-
-        <!-- Animated Legs & Sneakers -->
-        <g class="robot-legs">
-          <path d="M46 95V110" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
-          <path d="M74 95V110" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
-          <!-- Left Shoe -->
-          <rect x="34" y="108" width="18" height="9" rx="4.5" fill="url(#shoeRed)" stroke="#0F172A" stroke-width="1.5"/>
-          <path d="M36 115H50" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          <!-- Right Shoe -->
-          <rect x="68" y="108" width="18" height="9" rx="4.5" fill="url(#shoeRed)" stroke="#0F172A" stroke-width="1.5"/>
-          <path d="M70 115H84" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-        </g>
-
-        <!-- Left Arm + Metallic Wrench -->
-        <g class="robot-arm-left">
-          <path d="M30 62C20 62 15 54 17 44" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="17" cy="43" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-          <!-- Wrench -->
-          <path d="M17 43L10 24" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="9" cy="21" r="5.5" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
-          <rect x="6.5" y="15" width="4.5" height="6" fill="#09173C"/>
-        </g>
-
-        <!-- Right Waving Arm -->
-        <g class="robot-arm-right">
-          <path d="M90 62C101 60 106 49 102 38" stroke="#E2E8F0" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="102" cy="37" r="5.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
-        </g>
-
-        <!-- 3D Battery Body -->
-        <rect x="30" y="38" width="60" height="58" rx="9" fill="url(#bodyMetal)" stroke="#1E3A8A" stroke-width="2.5"/>
-        <!-- Top Battery Lid -->
-        <rect x="27" y="34" width="66" height="10" rx="3.5" fill="#1E3A8A" stroke="#00D2FF" stroke-width="1.2"/>
-        <!-- Battery Terminals -->
-        <rect x="35" y="29" width="8" height="6" rx="1.5" fill="#FF4B4B"/>
-        <rect x="77" y="29" width="8" height="6" rx="1.5" fill="#00D2FF"/>
-
-        <!-- Expressive Eyes with Cursor-Tracking Pupils -->
-        <g class="robot-eye-group">
-          <ellipse cx="47" cy="58" rx="7.5" ry="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-          <ellipse cx="73" cy="58" rx="7.5" ry="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
-          <g id="pupil-left">
-            <circle cx="47" cy="58" r="4" fill="#09173C"/>
-            <circle cx="48.5" cy="56" r="1.4" fill="#00D2FF"/>
-          </g>
-          <g id="pupil-right">
-            <circle cx="73" cy="58" r="4" fill="#09173C"/>
-            <circle cx="74.5" cy="56" r="1.4" fill="#00D2FF"/>
-          </g>
-        </g>
-
-        <!-- Cheerful Smile -->
-        <path d="M46 73C51 82 69 82 74 73Z" fill="#0F172A"/>
-        <path d="M51 79C55 81 65 81 69 79" stroke="#FF4B4B" stroke-width="2.5" stroke-linecap="round"/>
-
-        <!-- Chest Volt Bolt Emblem -->
-        <path d="M61 84L56 90H60L59 94L64 88H60L61 84Z" fill="#00D2FF"/>
-
-        <!-- Red & Blue Cap with Lightning Bolt -->
-        <g id="robot-head-cap">
-          <path d="M36 33C36 16 47 10 60 10C73 10 84 16 84 33Z" fill="url(#capBlue)" stroke="#0F172A" stroke-width="2"/>
-          <!-- Visor -->
-          <path d="M34 32C48 27 75 27 92 33C86 37 44 37 34 32Z" fill="url(#visorRed)" stroke="#0F172A" stroke-width="1.8"/>
-          <!-- Cap Lightning Emblem -->
-          <path d="M62 14L56 22H61L58 28L66 20H61L62 14Z" fill="#FF4B4B" stroke="#FACC15" stroke-width="0.9"/>
-        </g>
-      </svg>
+      <!-- Dynamic Oval Ground Shadow -->
+      <span
+        id="guide-shadow"
+        class="mt-0.5 block h-2 w-11 sm:w-13 rounded-full bg-[#020617]/75 blur-[2px]"
+      ></span>
     </button>
 
     <div
@@ -1558,9 +1454,11 @@
 
           ctx.putImageData(imgData, 0, 0);
           heroImg.src = canvas.toDataURL('image/png');
+          heroImg.classList.remove('mix-blend-lighten');
 
           const navLogo = document.getElementById('navbar-mascot-logo');
-          if (navLogo) {
+          const guideLogo = document.getElementById('guide-mascot-img');
+          if (navLogo || guideLogo) {
             const sx = Math.round(w * 0.09);
             const sy = Math.round(h * 0.03);
             const sw = Math.round(w * 0.30);
@@ -1571,9 +1469,16 @@
             mascotCanvas.height = sh;
             const mCtx = mascotCanvas.getContext('2d');
             mCtx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            const mascotPng = mascotCanvas.toDataURL('image/png');
 
-            navLogo.src = mascotCanvas.toDataURL('image/png');
-            navLogo.className = 'h-9 sm:h-11 w-auto object-contain flex-shrink-0 transition-all duration-200 group-hover:scale-105';
+            if (navLogo) {
+              navLogo.src = mascotPng;
+              navLogo.className = 'h-10 sm:h-11 w-auto object-contain flex-shrink-0 transition-transform duration-200 group-hover:scale-105';
+            }
+            if (guideLogo) {
+              guideLogo.src = mascotPng;
+              guideLogo.className = 'h-14 w-auto sm:h-16 object-contain transition-transform duration-300';
+            }
           }
         } catch (err) {
           // Graceful fallback to original JPG if canvas is tainted (e.g. file://)
@@ -1653,13 +1558,19 @@
       bubble.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
     }
 
-    function playCompanionSparksAndSomersault() {
-      const robotSvg = document.getElementById('robot-svg');
+    function playCompanionHighJumpAndSparks() {
+      const mascotImg = document.getElementById('guide-mascot-img');
+      const shadowEl = document.getElementById('guide-shadow');
       const sparks = document.getElementById('companion-sparks');
-      if (robotSvg) {
-        robotSvg.classList.remove('companion-somersault');
-        void robotSvg.getBoundingClientRect();
-        robotSvg.classList.add('companion-somersault');
+      if (mascotImg) {
+        mascotImg.classList.remove('companion-high-jump');
+        void mascotImg.getBoundingClientRect();
+        mascotImg.classList.add('companion-high-jump');
+      }
+      if (shadowEl) {
+        shadowEl.classList.remove('shadow-high-jump');
+        void shadowEl.getBoundingClientRect();
+        shadowEl.classList.add('shadow-high-jump');
       }
       if (sparks) {
         sparks.classList.remove('sparks-active');
@@ -1673,7 +1584,7 @@
       reactionLockUntil = Date.now() + 3500;
       updateGuideBubbleText();
       openGuideBubble();
-      playCompanionSparksAndSomersault();
+      playCompanionHighJumpAndSparks();
     }
 
     function toggleGuideBubble() {
@@ -1684,16 +1595,15 @@
       bubble.classList.toggle('opacity-0', !isGuideBubbleOpen);
       bubble.classList.toggle('scale-90', !isGuideBubbleOpen);
       bubble.classList.toggle('pointer-events-none', !isGuideBubbleOpen);
-      playCompanionSparksAndSomersault();
+      playCompanionHighJumpAndSparks();
     }
 
     (function initInteractiveMotion() {
-      // 1. Cursor & Touch Tracking on Hero Mascot + Robot Eye Pupils
+      // 1. Cursor & Touch 3D Perspective Tracking on Hero Mascot & Floating Companion
       const heroSec = document.getElementById('hero-section');
       const tiltEl = document.getElementById('hero-mascot-tilt');
       const guideBtn = document.getElementById('guide-mascot-btn');
-      const pupilLeft = document.getElementById('pupil-left');
-      const pupilRight = document.getElementById('pupil-right');
+      const guide3d = document.getElementById('guide-mascot-3d');
 
       if (window.matchMedia('(pointer: fine)').matches && heroSec && tiltEl) {
         heroSec.addEventListener('mousemove', (e) => {
@@ -1707,21 +1617,19 @@
         });
       }
 
-      const trackPupils = (clientX, clientY) => {
-        if (!guideBtn || !pupilLeft || !pupilRight) return;
-        const rect = guideBtn.getBoundingClientRect();
+      const trackCompanion3D = (clientX, clientY) => {
+        if (!guide3d) return;
+        const rect = guide3d.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-        const dx = Math.max(-2.6, Math.min(2.6, (clientX - cx) / 140));
-        const dy = Math.max(-2.2, Math.min(2.2, (clientY - cy) / 140));
-        const t = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
-        pupilLeft.style.transform = t;
-        pupilRight.style.transform = t;
+        const dx = Math.max(-1, Math.min(1, (clientX - cx) / 320));
+        const dy = Math.max(-1, Math.min(1, (clientY - cy) / 320));
+        guide3d.style.transform = `perspective(800px) rotateY(${(dx * 18).toFixed(1)}deg) rotateX(${(-dy * 14).toFixed(1)}deg)`;
       };
 
-      document.addEventListener('mousemove', (e) => trackPupils(e.clientX, e.clientY), { passive: true });
+      document.addEventListener('mousemove', (e) => trackCompanion3D(e.clientX, e.clientY), { passive: true });
       document.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) trackPupils(e.touches[0].clientX, e.touches[0].clientY);
+        if (e.touches && e.touches[0]) trackCompanion3D(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: true });
 
       // 2. Cursor-tracking spotlight on feature & review cards
@@ -1733,37 +1641,7 @@
         });
       });
 
-      // 3. Staggered Scroll-Triggered Reveal via IntersectionObserver
-      const revealTargets = document.querySelectorAll(
-        '.reveal, section > div > div.text-center, #estimator .grid, #how-it-works .grid > div, #coverage .grid > div, #faq .space-y-3 > div'
-      );
-      revealTargets.forEach((el, idx) => {
-        if (!el.classList.contains('reveal')) {
-          el.classList.add('reveal');
-          if (el.parentElement && el.parentElement.classList.contains('grid')) {
-            el.style.transitionDelay = `${(idx % 4) * 70}ms`;
-          }
-        }
-      });
-
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
-        );
-        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-      } else {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // 4. Top 3px Electric-Cyan Scroll Progress Bar + Smart Companion Section Poses
+      // 3. Top 3px Electric-Cyan Scroll Progress Bar + Smart Companion Section Poses
       const progressBar = document.getElementById('scroll-progress');
       const estSec = document.getElementById('estimator');
       const featSec = document.getElementById('features');
