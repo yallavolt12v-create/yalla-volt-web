@@ -189,12 +189,21 @@
 
   <main>
     <!-- 2. Hero Section (Deep Midnight Navy #061E40 — Clean Architectural Split) -->
-    <section id="hero-section" class="bg-navy pt-12 pb-0 sm:pt-16">
+    <section id="hero-section" class="bg-navy pt-5 pb-0 sm:pt-7 lg:pt-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid items-center gap-12 pb-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
+        <div class="grid items-center gap-10 pb-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
 
           <!-- Right Column (RTL): Headline, Copy & Flat CTAs -->
           <div class="lg:col-span-7 text-start">
+            <!-- Mobile-Only Top Hero Logo (< lg) -->
+            <div class="mb-5 lg:hidden">
+              <img
+                src="images/logo-main.png"
+                alt="شعار يلا فولت Yalla Volt لخدمة البطاريات المتنقلة في قطر"
+                class="mx-auto h-auto w-full max-w-[225px] object-contain"
+              />
+            </div>
+
             <!-- Unframed Status Line -->
             <div class="mb-5 flex items-center gap-2.5 text-xs font-bold text-slate-200 sm:text-sm">
               <span class="h-2 w-2 flex-shrink-0 rounded-full bg-yallared" aria-hidden="true"></span>
@@ -243,9 +252,9 @@
             </div>
           </div>
 
-          <!-- Left Column (RTL): Seamless Official Logo + Direct Operational Metrics on Deep Navy -->
+          <!-- Left Column (RTL): Seamless Official Logo (lg+) + Direct Operational Metrics on Deep Navy -->
           <div class="lg:col-span-5 lg:border-s lg:border-white/10 lg:ps-10">
-            <div class="mb-6">
+            <div class="hidden lg:block mb-6">
               <img
                 id="hero-mascot-banner"
                 src="images/logo-main.png"
@@ -930,10 +939,10 @@
     </div>
   </footer>
 
-  <!-- Existing Frameless Floating Mascot Assistant (Safe Margin bottom-6 right-6, Closed by Default) -->
+  <!-- Existing Frameless Floating Mascot Assistant (Desktop lg+ Only — Hidden on Mobile to Prevent Overlap) -->
   <div
     id="floating-guide"
-    class="fixed bottom-[82px] md:bottom-6 right-5 md:right-6 z-40 flex flex-col rtl:items-start ltr:items-end"
+    class="fixed bottom-6 right-6 z-40 hidden lg:flex flex-col rtl:items-start ltr:items-end"
   >
     <!-- Popover Speech Panel (Closed by default: data-open="false") -->
     <div
