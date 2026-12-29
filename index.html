@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>يلا فولت | Yalla Volt - توصيل وتركيب بطاريات السيارات في قطر</title>
   <meta name="description" content="خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد. فحص مجاني للبطارية والدينامو في موقعك." />
-  <meta name="theme-color" content="#031227" />
+  <meta name="theme-color" content="#04152E" />
 
   <!-- Google Font: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -73,20 +73,17 @@
       --yv-whatsapp: #16A34A;
       --yv-whatsapp-hover: #15803D;
 
-      /* Real-Time 3-Level Hero Parallax Vars (Normalized -1..1 & % cursor) */
-      --mx: 28%;
-      --my: 34%;
+      /* Subtle Desktop Hero Mouse Parallax Vars (Auto-idle) */
       --px: 0;
       --py: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    /* NO scroll-behavior: smooth on html so native wheel/touch scrolling is 100% crisp & conflict-free */
+    html, body {
       overflow-x: clip;
     }
 
     body {
-      overflow-x: clip;
       font-family: 'Cairo', system-ui, sans-serif;
       background-color: var(--yv-navy-abyss);
       color: #FFFFFF;
@@ -109,24 +106,24 @@
     }
 
     /* ================================================================
-       ADAPTIVE MORPHING NAVBAR (Fast 180ms flip, lightweight blur)
+       ADAPTIVE MORPHING NAVBAR (Snappy 180ms flip, lightweight blur)
        ================================================================ */
     #main-navbar {
       transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
     #main-navbar[data-nav-state="navy"] {
-      background-color: rgba(3, 18, 39, 0.90);
+      background-color: rgba(4, 21, 46, 0.92);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
-      box-shadow: 0 4px 18px rgba(2, 10, 28, 0.22);
+      box-shadow: 0 2px 14px rgba(2, 10, 28, 0.20);
     }
 
     #main-navbar[data-nav-state="ice"] {
-      background-color: rgba(244, 247, 250, 0.92);
+      background-color: rgba(244, 247, 250, 0.94);
       border-bottom: 1px solid rgba(6, 30, 64, 0.10);
       color: #061E40;
-      box-shadow: 0 4px 16px rgba(6, 30, 64, 0.06);
+      box-shadow: 0 2px 12px rgba(6, 30, 64, 0.06);
     }
 
     /* Sleek tight deep-navy capsule around logo ONLY when navbar is in ice state */
@@ -136,18 +133,16 @@
     #main-navbar[data-nav-state="navy"] #nav-logo-wrap {
       background-color: transparent;
       padding: 0;
-      box-shadow: none;
     }
     #main-navbar[data-nav-state="ice"] #nav-logo-wrap {
       background-color: #061E40;
       padding: 5px 12px;
       border-radius: 9999px;
-      box-shadow: 0 3px 12px rgba(6, 30, 64, 0.20);
     }
 
     .yv-nav-link {
       position: relative;
-      transition: color 240ms ease;
+      transition: color 180ms ease;
     }
     .yv-nav-link::after {
       content: '';
@@ -158,7 +153,7 @@
       border-radius: 2px;
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease;
+      transition: transform 200ms ease, background-color 180ms ease;
     }
     #main-navbar[data-nav-state="navy"] .yv-nav-link { color: rgba(211, 221, 232, 0.88); }
     #main-navbar[data-nav-state="navy"] .yv-nav-link:hover,
@@ -201,7 +196,7 @@
       padding: 3px;
       border-radius: 9999px;
       direction: ltr;
-      transition: background-color 300ms ease, border-color 300ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
     #main-navbar[data-nav-state="navy"] .lang-switch {
       background-color: rgba(3, 16, 36, 0.65);
@@ -219,8 +214,7 @@
       height: 24px;
       border-radius: 9999px;
       background-color: var(--yv-cyan);
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
-      box-shadow: 0 2px 6px rgba(3, 16, 36, 0.28);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
     }
     #main-navbar[data-nav-state="ice"] .lang-switch-thumb { background-color: #061E40; }
     .lang-switch[data-lang="en"] .lang-switch-thumb { transform: translateX(33px); }
@@ -231,7 +225,6 @@
       font-weight: 800;
       text-align: center;
       line-height: 1;
-      transition: color 240ms ease;
       user-select: none;
     }
     #main-navbar[data-nav-state="navy"] .lang-switch[data-lang="ar"] .lang-opt-ar { color: #031227; }
@@ -255,253 +248,7 @@
       color: #061E40;
     }
 
-    /* ================================================================
-       LAYER 1: LIVING DEEP-NAVY MESH + SPEED LINES + 3-LEVEL PARALLAX
-       ================================================================ */
-    .hero-base-navy {
-      background: linear-gradient(155deg, #031024 0%, #031227 42%, #061E40 100%);
-    }
-
-    .hero-cursor-glow {
-      background: radial-gradient(640px circle at var(--mx) var(--my), rgba(0, 178, 240, 0.15), transparent 60%);
-    }
-
-    @keyframes meshWaveA {
-      0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
-      50% { transform: translate3d(7%, 5%, 0) scale(1.12); }
-    }
-    @keyframes meshWaveB {
-      0%, 100% { transform: translate3d(5%, 4%, 0) scale(1.04); }
-      50% { transform: translate3d(-6%, -5%, 0) scale(0.95); }
-    }
-
-    .hero-mesh-wave-a {
-      background: radial-gradient(ellipse 62% 54% at 26% 30%, rgba(0, 178, 240, 0.17) 0%, rgba(11, 42, 86, 0.42) 45%, transparent 74%);
-      animation: meshWaveA 15s ease-in-out infinite;
-    }
-
-    .hero-mesh-wave-b {
-      background: radial-gradient(ellipse 56% 50% at 80% 78%, rgba(237, 28, 36, 0.075) 0%, rgba(11, 42, 86, 0.36) 44%, transparent 72%);
-      animation: meshWaveB 19s ease-in-out infinite;
-    }
-
-    /* Pause offscreen hero animations when scrolled past Hero for 60fps+ scrolling */
-    #hero.hero-offscreen .hero-mesh-wave-a,
-    #hero.hero-offscreen .hero-mesh-wave-b,
-    #hero.hero-offscreen .speed-line-1,
-    #hero.hero-offscreen .speed-line-2,
-    #hero.hero-offscreen .speed-line-3,
-    #hero.hero-offscreen .hero-logo-float,
-    #hero.hero-offscreen .hero-logo-aura,
-    #hero.hero-offscreen .wa-shimmer-beam,
-    #hero.hero-offscreen .scroll-cue-pulse {
-      animation-play-state: paused !important;
-    }
-
-    /* 3 Ultra-thin Brand Speed / Energy SVG Lines */
-    @keyframes speedFlowCyan {
-      0% { stroke-dashoffset: 1600; }
-      100% { stroke-dashoffset: -1600; }
-    }
-    @keyframes speedFlowRed {
-      0% { stroke-dashoffset: 1800; }
-      100% { stroke-dashoffset: -1800; }
-    }
-    .speed-line-1 {
-      stroke-dasharray: 240 1360;
-      animation: speedFlowCyan 6.5s linear infinite;
-    }
-    .speed-line-2 {
-      stroke-dasharray: 180 1420;
-      animation: speedFlowCyan 9.2s linear infinite;
-      animation-delay: -2.4s;
-    }
-    .speed-line-3 {
-      stroke-dasharray: 140 1660;
-      animation: speedFlowRed 11s linear infinite;
-      animation-delay: -5.2s;
-    }
-
-    /* 3-Level Mouse Parallax Layers (Desktop fine pointer; 0 on mobile) */
-    .parallax-bg {
-      transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -18px), 0);
-    }
-    .parallax-logo-col {
-      transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 10px), 0);
-    }
-    .parallax-logo-3d {
-      transform: perspective(900px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 5deg));
-      transform-style: preserve-3d;
-    }
-    .parallax-text-col {
-      transform: translate3d(calc(var(--px) * 4px), calc(var(--py) * 4px), 0);
-    }
-
-    /* Gentle Continuous Logo Float + Subtle Dual-Tone Mascot Aura */
-    @keyframes logoFloat {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
-    }
-    .hero-logo-float {
-      animation: logoFloat 4.5s ease-in-out infinite;
-    }
-
-    @keyframes mascotGentleFloat {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -4px, 0); }
-    }
-    .floating-mascot-motion {
-      animation: mascotGentleFloat 5s ease-in-out infinite;
-    }
-
-    @keyframes mascotAuraPulse {
-      0%, 100% { opacity: 0.52; transform: scale(0.96); }
-      50% { opacity: 0.88; transform: scale(1.06); }
-    }
-    .hero-logo-aura {
-      background:
-        radial-gradient(circle at 38% 52%, rgba(0, 178, 240, 0.24) 0%, transparent 56%),
-        radial-gradient(circle at 68% 48%, rgba(237, 28, 36, 0.14) 0%, transparent 52%);
-      animation: mascotAuraPulse 4.5s ease-in-out infinite;
-    }
-
-    /* Mount Choreography (Runs Once Smoothly on Initial Load ~0.85s) */
-    @keyframes mountLogoGlide {
-      0% { opacity: 0; transform: translate3d(-28px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes mountFadeUp {
-      0% { opacity: 0; transform: translate3d(0, 16px, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes mountMaskReveal {
-      0% { opacity: 0; transform: translate3d(0, 105%, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .mount-logo {
-      opacity: 0;
-      animation: mountLogoGlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
-    }
-    .mount-status {
-      opacity: 0;
-      animation: mountFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
-    }
-    .mount-h1-1 {
-      opacity: 0;
-      animation: mountMaskReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
-    }
-    .mount-h1-2 {
-      opacity: 0;
-      animation: mountMaskReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
-    }
-    .mount-sub {
-      opacity: 0;
-      animation: mountFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
-    }
-    .mount-ctas {
-      opacity: 0;
-      animation: mountFadeUp 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.52s forwards;
-    }
-
-    /* Subtle WhatsApp Shimmer Sweep (~once every 5s, ONLY on WhatsApp Hero CTA) */
-    @keyframes waShimmer {
-      0%, 74% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
-      78% { opacity: 0.45; }
-      94% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
-      100% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
-    }
-    .wa-shimmer-beam {
-      position: absolute;
-      inset-y: 0;
-      left: 0;
-      width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      animation: waShimmer 5.2s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* Gentle Scroll Cue Pulse */
-    @keyframes cueStretch {
-      0%, 100% { transform: translateY(0) scaleY(0.85); opacity: 0.5; }
-      50% { transform: translateY(5px) scaleY(1.15); opacity: 1; }
-    }
-    .scroll-cue-pulse {
-      animation: cueStretch 2.2s ease-in-out infinite;
-    }
-
-    /* ================================================================
-       STACKED STICKY LAYERS + SILKY 60FPS DEPTH RECEDE (DESKTOP & MOBILE)
-       ================================================================ */
-    .story-layer {
-      position: sticky;
-      top: 0;
-      isolation: isolate;
-      contain: layout style;
-    }
-    .story-layer-final {
-      position: relative;
-      isolation: isolate;
-      contain: layout style;
-    }
-
-    .story-curtain-navy {
-      margin-top: -28px;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      border-top: 1px solid rgba(0, 178, 240, 0.24);
-      box-shadow: 0 -12px 28px rgba(2, 10, 28, 0.28);
-    }
-    .story-curtain-ice {
-      margin-top: -28px;
-      border-top-left-radius: 28px;
-      border-top-right-radius: 28px;
-      border-top: 1px solid rgba(6, 30, 64, 0.09);
-      box-shadow: 0 -10px 24px rgba(2, 10, 28, 0.12);
-    }
-    @media (min-width: 1024px) {
-      .story-curtain-navy,
-      .story-curtain-ice {
-        margin-top: -40px;
-        border-top-left-radius: 40px;
-        border-top-right-radius: 40px;
-      }
-    }
-
-    /* Inner wrapper receives pure GPU translate3d + gentle scale (NO CSS transition fighting rAF!) */
-    .layer-inner {
-      transform-origin: 50% 62%;
-    }
-
-    /* Progressive Scrim Overlay (Starts only after 20% overlap, ultra-clean caps so white sections never fade!) */
-    .layer-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 30;
-      pointer-events: none;
-      opacity: 0;
-      border-top-left-radius: inherit;
-      border-top-right-radius: inherit;
-    }
-    .layer-scrim-dark {
-      background: #020A1C;
-    }
-    .layer-scrim-light {
-      background: #061E40;
-    }
-
-    /* Snappy Crisp Internal Reveal (Never leaves white sections washed out during fast scroll!) */
-    .reveal-item {
-      opacity: 0.82;
-      transform: translate3d(0, 14px, 0);
-      transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: calc(var(--stagger, 0) * 42ms);
-    }
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-    }
-
-    /* GPU Scroll Progress Bar (Zero layout width reflows, zero conflicting CSS transition) */
+    /* GPU-only Scroll Progress Bar (Zero reflow, zero conflicting transition) */
     #scroll-progress {
       transform: scaleX(0);
       transform-origin: right center;
@@ -511,23 +258,170 @@
     }
 
     /* ================================================================
+       LAYER 1: DEEP MIDNIGHT NAVY HERO (Seamless Logo Blend, Zero Blur Filter)
+       ================================================================ */
+    .hero-base-navy {
+      background:
+        radial-gradient(ellipse 68% 58% at 24% 32%, rgba(0, 178, 240, 0.13) 0%, transparent 64%),
+        radial-gradient(ellipse 52% 46% at 82% 80%, rgba(237, 28, 36, 0.055) 0%, transparent 60%),
+        linear-gradient(155deg, #031024 0%, #04152E 50%, #061E40 100%);
+    }
+
+    /* 3 Ultra-thin Brand Speed / Energy SVG Lines (Paused off-screen for 60fps scroll) */
+    @keyframes speedFlowCyan {
+      0% { stroke-dashoffset: 1600; }
+      100% { stroke-dashoffset: -1600; }
+    }
+    @keyframes speedFlowRed {
+      0% { stroke-dashoffset: 1800; }
+      100% { stroke-dashoffset: -1800; }
+    }
+    .speed-line-1 {
+      stroke-dasharray: 220 1380;
+      animation: speedFlowCyan 7.5s linear infinite;
+    }
+    .speed-line-2 {
+      stroke-dasharray: 170 1430;
+      animation: speedFlowCyan 10.5s linear infinite;
+      animation-delay: -3s;
+    }
+    .speed-line-3 {
+      stroke-dasharray: 130 1670;
+      animation: speedFlowRed 12.5s linear infinite;
+      animation-delay: -6s;
+    }
+
+    #hero.hero-offscreen .speed-line-1,
+    #hero.hero-offscreen .speed-line-2,
+    #hero.hero-offscreen .speed-line-3,
+    #hero.hero-offscreen .hero-logo-float,
+    #hero.hero-offscreen .wa-shimmer-beam,
+    #hero.hero-offscreen .scroll-cue-pulse {
+      animation-play-state: paused !important;
+    }
+
+    /* Subtle Desktop Mouse Parallax (Auto-stops when cursor rests) */
+    .parallax-logo-3d {
+      transform: perspective(900px) rotateX(calc(var(--py) * -4deg)) rotateY(calc(var(--px) * 4deg)) translate3d(calc(var(--px) * 8px), calc(var(--py) * 8px), 0);
+    }
+
+    /* Gentle Continuous Logo Float (Transform-only, zero drop-shadow filter) */
+    @keyframes logoFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+    .hero-logo-float {
+      animation: logoFloat 4.8s ease-in-out infinite;
+    }
+
+    /* Subtle Dual-Tone Static Radial Glow behind Hero Logo (Zero animation overhead) */
+    .hero-logo-aura {
+      background:
+        radial-gradient(circle at 38% 52%, rgba(0, 178, 240, 0.20) 0%, transparent 56%),
+        radial-gradient(circle at 68% 48%, rgba(237, 28, 36, 0.11) 0%, transparent 52%);
+    }
+
+    /* Mount Choreography (Runs once smoothly on load) */
+    @keyframes mountLogoGlide {
+      0% { opacity: 0; transform: translate3d(-22px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes mountFadeUp {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .mount-logo { opacity: 0; animation: mountLogoGlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards; }
+    .mount-status { opacity: 0; animation: mountFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards; }
+    .mount-h1 { opacity: 0; animation: mountFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards; }
+    .mount-sub { opacity: 0; animation: mountFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; }
+    .mount-ctas { opacity: 0; animation: mountFadeUp 0.50s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards; }
+
+    /* Subtle Periodic Shimmer ONLY on Hero WhatsApp CTA */
+    @keyframes waShimmer {
+      0%, 76% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      80% { opacity: 0.40; }
+      95% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-20deg); opacity: 0; }
+    }
+    .wa-shimmer-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: waShimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cueStretch {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .scroll-cue-pulse {
+      animation: cueStretch 2.2s ease-in-out infinite;
+    }
+
+    /* ================================================================
+       CLEAN NATURAL-FLOW ARCHITECTURAL LAYERS (ZERO OVERLAP, 60FPS!)
+       Each section has 100% solid opaque background, clean rounded top
+       rising seamlessly from the preceding section's solid backdrop.
+       ================================================================ */
+    .band-shell {
+      position: relative;
+      contain: layout style;
+    }
+
+    .curtain-panel-navy {
+      position: relative;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 1px solid rgba(0, 178, 240, 0.20);
+      box-shadow: 0 -8px 20px rgba(2, 10, 28, 0.22);
+    }
+    .curtain-panel-ice {
+      position: relative;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      border-top: 1px solid rgba(6, 30, 64, 0.08);
+      box-shadow: 0 -8px 20px rgba(2, 10, 28, 0.10);
+    }
+    @media (min-width: 1024px) {
+      .curtain-panel-navy,
+      .curtain-panel-ice {
+        border-top-left-radius: 36px;
+        border-top-right-radius: 36px;
+      }
+    }
+
+    /* Crisp One-Shot Internal Reveal (Never leaves white sections washed out!) */
+    .reveal-item {
+      opacity: 0.88;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--stagger, 0) * 35ms);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ================================================================
        LAYER 4: SINGLE SCULPTED SOFT-SKEUOMORPHISM ESTIMATOR CARD
        ================================================================ */
     .estimator-sculpted {
       background: linear-gradient(160deg, #FFFFFF 0%, #F4F7FA 100%);
       border: 1px solid rgba(6, 30, 64, 0.10);
       box-shadow:
-        0 24px 56px rgba(6, 30, 64, 0.08),
-        0 2px 8px rgba(6, 30, 64, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        0 18px 40px rgba(6, 30, 64, 0.07),
+        0 2px 6px rgba(6, 30, 64, 0.04);
     }
 
     .est-option-btn {
       background: #F4F7FA;
       border: 1px solid rgba(6, 30, 64, 0.11);
       color: #061E40;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(6, 30, 64, 0.04);
-      transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
     .est-option-btn:hover {
       border-color: rgba(0, 142, 196, 0.50);
@@ -537,34 +431,32 @@
       background: #061E40;
       border-color: #061E40;
       color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(6, 30, 64, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .est-crossfade {
-      transition: opacity 220ms ease, transform 220ms ease;
+      transition: opacity 180ms ease, transform 180ms ease;
     }
     .est-crossfade.is-updating {
-      opacity: 0.35;
-      transform: translateY(4px);
+      opacity: 0.4;
+      transform: translateY(3px);
     }
 
-    /* Sculpted Thin 3px SVG Progress Ring */
     .est-ring-shell {
-      background: radial-gradient(circle at 35% 30%, rgba(11, 42, 86, 0.72), rgba(3, 16, 36, 0.92));
-      box-shadow: inset 0 2px 6px rgba(2, 10, 28, 0.65), 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 35% 30%, rgba(11, 42, 86, 0.72), rgba(3, 16, 36, 0.94));
+      box-shadow: inset 0 2px 6px rgba(2, 10, 28, 0.65);
     }
     #est-ring-progress {
-      transition: stroke-dashoffset 560ms cubic-bezier(0.22, 1, 0.36, 1), stroke 320ms ease;
+      transition: stroke-dashoffset 480ms cubic-bezier(0.22, 1, 0.36, 1), stroke 260ms ease;
     }
 
     /* ================================================================
-       LAYER 7: SMOOTH FAQ ACCORDION (+ rotates cleanly to x)
+       LAYER 7: SMOOTH FAQ ACCORDION (+ rotates smoothly to x)
        ================================================================ */
     .faq-panel {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      transition: grid-template-rows 240ms ease, opacity 200ms ease;
     }
     .faq-item[data-open="true"] .faq-panel {
       grid-template-rows: 1fr;
@@ -572,15 +464,39 @@
     }
     .faq-panel-inner { overflow: hidden; }
     .faq-icon-plus {
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+      transition: transform 240ms ease, color 200ms ease;
     }
     .faq-item[data-open="true"] .faq-icon-plus {
       transform: rotate(45deg);
       color: var(--yv-cyan);
     }
 
-    /* Desktop Floating Mascot Popover */
+    /* ================================================================
+       ENLARGED RIGHT-PINNED FLOATING BATTERY MASCOT (Desktop lg+ Only)
+       Pinned strictly at right: 20px; bottom: 20px; in BOTH RTL & LTR!
+       Crops out the ~57% empty transparent side margins of 640x360 WebP
+       so visible character height is ~130px on lg and ~160px on xl!
+       ================================================================ */
+    @keyframes mascotGentleFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+    .floating-mascot-motion {
+      animation: mascotGentleFloat 5s ease-in-out infinite;
+    }
+
+    #floating-guide {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 75;
+    }
+
     #guide-speech-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      right: 0;
+      width: 260px;
       transition: opacity 180ms ease, transform 180ms ease;
     }
     #guide-speech-bubble[data-open="false"] {
@@ -594,24 +510,32 @@
       pointer-events: auto;
     }
 
-    /* Strict prefers-reduced-motion support */
+    /* Tight viewport crop for 640x360 animated WebP (removes empty side/top transparent padding cleanly) */
+    .mascot-crop-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      height: 122%;
+      width: auto;
+      max-width: none;
+      transform: translate(-48.8%, -51.5%);
+      display: block;
+      pointer-events: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .hero-mesh-wave-a,
-      .hero-mesh-wave-b,
       .speed-line-1,
       .speed-line-2,
       .speed-line-3,
       .hero-logo-float,
       .floating-mascot-motion,
-      .hero-logo-aura,
       .wa-shimmer-beam,
       .scroll-cue-pulse {
         animation: none !important;
       }
       .mount-logo,
       .mount-status,
-      .mount-h1-1,
-      .mount-h1-2,
+      .mount-h1,
       .mount-sub,
       .mount-ctas,
       .reveal-item {
@@ -626,7 +550,7 @@
 <body class="bg-navy-abyss text-white antialiased selection:bg-cyanvolt selection:text-navy-abyss">
 
   <!-- ====================================================================
-       ADAPTIVE MORPHING NAVBAR (68px-72px, Navy <-> Ice auto-morph)
+       ADAPTIVE MORPHING NAVBAR (68px-72px, Navy <-> Ice instant flip)
        ==================================================================== -->
   <header
     id="main-navbar"
@@ -675,7 +599,6 @@
           <span data-i18n="nav_wa_short" class="hidden md:inline">واتساب</span>
         </a>
 
-        <!-- Sliding Tactile AR | EN Toggle -->
         <button
           id="lang-toggle"
           type="button"
@@ -689,7 +612,6 @@
           <span class="lang-switch-opt lang-opt-en">EN</span>
         </button>
 
-        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -704,13 +626,13 @@
       </div>
     </div>
 
-    <!-- Ultra-thin 2px GPU Scroll Progress Bar along navbar bottom -->
+    <!-- Ultra-thin 2px GPU Scroll Progress Bar -->
     <div class="h-[2px] w-full bg-transparent pointer-events-none overflow-hidden">
       <div id="scroll-progress" class="h-full w-full bg-cyanvolt"></div>
     </div>
 
     <!-- Responsive Mobile Drawer -->
-    <div id="mobile-menu" class="hidden border-t lg:hidden transition-colors duration-300">
+    <div id="mobile-menu" class="hidden border-t lg:hidden transition-colors duration-200">
       <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-1 text-sm font-bold">
         <a href="#promise" data-scroll-link="promise" onclick="closeMobileMenu()" data-i18n="nav_link_promise" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">السرعة والضمان</a>
         <a href="#brands" data-scroll-link="brands" onclick="closeMobileMenu()" data-i18n="nav_link_brands" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">الماركات</a>
@@ -733,213 +655,189 @@
 
   <main>
     <!-- ====================================================================
-         LAYER 1: KINETIC LIVING DEEP-NAVY HERO (Desktop & Mobile Sticky Recede)
+         LAYER 1: DEEP MIDNIGHT NAVY HERO (100% Opaque, Clean Natural Flow)
          ==================================================================== -->
     <section
       id="hero"
       data-story-layer="0"
       data-nav-theme="navy"
-      class="story-layer hero-base-navy z-[10] flex min-h-[100svh] flex-col justify-between overflow-x-clip"
+      class="band-shell hero-base-navy z-[10] flex min-h-[100svh] flex-col justify-between overflow-hidden pt-[84px] pb-12 lg:pt-[96px] lg:pb-14"
     >
-      <!-- Depth Recede Scrim (Darkens smoothly as Layer 2 climbs over) -->
-      <div class="layer-scrim layer-scrim-dark" aria-hidden="true"></div>
-
-      <!-- Level 1 Parallax Background: Deep-Navy Living Mesh + 3 Brand Speed Lines -->
-      <div class="parallax-bg pointer-events-none absolute -inset-6 overflow-hidden" aria-hidden="true">
-        <div class="hero-mesh-wave-a absolute inset-0"></div>
-        <div class="hero-mesh-wave-b absolute inset-0"></div>
-        <div class="hero-cursor-glow absolute inset-0 hidden lg:block"></div>
-
-        <!-- 3 Ultra-thin Brand Speed / Energy SVG Paths (1px-1.5px, Subtle Motion) -->
-        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
-          <!-- Static whisper guide trails -->
-          <path d="M-80 240 L1520 175" stroke="rgba(0,178,240,0.05)" stroke-width="1" />
-          <path d="M-80 510 L1520 445" stroke="rgba(0,178,240,0.045)" stroke-width="1" />
-          <path d="M-80 710 L1520 645" stroke="rgba(237,28,36,0.04)" stroke-width="1" />
-
-          <!-- Moving electric speed streaks -->
-          <path class="speed-line-1" d="M-80 240 L1520 175" stroke="rgba(0,178,240,0.34)" stroke-width="1.4" stroke-linecap="round" />
-          <path class="speed-line-2" d="M-80 510 L1520 445" stroke="rgba(34,187,251,0.22)" stroke-width="1.1" stroke-linecap="round" />
-          <path class="speed-line-3" d="M-80 710 L1520 645" stroke="rgba(237,28,36,0.24)" stroke-width="1.2" stroke-linecap="round" />
+      <!-- 3 Ultra-thin Brand Speed / Energy SVG Lines -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <svg class="h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+          <path d="M-80 240 L1520 175" stroke="rgba(0,178,240,0.045)" stroke-width="1" />
+          <path d="M-80 510 L1520 445" stroke="rgba(0,178,240,0.04)" stroke-width="1" />
+          <path d="M-80 710 L1520 645" stroke="rgba(237,28,36,0.035)" stroke-width="1" />
+          <path class="speed-line-1" d="M-80 240 L1520 175" stroke="rgba(0,178,240,0.32)" stroke-width="1.3" stroke-linecap="round" />
+          <path class="speed-line-2" d="M-80 510 L1520 445" stroke="rgba(34,187,251,0.20)" stroke-width="1.1" stroke-linecap="round" />
+          <path class="speed-line-3" d="M-80 710 L1520 645" stroke="rgba(237,28,36,0.22)" stroke-width="1.2" stroke-linecap="round" />
         </svg>
       </div>
 
-      <!-- Inner Content Wrapper (Receives smooth scale + translateY recede) -->
-      <div class="layer-inner relative z-10 flex min-h-[100svh] flex-col justify-between pt-[84px] pb-16 lg:pt-[96px] lg:pb-20">
-        <div class="mx-auto my-auto w-full max-w-6xl px-4 sm:px-6">
-          <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div class="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
 
-            <!-- Mobile-First Official Floating Logo at Top (< lg only) -->
-            <div class="mount-logo relative flex justify-start lg:hidden">
-              <div class="relative inline-flex items-center">
-                <span class="hero-logo-aura pointer-events-none absolute -inset-4 rounded-full" aria-hidden="true"></span>
-                <img
-                  src="images/logo-main.png"
-                  alt="يلا فولت | Yalla Volt"
-                  class="hero-logo-float relative h-16 w-auto max-w-[240px] object-contain"
-                />
-              </div>
+          <!-- Mobile-First Official Floating Logo FIRST at Top (< lg only) -->
+          <div class="mount-logo relative flex justify-start lg:hidden">
+            <div class="relative inline-flex items-center">
+              <span class="hero-logo-aura pointer-events-none absolute -inset-4 rounded-full" aria-hidden="true"></span>
+              <img
+                src="images/logo-main.png"
+                alt="يلا فولت | Yalla Volt"
+                class="hero-logo-float relative h-16 w-auto max-w-[240px] object-contain"
+              />
+            </div>
+          </div>
+
+          <!-- Editorial Copy & Instant CTAs -->
+          <div class="lg:col-span-7">
+            <div class="mount-status inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-ice-slate">
+              <span class="relative flex h-2.5 w-2.5 flex-shrink-0" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-yallared opacity-80"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-yallared"></span>
+              </span>
+              <span data-i18n="hero_ready_line">جاهزون الآن للانطلاق فوراً إليك — في جميع مناطق قطر</span>
             </div>
 
-            <!-- Level 3 Parallax Column: Editorial Copy & Instant CTAs (Steady +-4px) -->
-            <div class="parallax-text-col lg:col-span-7">
-              <!-- Live Readiness Line with Pulsing Logo-Red Indicator Dot -->
-              <div class="mount-status inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-ice-slate">
-                <span class="relative flex h-2.5 w-2.5 flex-shrink-0" aria-hidden="true">
-                  <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-yallared opacity-80"></span>
-                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-yallared"></span>
-                </span>
-                <span data-i18n="hero_ready_line">جاهزون الآن للانطلاق فوراً إليك — في جميع مناطق قطر</span>
-              </div>
+            <h1 class="mount-h1 mt-4 text-[2rem] leading-[1.26] font-black tracking-tight text-white sm:text-5xl sm:leading-[1.22] lg:text-[3.3rem] lg:leading-[1.22]">
+              <span data-i18n="hero_h1_line1" class="block">تعطلت بطاريتك في قطر؟</span>
+              <span data-i18n="hero_h1_line2" class="mt-1 block text-cyanvolt">نوصلك ونركبها بمكانك.</span>
+            </h1>
 
-              <!-- Masked 2-Line H1 -->
-              <h1 class="mt-4 text-[2rem] leading-[1.26] font-black tracking-tight text-white sm:text-5xl sm:leading-[1.22] lg:text-[3.3rem] lg:leading-[1.22]">
-                <span class="block overflow-hidden py-0.5">
-                  <span data-i18n="hero_h1_line1" class="mount-h1-1 block">تعطلت بطاريتك في قطر؟</span>
-                </span>
-                <span class="block overflow-hidden py-0.5">
-                  <span data-i18n="hero_h1_line2" class="mount-h1-2 block text-cyanvolt">نوصلك ونركبها بمكانك.</span>
-                </span>
-              </h1>
+            <p data-i18n="hero_sub" class="mount-sub mt-3.5 max-w-xl text-sm leading-relaxed text-ice-slate/90 sm:text-base sm:leading-relaxed">
+              خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.
+            </p>
 
-              <p data-i18n="hero_sub" class="mount-sub mt-3.5 max-w-xl text-sm leading-relaxed text-ice-slate/90 sm:text-base sm:leading-relaxed">
-                خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.
-              </p>
-
-              <!-- Mobile Compact ETA Count-Up Strip (< lg) -->
-              <div class="mount-sub mt-4 flex items-center gap-4 text-xs font-bold text-ice-slate/85 lg:hidden">
-                <span class="inline-flex items-baseline gap-1.5">
-                  <span data-i18n="hero_frame_eta_lbl">متوسط زمن الوصول</span>
-                  <span dir="ltr" class="hero-eta-count bidi-ltr tabular-nums text-sm font-black text-cyanvolt">20–30</span>
-                  <span data-i18n="unit_mins">دقيقة</span>
-                </span>
-                <span class="h-3 w-px bg-white/15" aria-hidden="true"></span>
-                <span dir="ltr" class="bidi-ltr tabular-nums font-black text-white">24/7</span>
-              </div>
-
-              <!-- TWO PROMINENT INSTANT CTA BUTTONS WITH EXPLICIT VISIBLE NUMBERS -->
-              <div class="mount-ctas mt-6 sm:mt-7 grid max-w-xl grid-cols-1 gap-3.5 sm:grid-cols-2">
-                <!-- 1. Solid Calm WhatsApp Button with Subtle Periodic Shimmer -->
-                <a
-                  data-wa-link
-                  href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group relative flex min-h-[60px] items-center justify-between gap-3 overflow-hidden rounded-xl bg-whatsapp px-4 py-3 text-white shadow-[0_12px_30px_rgba(22,163,74,0.30)] transition-all duration-200 hover:bg-whatsapp-hover hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  <span class="wa-shimmer-beam" aria-hidden="true"></span>
-                  <div class="relative z-10 flex items-center gap-3 min-w-0">
-                    <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white/15">
-                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                    </span>
-                    <div class="text-start leading-tight">
-                      <span data-i18n="hero_cta_wa_title" class="block text-xs font-extrabold text-white">اطلب عبر واتساب الآن</span>
-                      <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-white">+974 7003 2233</span>
-                    </div>
-                  </div>
-                  <svg class="relative z-10 h-4 w-4 flex-shrink-0 opacity-85 transition-transform duration-200 group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </a>
-
-                <!-- 2. Direct Emergency Call Button -->
-                <a
-                  href="tel:+97470032233"
-                  class="group flex min-h-[60px] items-center justify-between gap-3 rounded-xl border border-white/20 bg-navy-deep/85 px-4 py-3 text-white transition-all duration-200 hover:border-cyanvolt hover:bg-navy-lift/80 hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
-                      <svg class="h-4 w-4 text-yallared" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    </span>
-                    <div class="text-start leading-tight">
-                      <span data-i18n="hero_cta_call_title" class="block text-xs font-extrabold text-ice-slate">اتصل بالمحل / الطوارئ الآن</span>
-                      <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-cyanvolt">+974 7003 2233</span>
-                    </div>
-                  </div>
-                  <svg class="h-4 w-4 flex-shrink-0 text-ice-slate/70 transition-transform duration-200 group-hover:text-cyanvolt group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </a>
-              </div>
-
-              <!-- Utility Row: Copy Number (instant checkmark) + Jump to Estimator -->
-              <div class="mount-ctas mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-ice-slate/85">
-                <button
-                  id="copy-phone-btn"
-                  type="button"
-                  onclick="copyPhoneNumber()"
-                  class="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 transition-colors hover:text-cyanvolt active:scale-[0.97] focus:outline-none"
-                >
-                  <svg id="copy-icon-doc" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                  <svg id="copy-icon-check" class="hidden h-3.5 w-3.5 text-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span id="copy-phone-label" data-i18n="hero_copy_num">نسخ الرقم</span>
-                </button>
-
-                <span class="h-3 w-px bg-white/15" aria-hidden="true"></span>
-
-                <a href="#estimator" data-scroll-link="estimator" data-i18n="hero_est_link" class="inline-flex items-center gap-1.5 text-cyanvolt transition-colors hover:text-cyanvolt-bright">
-                  احسب وقت الوصول ←
-                </a>
-              </div>
+            <!-- Mobile Compact ETA Strip (< lg) -->
+            <div class="mount-sub mt-4 flex items-center gap-4 text-xs font-bold text-ice-slate/85 lg:hidden">
+              <span class="inline-flex items-baseline gap-1.5">
+                <span data-i18n="hero_frame_eta_lbl">متوسط زمن الوصول</span>
+                <span dir="ltr" class="hero-eta-count bidi-ltr tabular-nums text-sm font-black text-cyanvolt">20–30</span>
+                <span data-i18n="unit_mins">دقيقة</span>
+              </span>
+              <span class="h-3 w-px bg-white/15" aria-hidden="true"></span>
+              <span dir="ltr" class="bidi-ltr tabular-nums font-black text-white">24/7</span>
             </div>
 
-            <!-- Level 2 Parallax Column (Desktop): Larger Proud 3D-Tilt Floating Logo + Count-Up ETA -->
-            <div class="parallax-logo-col mount-logo hidden lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:justify-center lg:border-s lg:border-white/10 lg:ps-10">
-              <div class="parallax-logo-3d relative w-full max-w-[385px]">
-                <span class="hero-logo-aura pointer-events-none absolute -inset-6 rounded-full" aria-hidden="true"></span>
-                <img
-                  src="images/logo-main.png"
-                  alt="يلا فولت | Yalla Volt"
-                  class="hero-logo-float relative w-full h-auto object-contain"
-                />
-              </div>
-
-              <div class="my-7 h-px w-full bg-white/10"></div>
-
-              <div class="w-full">
-                <p data-i18n="hero_frame_label" class="text-[11px] font-extrabold tracking-widest text-ice-slate/70 uppercase">
-                  وحدة الخدمة المتنقلة — قطر
-                </p>
-                <div class="mt-3 flex items-baseline justify-between gap-4">
-                  <div>
-                    <p data-i18n="hero_frame_eta_lbl" class="text-xs font-semibold text-ice-slate/80">متوسط زمن الوصول</p>
-                    <p class="mt-1 text-3xl font-black text-white">
-                      <span dir="ltr" class="hero-eta-count bidi-ltr tabular-nums text-cyanvolt">20–30</span>
-                      <span data-i18n="unit_mins" class="text-xl font-extrabold text-white">دقيقة</span>
-                    </p>
-                  </div>
-                  <div class="text-end">
-                    <p data-i18n="hero_avail_lbl" class="text-xs font-semibold text-ice-slate/80">تغطية يومية</p>
-                    <p dir="ltr" class="bidi-ltr tabular-nums mt-1 text-2xl font-black text-white">24/7</p>
+            <!-- TWO EQUAL INSTANT CTA BUTTONS WITH EXPLICIT VISIBLE NUMBERS -->
+            <div class="mount-ctas mt-6 sm:mt-7 grid max-w-xl grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <a
+                data-wa-link
+                href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group relative flex min-h-[60px] items-center justify-between gap-3 overflow-hidden rounded-xl bg-whatsapp px-4 py-3 text-white shadow-[0_10px_24px_rgba(22,163,74,0.28)] transition-colors duration-200 hover:bg-whatsapp-hover active:scale-[0.97]"
+              >
+                <span class="wa-shimmer-beam" aria-hidden="true"></span>
+                <div class="relative z-10 flex items-center gap-3 min-w-0">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white/15">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  </span>
+                  <div class="text-start leading-tight">
+                    <span data-i18n="hero_cta_wa_title" class="block text-xs font-extrabold text-white">اطلب عبر واتساب الآن</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-white">+974 7003 2233</span>
                   </div>
                 </div>
-                <p data-i18n-html="hero_warranty_inline" class="mt-4 text-xs font-bold text-ice-slate/80">
-                  فحص مجاني للبطارية والدينامو • ضمان رسمي <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً
-                </p>
-              </div>
+                <svg class="relative z-10 h-4 w-4 flex-shrink-0 opacity-85 transition-transform duration-200 group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
+
+              <a
+                href="tel:+97470032233"
+                class="group flex min-h-[60px] items-center justify-between gap-3 rounded-xl border border-white/20 bg-navy-deep/90 px-4 py-3 text-white transition-colors duration-200 hover:border-cyanvolt hover:bg-navy-lift/80 active:scale-[0.97]"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                    <svg class="h-4 w-4 text-yallared" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <div class="text-start leading-tight">
+                    <span data-i18n="hero_cta_call_title" class="block text-xs font-extrabold text-ice-slate">اتصل بالمحل / الطوارئ الآن</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-cyanvolt">+974 7003 2233</span>
+                  </div>
+                </div>
+                <svg class="h-4 w-4 flex-shrink-0 text-ice-slate/70 transition-transform duration-200 group-hover:text-cyanvolt group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
             </div>
 
-          </div>
-        </div>
+            <!-- Copy Number + Jump to Estimator -->
+            <div class="mount-ctas mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-ice-slate/85">
+              <button
+                id="copy-phone-btn"
+                type="button"
+                onclick="copyPhoneNumber()"
+                class="inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 transition-colors hover:text-cyanvolt active:scale-[0.97] focus:outline-none"
+              >
+                <svg id="copy-icon-doc" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <svg id="copy-icon-check" class="hidden h-3.5 w-3.5 text-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span id="copy-phone-label" data-i18n="hero_copy_num">نسخ الرقم</span>
+              </button>
 
-        <!-- Animated Bottom Scroll Cue (Visible Desktop & Mobile) -->
-        <div class="mt-6 flex justify-center">
-          <a href="#promise" data-scroll-link="promise" class="group inline-flex flex-col items-center gap-1.5 text-[11px] font-bold tracking-wide text-ice-slate/70 transition-colors hover:text-cyanvolt">
-            <span data-i18n="hero_scroll_cue">اسحب لاستكشاف الخدمة ↓</span>
-            <span class="scroll-cue-pulse block h-6 w-px bg-gradient-to-b from-cyanvolt via-cyanvolt/60 to-transparent" aria-hidden="true"></span>
-          </a>
+              <span class="h-3 w-px bg-white/15" aria-hidden="true"></span>
+
+              <a href="#estimator" data-scroll-link="estimator" data-i18n="hero_est_link" class="inline-flex items-center gap-1.5 text-cyanvolt transition-colors hover:text-cyanvolt-bright">
+                احسب وقت الوصول ←
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Visual Anchor Column: Proud Official Logo + Count-Up ETA -->
+          <div class="mount-logo hidden lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:justify-center lg:border-s lg:border-white/10 lg:ps-10">
+            <div class="parallax-logo-3d relative w-full max-w-[385px]">
+              <span class="hero-logo-aura pointer-events-none absolute -inset-6 rounded-full" aria-hidden="true"></span>
+              <img
+                src="images/logo-main.png"
+                alt="يلا فولت | Yalla Volt"
+                class="hero-logo-float relative w-full h-auto object-contain"
+              />
+            </div>
+
+            <div class="my-7 h-px w-full bg-white/10"></div>
+
+            <div class="w-full">
+              <p data-i18n="hero_frame_label" class="text-[11px] font-extrabold tracking-widest text-ice-slate/70 uppercase">
+                وحدة الخدمة المتنقلة — قطر
+              </p>
+              <div class="mt-3 flex items-baseline justify-between gap-4">
+                <div>
+                  <p data-i18n="hero_frame_eta_lbl" class="text-xs font-semibold text-ice-slate/80">متوسط زمن الوصول</p>
+                  <p class="mt-1 text-3xl font-black text-white">
+                    <span dir="ltr" class="hero-eta-count bidi-ltr tabular-nums text-cyanvolt">20–30</span>
+                    <span data-i18n="unit_mins" class="text-xl font-extrabold text-white">دقيقة</span>
+                  </p>
+                </div>
+                <div class="text-end">
+                  <p data-i18n="hero_avail_lbl" class="text-xs font-semibold text-ice-slate/80">تغطية يومية</p>
+                  <p dir="ltr" class="bidi-ltr tabular-nums mt-1 text-2xl font-black text-white">24/7</p>
+                </div>
+              </div>
+              <p data-i18n-html="hero_warranty_inline" class="mt-4 text-xs font-bold text-ice-slate/80">
+                فحص مجاني للبطارية والدينامو • ضمان رسمي <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً
+              </p>
+            </div>
+          </div>
+
         </div>
+      </div>
+
+      <!-- Bottom Scroll Cue -->
+      <div class="relative z-10 mt-6 flex justify-center">
+        <a href="#promise" data-scroll-link="promise" class="group inline-flex flex-col items-center gap-1.5 text-[11px] font-bold tracking-wide text-ice-slate/70 transition-colors hover:text-cyanvolt">
+          <span data-i18n="hero_scroll_cue">اسحب لاستكشاف الخدمة ↓</span>
+          <span class="scroll-cue-pulse block h-6 w-px bg-gradient-to-b from-cyanvolt via-cyanvolt/60 to-transparent" aria-hidden="true"></span>
+        </a>
       </div>
     </section>
 
     <!-- ====================================================================
-         LAYER 2: PROMISE & SPEED (Deeper Navy #04152E, Hairline Architecture)
+         LAYER 2: PROMISE & SPEED (100% Opaque #04152E, Zero Overlap Curtain)
          ==================================================================== -->
-    <section
-      id="promise"
-      data-story-layer="1"
-      data-nav-theme="navy"
-      class="story-layer story-curtain-navy z-[20] bg-navy-deep"
-    >
-      <div class="layer-scrim layer-scrim-dark" aria-hidden="true"></div>
-
-      <div class="layer-inner py-16 pb-20 sm:py-20 sm:pb-24 lg:py-24 lg:pb-28">
+    <div class="band-shell z-[20] bg-[#061E40]">
+      <section
+        id="promise"
+        data-story-layer="1"
+        data-nav-theme="navy"
+        class="curtain-panel-navy bg-navy-deep py-16 sm:py-20 lg:py-24"
+      >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="reveal-item flex flex-col gap-3 md:flex-row md:items-end md:justify-between" style="--stagger:0;">
             <div>
@@ -953,7 +851,6 @@
             </p>
           </div>
 
-          <!-- 3 Bold Authentic Metrics separated by 1px hairlines -->
           <div class="reveal-item mt-10 grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:rtl:divide-x-reverse" style="--stagger:1;">
             <div class="py-6 sm:pe-8">
               <p class="text-3xl sm:text-4xl font-black text-white">
@@ -975,7 +872,6 @@
             </div>
           </div>
 
-          <!-- 4 Trust Pillars (Open Hairline Grid — Zero Boxes) -->
           <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div class="reveal-item border-t border-white/15 pt-5" style="--stagger:1;">
               <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black text-cyanvolt">01</span>
@@ -1012,21 +908,19 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         LAYER 3: BRANDS & QUALITY (Rising Cool Ice Curtain #EEF2F7)
+         LAYER 3: BRANDS & QUALITY (100% Opaque Cool Ice #EEF2F7)
          ==================================================================== -->
-    <section
-      id="brands"
-      data-story-layer="2"
-      data-nav-theme="ice"
-      class="story-layer story-curtain-ice z-[30] bg-ice text-navy"
-    >
-      <div class="layer-scrim layer-scrim-light" aria-hidden="true"></div>
-
-      <div class="layer-inner py-16 pb-20 sm:py-20 sm:pb-24 lg:py-24 lg:pb-28">
+    <div class="band-shell z-[30] bg-navy-deep">
+      <section
+        id="brands"
+        data-story-layer="2"
+        data-nav-theme="ice"
+        class="curtain-panel-ice bg-ice text-navy py-16 sm:py-20 lg:py-24"
+      >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="reveal-item flex flex-col gap-3 md:flex-row md:items-end md:justify-between" style="--stagger:0;">
             <div>
@@ -1035,13 +929,12 @@
                 ماركات عالمية أصلية متوفرة لدينا
               </h2>
             </div>
-            <p data-i18n="brands_hint" class="max-w-md text-xs sm:text-sm font-semibold text-navy/70">
+            <p data-i18n="brands_hint" class="max-w-md text-xs sm:text-sm font-semibold text-navy/75">
               مرّر أو اضغط على أي ماركة لمعرفة الفئة المناسبة لها في أجواء قطر.
             </p>
           </div>
 
-          <!-- Open Typographic Brand Gallery (Staggered Entrance + Touch/Hover Highlight) -->
-          <div class="mt-10 grid grid-cols-2 border-y border-navy/12 divide-y divide-navy/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse">
+          <div class="mt-10 grid grid-cols-2 border-y border-navy/15 divide-y divide-navy/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse">
             <button
               type="button"
               data-brand="hankook"
@@ -1052,7 +945,7 @@
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
               <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy transition-colors">HANKOOK</span>
-              <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/55">كورية أصلية</span>
+              <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/60">كورية أصلية</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-100"></span>
             </button>
 
@@ -1065,8 +958,8 @@
               style="--stagger:1;"
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
-              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/65 group-hover:text-navy transition-colors">SOLITE</span>
-              <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/55">كورية أصلية</span>
+              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">SOLITE</span>
+              <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/60">كورية أصلية</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
             </button>
 
@@ -1079,8 +972,8 @@
               style="--stagger:2;"
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
-              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/65 group-hover:text-navy transition-colors">ACDelco</span>
-              <span data-i18n="brand_origin_us" class="mt-1 text-[11px] font-bold text-navy/55">معيار أمريكي</span>
+              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">ACDelco</span>
+              <span data-i18n="brand_origin_us" class="mt-1 text-[11px] font-bold text-navy/60">معيار أمريكي</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
             </button>
 
@@ -1093,8 +986,8 @@
               style="--stagger:3;"
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
-              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/65 group-hover:text-navy transition-colors">BOSCH</span>
-              <span data-i18n="brand_origin_de" class="mt-1 text-[11px] font-bold text-navy/55">هندسة ألمانية</span>
+              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">BOSCH</span>
+              <span data-i18n="brand_origin_de" class="mt-1 text-[11px] font-bold text-navy/60">هندسة ألمانية</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
             </button>
 
@@ -1107,8 +1000,8 @@
               style="--stagger:4;"
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
-              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/65 group-hover:text-navy transition-colors">VARTA</span>
-              <span data-i18n="brand_origin_eu" class="mt-1 text-[11px] font-bold text-navy/55">أوروبية فاخرة</span>
+              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">VARTA</span>
+              <span data-i18n="brand_origin_eu" class="mt-1 text-[11px] font-bold text-navy/60">أوروبية فاخرة</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
             </button>
 
@@ -1121,13 +1014,12 @@
               style="--stagger:5;"
               class="brand-item reveal-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.04] active:bg-navy/[0.06] focus:outline-none"
             >
-              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/65 group-hover:text-navy transition-colors">AMARON</span>
-              <span data-i18n="brand_origin_hd" class="mt-1 text-[11px] font-bold text-navy/55">تحمّل عالي</span>
+              <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">AMARON</span>
+              <span data-i18n="brand_origin_hd" class="mt-1 text-[11px] font-bold text-navy/60">تحمّل عالي</span>
               <span class="brand-underline absolute bottom-0 inset-x-4 h-[2.5px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
             </button>
           </div>
 
-          <!-- Calm Dynamic Brand Detail Line (Cross-fades on Hover/Tap) -->
           <div class="reveal-item mt-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between" style="--stagger:2;">
             <div id="brand-detail-wrap" class="est-crossfade max-w-2xl">
               <div class="flex items-center gap-2.5">
@@ -1135,12 +1027,12 @@
                 <span class="h-3.5 w-px bg-navy/20" aria-hidden="true"></span>
                 <span id="brand-detail-tag" class="text-xs font-extrabold text-cyanvolt-deep">سيدان ودفع رباعي • كورية أصلية</span>
               </div>
-              <p id="brand-detail-desc" class="mt-1.5 text-sm font-medium leading-relaxed text-navy/80">
+              <p id="brand-detail-desc" class="mt-1.5 text-sm font-medium leading-relaxed text-navy/85">
                 أداء ثابت وتحمّل عالٍ لحرارة الصيف في قطر، مثالية للسيارات اليابانية والكورية مع عمر تشغيلي طويل وتقنية EFB.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-navy/10 pt-4 text-xs font-bold text-navy/80 md:border-t-0 md:pt-0">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-navy/10 pt-4 text-xs font-bold text-navy/85 md:border-t-0 md:pt-0">
               <span class="inline-flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-cyanvolt-deep" aria-hidden="true"></span>
                 <span data-i18n="brands_note_check">فحص دينامو مجاني قبل التركيب</span>
@@ -1152,40 +1044,36 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         LAYER 4: INTERACTIVE ESTIMATOR (Single Sculpted Soft-Skeuomorphism Card)
+         LAYER 4: INTERACTIVE ESTIMATOR (100% Opaque #F4F7FA, Sculpted Card)
          ==================================================================== -->
-    <section
-      id="estimator"
-      data-story-layer="3"
-      data-nav-theme="ice"
-      class="story-layer story-curtain-ice z-[40] bg-ice-bright text-navy"
-    >
-      <div class="layer-scrim layer-scrim-light" aria-hidden="true"></div>
-
-      <div class="layer-inner py-16 pb-20 sm:py-20 sm:pb-24 lg:py-24 lg:pb-28">
+    <div class="band-shell z-[40] bg-ice">
+      <section
+        id="estimator"
+        data-story-layer="3"
+        data-nav-theme="ice"
+        class="curtain-panel-ice bg-ice-bright text-navy py-16 sm:py-20 lg:py-24"
+      >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="reveal-item max-w-2xl" style="--stagger:0;">
             <p data-i18n="est_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">تقدير فوري</p>
             <h2 data-i18n="est_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl lg:text-4xl">
               احسب وقت الوصول والبطارية المناسبة لسيارتك
             </h2>
-            <p data-i18n="est_sub" class="mt-2.5 text-sm font-medium leading-relaxed text-navy/75 sm:text-base">
+            <p data-i18n="est_sub" class="mt-2.5 text-sm font-medium leading-relaxed text-navy/80 sm:text-base">
               اختر نوع سيارتك ومنطقتك في قطر لمعرفة وقت الوصول المتوقع وطلب الفني فوراً.
             </p>
           </div>
 
-          <!-- The ONLY Sculpted Soft-Skeuomorphism Card on the Page -->
           <div class="reveal-item estimator-sculpted mt-9 overflow-hidden rounded-2xl" style="--stagger:1;">
             <div class="grid lg:grid-cols-12">
 
-              <!-- Selector Column -->
               <div class="p-6 sm:p-8 lg:col-span-7">
                 <div>
-                  <p data-i18n="est_car_label" class="text-xs font-extrabold tracking-wide text-navy/70">
+                  <p data-i18n="est_car_label" class="text-xs font-extrabold tracking-wide text-navy/75">
                     01 / اختر نوع السيارة
                   </p>
                   <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -1223,7 +1111,7 @@
                 </div>
 
                 <div class="mt-7 border-t border-navy/10 pt-6">
-                  <p data-i18n="est_area_label" class="text-xs font-extrabold tracking-wide text-navy/70">
+                  <p data-i18n="est_area_label" class="text-xs font-extrabold tracking-wide text-navy/75">
                     02 / اختر منطقتك في قطر
                   </p>
                   <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -1259,10 +1147,9 @@
                 </div>
               </div>
 
-              <!-- Deep Navy Live Result Panel with Prominent Sculpted 3px SVG Progress Ring (0% -> 50% -> 100% ✓) -->
+              <!-- Deep Navy Result Panel with Crisp 3px SVG Progress Ring (0% -> 50% -> 100% ✓) -->
               <div class="flex flex-col justify-between bg-navy-midnight p-6 text-white sm:p-8 lg:col-span-5">
                 <div>
-                  <!-- Sculpted 3px SVG Progress Ring + Live Step Readout -->
                   <div class="flex items-center gap-4 border-b border-white/10 pb-5">
                     <div class="est-ring-shell relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full border border-cyanvolt/20">
                       <svg class="h-16 w-16 -rotate-90" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -1279,8 +1166,7 @@
                           stroke-dashoffset="169.646"
                         />
                       </svg>
-                      <!-- Bolt Icon (0-50%) -> Smooth Checkmark Icon (100%) -->
-                      <svg id="est-icon-bolt" class="absolute h-5 w-5 text-cyanvolt/75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg id="est-icon-bolt" class="absolute h-5 w-5 text-cyanvolt/80 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                       </svg>
                       <svg id="est-icon-check" class="absolute h-6 w-6 text-whatsapp opacity-0 scale-50 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1298,7 +1184,6 @@
                     </div>
                   </div>
 
-                  <!-- Cross-Fade ETA & Battery Specs -->
                   <div id="est-output-wrap" class="est-crossfade mt-5">
                     <p id="est-eta-text" class="text-2xl sm:text-3xl font-black leading-snug text-white">
                       <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span> دقيقة إلى السد
@@ -1308,7 +1193,6 @@
                     </p>
                   </div>
 
-                  <!-- Memory Saver Line -->
                   <div class="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs leading-relaxed text-ice-slate/85">
                     <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-cyanvolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                     <p data-i18n-html="est_memory_saver">
@@ -1323,7 +1207,7 @@
                     href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9."
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-whatsapp px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(22,163,74,0.28)] transition-all hover:bg-whatsapp-hover active:scale-[0.98]"
+                    class="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-whatsapp px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(22,163,74,0.26)] transition-colors hover:bg-whatsapp-hover active:scale-[0.98]"
                   >
                     <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                     <span data-i18n="est_cta_btn">اطلب عبر واتساب بهذه التفاصيل</span>
@@ -1338,21 +1222,19 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         LAYER 5: HOW IT WORKS (Deep Navy + Live Scroll-Driven Electric Cyan Path)
+         LAYER 5: HOW IT WORKS (100% Opaque #061E40 + Scroll-Driven Cyan Path)
          ==================================================================== -->
-    <section
-      id="how-it-works"
-      data-story-layer="4"
-      data-nav-theme="navy"
-      class="story-layer story-curtain-navy z-[50] bg-navy text-white"
-    >
-      <div class="layer-scrim layer-scrim-dark" aria-hidden="true"></div>
-
-      <div class="layer-inner py-20 pb-24 sm:py-24 sm:pb-28 lg:py-28 lg:pb-32">
+    <div class="band-shell z-[50] bg-ice-bright">
+      <section
+        id="how-it-works"
+        data-story-layer="4"
+        data-nav-theme="navy"
+        class="curtain-panel-navy bg-navy text-white py-20 sm:py-24 lg:py-28"
+      >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="reveal-item max-w-2xl" style="--stagger:0;">
             <p data-i18n="steps_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">كيف نشتغل</p>
@@ -1362,7 +1244,7 @@
           </div>
 
           <div class="relative mt-14">
-            <!-- Desktop Horizontal Scroll-Driven Electric Cyan SVG Path (md+) -->
+            <!-- Desktop Horizontal Scroll-Driven Electric Cyan Path -->
             <div class="pointer-events-none hidden md:block absolute top-6 inset-x-10 h-6" aria-hidden="true">
               <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 24" preserveAspectRatio="none" fill="none">
                 <line x1="0" y1="12" x2="1000" y2="12" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
@@ -1382,7 +1264,7 @@
               </svg>
             </div>
 
-            <!-- Mobile Vertical Scroll-Driven Electric Cyan SVG Path (< md) -->
+            <!-- Mobile Vertical Scroll-Driven Electric Cyan Path -->
             <div class="pointer-events-none md:hidden absolute top-6 bottom-6 start-5 w-6" aria-hidden="true">
               <svg class="h-full w-full overflow-visible" viewBox="0 0 24 400" preserveAspectRatio="none" fill="none">
                 <line x1="12" y1="0" x2="12" y2="400" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
@@ -1404,7 +1286,7 @@
 
             <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10">
               <div class="step-node reveal-item relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.06" style="--stagger:0;">
-                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-all duration-300">
+                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-colors duration-200">
                   <span dir="ltr" class="bidi-ltr">01</span>
                 </div>
                 <div class="pt-1 md:pt-0">
@@ -1416,7 +1298,7 @@
               </div>
 
               <div class="step-node reveal-item relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.46" style="--stagger:1;">
-                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-all duration-300">
+                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-colors duration-200">
                   <span dir="ltr" class="bidi-ltr">02</span>
                 </div>
                 <div class="pt-1 md:pt-0">
@@ -1428,7 +1310,7 @@
               </div>
 
               <div class="step-node reveal-item relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.82" style="--stagger:2;">
-                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-all duration-300">
+                <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-midnight text-sm font-black text-ice-slate tabular-nums transition-colors duration-200">
                   <span dir="ltr" class="bidi-ltr">03</span>
                 </div>
                 <div class="pt-1 md:pt-0">
@@ -1441,63 +1323,58 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         LAYER 6: INTERACTIVE COVERAGE + WARRANTY + DOHA REVIEWS (Ice #F4F7FA)
+         LAYER 6: INTERACTIVE COVERAGE + WARRANTY + REVIEWS (100% Opaque #F4F7FA)
          ==================================================================== -->
-    <section
-      id="coverage"
-      data-story-layer="5"
-      data-nav-theme="ice"
-      class="story-layer story-curtain-ice z-[60] bg-ice-bright text-navy"
-    >
-      <div class="layer-scrim layer-scrim-light" aria-hidden="true"></div>
-
-      <div class="layer-inner py-16 pb-20 sm:py-20 sm:pb-24 lg:py-24 lg:pb-28">
+    <div class="band-shell z-[60] bg-navy">
+      <section
+        id="coverage"
+        data-story-layer="5"
+        data-nav-theme="ice"
+        class="curtain-panel-ice bg-ice-bright text-navy py-16 sm:py-20 lg:py-24"
+      >
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
-
-          <!-- Part A: Interactive Coverage Areas & Dynamic Area Dispatch Readout -->
           <div class="reveal-item grid gap-10 lg:grid-cols-12 lg:items-start" style="--stagger:0;">
             <div class="lg:col-span-7">
               <p data-i18n="cov_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">نطاق الخدمة</p>
               <h2 data-i18n="cov_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl lg:text-4xl">
                 مناطق التغطية والتواصل
               </h2>
-              <p data-i18n="cov_desc" class="mt-3 max-w-xl text-sm font-medium leading-relaxed text-navy/75">
+              <p data-i18n="cov_desc" class="mt-3 max-w-xl text-sm font-medium leading-relaxed text-navy/80">
                 فنيونا منتشرون في الدوحة وكافة المناطق الحيوية لنصلك بأسرع وقت ممكن أينما تعطلت سيارتك:
               </p>
 
               <div class="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="Coverage Areas">
-                <button type="button" data-cov-area="doha" data-selected="true" onclick="selectCoverageArea('doha')" class="cov-area-chip rounded-lg border border-navy bg-navy px-4 py-2 text-xs sm:text-sm font-extrabold text-white transition-all active:scale-[0.97]">
+                <button type="button" data-cov-area="doha" data-selected="true" onclick="selectCoverageArea('doha')" class="cov-area-chip rounded-lg border border-navy bg-navy px-4 py-2 text-xs sm:text-sm font-extrabold text-white transition-colors active:scale-[0.97]">
                   <span data-i18n="area_doha">الدوحة</span>
                 </button>
-                <button type="button" data-cov-area="sadd" data-selected="false" onclick="selectCoverageArea('sadd')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="sadd" data-selected="false" onclick="selectCoverageArea('sadd')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_sadd">السد</span>
                 </button>
-                <button type="button" data-cov-area="rayyan" data-selected="false" onclick="selectCoverageArea('rayyan')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="rayyan" data-selected="false" onclick="selectCoverageArea('rayyan')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_rayyan">الريان</span>
                 </button>
-                <button type="button" data-cov-area="wakrah" data-selected="false" onclick="selectCoverageArea('wakrah')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="wakrah" data-selected="false" onclick="selectCoverageArea('wakrah')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_wakrah">الوكرة</span>
                 </button>
-                <button type="button" data-cov-area="lusail" data-selected="false" onclick="selectCoverageArea('lusail')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="lusail" data-selected="false" onclick="selectCoverageArea('lusail')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_lusail">لوسيل</span>
                 </button>
-                <button type="button" data-cov-area="khor" data-selected="false" onclick="selectCoverageArea('khor')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="khor" data-selected="false" onclick="selectCoverageArea('khor')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_khor">الخور</span>
                 </button>
-                <button type="button" data-cov-area="industrial" data-selected="false" onclick="selectCoverageArea('industrial')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="industrial" data-selected="false" onclick="selectCoverageArea('industrial')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_ind">المنطقة الصناعية</span>
                 </button>
-                <button type="button" data-cov-area="all" data-selected="false" onclick="selectCoverageArea('all')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep active:scale-[0.97]">
+                <button type="button" data-cov-area="all" data-selected="false" onclick="selectCoverageArea('all')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-cyanvolt-deep active:scale-[0.97]">
                   <span data-i18n="area_all">وجميع مناطق قطر</span>
                 </button>
               </div>
             </div>
 
-            <!-- Dynamic Area Dispatch Readout -->
             <div class="lg:col-span-5 lg:border-s lg:border-navy/12 lg:ps-8">
               <p data-i18n="cov_live_eyebrow" class="text-[11px] font-extrabold tracking-widest text-cyanvolt-deep uppercase">
                 زمن الوصول المتوقع للمنطقة المختارة
@@ -1508,7 +1385,7 @@
                   <span dir="ltr" class="bidi-ltr tabular-nums">20–30</span> <span class="text-sm font-extrabold text-navy">دقيقة</span>
                 </p>
               </div>
-              <p id="cov-selected-note" class="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-navy/75">
+              <p id="cov-selected-note" class="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-navy/80">
                 أقرب سيارة خدمة متنقلة جاهزة للانطلاق إلى الدوحة مع بطاريات أصلية وفحص مجاني للدينامو.
               </p>
 
@@ -1518,14 +1395,14 @@
                   href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%81%D9%86%D9%8A%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%88%D8%AD%D8%A9"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white transition-all hover:bg-whatsapp-hover active:scale-[0.98]"
+                  class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white transition-colors hover:bg-whatsapp-hover active:scale-[0.98]"
                 >
                   <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
                   <span id="cov-wa-cta-label">اطلب الفني إلى الدوحة</span>
                 </a>
                 <a
                   href="tel:+97470032233"
-                  class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-navy active:scale-[0.98]"
+                  class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-navy active:scale-[0.98]"
                 >
                   <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                   <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
@@ -1534,8 +1411,7 @@
             </div>
           </div>
 
-          <!-- Part B: Official Warranty & Payment Methods Hairline Strip -->
-          <div class="reveal-item mt-12 grid gap-4 border-y border-navy/12 py-6 md:grid-cols-3 md:items-center" style="--stagger:1;">
+          <div class="reveal-item mt-12 grid gap-4 border-y border-navy/15 py-6 md:grid-cols-3 md:items-center" style="--stagger:1;">
             <div class="flex items-center gap-2.5">
               <span class="h-2 w-2 rounded-full bg-cyanvolt-deep flex-shrink-0" aria-hidden="true"></span>
               <p data-i18n-html="cov_warranty_line" class="text-xs sm:text-sm font-extrabold text-navy">
@@ -1544,19 +1420,18 @@
             </div>
             <div class="flex items-center gap-2.5">
               <span class="h-2 w-2 rounded-full bg-navy flex-shrink-0" aria-hidden="true"></span>
-              <p data-i18n-html="footer_pay_list" class="text-xs sm:text-sm font-bold text-navy/80">
+              <p data-i18n-html="footer_pay_list" class="text-xs sm:text-sm font-bold text-navy/85">
                 نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
               </p>
             </div>
             <div class="flex items-center gap-2.5 md:justify-end">
               <span class="h-2 w-2 rounded-full bg-whatsapp flex-shrink-0" aria-hidden="true"></span>
-              <p data-i18n="hours_text" class="text-xs font-bold text-navy/75">
+              <p data-i18n="hours_text" class="text-xs font-bold text-navy/80">
                 ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)
               </p>
             </div>
           </div>
 
-          <!-- Part C: Real Doha Driver Reviews (Open Hairline Columns) -->
           <div id="reviews" class="mt-14">
             <div class="reveal-item" style="--stagger:0;">
               <p data-i18n="rev_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">آراء عملائنا</p>
@@ -1565,7 +1440,7 @@
               </h3>
             </div>
 
-            <div class="mt-8 grid grid-cols-1 divide-y divide-navy/12 border-t border-navy/12 md:grid-cols-3 md:divide-y-0 md:divide-x md:rtl:divide-x-reverse">
+            <div class="mt-8 grid grid-cols-1 divide-y divide-navy/15 border-t border-navy/15 md:grid-cols-3 md:divide-y-0 md:divide-x md:rtl:divide-x-reverse">
               <article class="reveal-item flex flex-col justify-between py-7 md:py-8 md:pe-8" style="--stagger:0;">
                 <div>
                   <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
@@ -1575,13 +1450,13 @@
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </div>
-                  <p data-i18n-html="rev_1_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  <p data-i18n-html="rev_1_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/85 sm:text-[15px]">
                     "السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال <span dir="ltr" class="bidi-ltr tabular-nums">25</span> دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"
                   </p>
                 </div>
                 <div class="mt-6 flex items-center justify-between text-xs">
                   <span data-i18n="rev_1_name" class="font-extrabold text-navy">خالد المنصوري</span>
-                  <span data-i18n="rev_1_area" class="font-semibold text-navy/60">لوسيل</span>
+                  <span data-i18n="rev_1_area" class="font-semibold text-navy/65">لوسيل</span>
                 </div>
               </article>
 
@@ -1594,13 +1469,13 @@
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </div>
-                  <p data-i18n="rev_2_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  <p data-i18n="rev_2_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/85 sm:text-[15px]">
                     "أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."
                   </p>
                 </div>
                 <div class="mt-6 flex items-center justify-between text-xs">
                   <span data-i18n="rev_2_name" class="font-extrabold text-navy">طارق الكواري</span>
-                  <span data-i18n="rev_2_area" class="font-semibold text-navy/60">السد</span>
+                  <span data-i18n="rev_2_area" class="font-semibold text-navy/65">السد</span>
                 </div>
               </article>
 
@@ -1613,229 +1488,228 @@
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   </div>
-                  <p data-i18n-html="rev_3_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  <p data-i18n-html="rev_3_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/85 sm:text-[15px]">
                     "تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."
                   </p>
                 </div>
                 <div class="mt-6 flex items-center justify-between text-xs">
                   <span data-i18n="rev_3_name" class="font-extrabold text-navy">عمر السليطي</span>
-                  <span data-i18n="rev_3_area" class="font-semibold text-navy/60">الوكرة</span>
+                  <span data-i18n="rev_3_area" class="font-semibold text-navy/65">الوكرة</span>
                 </div>
               </article>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ====================================================================
-         LAYER 7: FAQ ACCORDION + BALANCED 3-COLUMN FOOTER (Deepest Navy #031024)
+         LAYER 7: FAQ ACCORDION + 3-COLUMN FOOTER (100% Opaque #031024)
          ==================================================================== -->
-    <section
-      id="faq"
-      data-story-layer="6"
-      data-nav-theme="navy"
-      class="story-layer-final story-curtain-navy z-[70] bg-navy-abyss text-white pt-16 sm:pt-20 lg:pt-24 pb-24 md:pb-10"
-    >
-      <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <div class="reveal-item" style="--stagger:0;">
-          <p data-i18n="faq_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">الأسئلة الشائعة</p>
-          <h2 data-i18n="faq_title" class="mt-2 text-2xl leading-[1.32] font-black text-white sm:text-3xl lg:text-4xl">
-            أسئلة تهمك قبل الطلب
-          </h2>
+    <div class="band-shell z-[70] bg-ice-bright">
+      <section
+        id="faq"
+        data-story-layer="6"
+        data-nav-theme="navy"
+        class="curtain-panel-navy bg-navy-abyss text-white pt-16 sm:pt-20 lg:pt-24 pb-24 md:pb-10"
+      >
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+          <div class="reveal-item" style="--stagger:0;">
+            <p data-i18n="faq_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">الأسئلة الشائعة</p>
+            <h2 data-i18n="faq_title" class="mt-2 text-2xl leading-[1.32] font-black text-white sm:text-3xl lg:text-4xl">
+              أسئلة تهمك قبل الطلب
+            </h2>
+          </div>
+
+          <div class="mt-9 border-y border-white/10 divide-y divide-white/10">
+            <div class="faq-item reveal-item" data-open="false" style="--stagger:0;">
+              <button
+                type="button"
+                onclick="toggleFaq(0)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
+              >
+                <span data-i18n="faq_1_q">كم مدة الضمان على البطاريات؟</span>
+                <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                  <line x1="8" y1="2.5" x2="8" y2="13.5" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n-html="faq_1_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                    نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-item" data-open="false" style="--stagger:1;">
+              <button
+                type="button"
+                onclick="toggleFaq(1)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
+              >
+                <span data-i18n="faq_2_q">هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟</span>
+                <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                  <line x1="8" y1="2.5" x2="8" y2="13.5" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n-html="faq_2_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                    لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr text-white">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-item" data-open="false" style="--stagger:2;">
+              <button
+                type="button"
+                onclick="toggleFaq(2)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
+              >
+                <span data-i18n="faq_3_q">هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟</span>
+                <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                  <line x1="8" y1="2.5" x2="8" y2="13.5" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n="faq_3_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                    نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-item" data-open="false" style="--stagger:3;">
+              <button
+                type="button"
+                onclick="toggleFaq(3)"
+                aria-expanded="false"
+                class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
+              >
+                <span data-i18n="faq_4_q">ما هي طرق الدفع المتاحة عندكم؟</span>
+                <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                  <line x1="8" y1="2.5" x2="8" y2="13.5" />
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p data-i18n-html="faq_4_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                    نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr text-white">(POS)</span>، و <span dir="ltr" class="bidi-ltr text-white">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="mt-9 border-y border-white/10 divide-y divide-white/10">
-          <div class="faq-item reveal-item" data-open="false" style="--stagger:0;">
-            <button
-              type="button"
-              onclick="toggleFaq(0)"
-              aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
-            >
-              <span data-i18n="faq_1_q">كم مدة الضمان على البطاريات؟</span>
-              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <line x1="2.5" y1="8" x2="13.5" y2="8" />
-                <line x1="8" y1="2.5" x2="8" y2="13.5" />
-              </svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p data-i18n-html="faq_1_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
-                  نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.
-                </p>
+        <footer class="mx-auto mt-16 max-w-6xl border-t border-white/10 px-4 pt-14 sm:px-6">
+          <div class="grid gap-10 pb-12 md:grid-cols-12">
+            <div class="md:col-span-5">
+              <a href="#hero" data-scroll-link="hero" class="inline-flex items-center">
+                <img src="images/logo-main.png" alt="يلا فولت | Yalla Volt" class="h-10 w-auto object-contain" />
+              </a>
+              <p data-i18n="footer_desc" class="mt-4 max-w-sm text-sm leading-relaxed text-ice-slate/85">
+                خدمة متنقلة متخصصة في توصيل وفحص وتركيب بطاريات السيارات الأصلية في الدوحة وجميع مناطق قطر مع ضمان معتمد وفاتورة رسمية.
+              </p>
+              <div class="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-cyanvolt">
+                <span class="h-1.5 w-1.5 rounded-full bg-whatsapp" aria-hidden="true"></span>
+                <span data-i18n-html="footer_hours">متاحون <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> على مدار الساعة في جميع مناطق قطر</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-3">
+              <h3 data-i18n="footer_links_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">روابط سريعة</h3>
+              <ul class="mt-4 space-y-2.5 text-sm font-semibold text-ice-slate/85">
+                <li><a href="#promise" data-scroll-link="promise" data-i18n="nav_link_promise" class="transition-colors hover:text-white">السرعة والضمان</a></li>
+                <li><a href="#brands" data-scroll-link="brands" data-i18n="nav_link_brands" class="transition-colors hover:text-white">الماركات</a></li>
+                <li><a href="#estimator" data-scroll-link="estimator" data-i18n="nav_link_est" class="transition-colors hover:text-white">تقدير فوري</a></li>
+                <li><a href="#how-it-works" data-scroll-link="how-it-works" data-i18n="footer_link_steps" class="transition-colors hover:text-white">خطوات الطلب</a></li>
+                <li><a href="#coverage" data-scroll-link="coverage" data-i18n="nav_link_cov" class="transition-colors hover:text-white">مناطق التغطية</a></li>
+                <li><a href="#reviews" data-scroll-link="reviews" data-i18n="footer_link_rev" class="transition-colors hover:text-white">آراء العملاء</a></li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-4">
+              <h3 data-i18n="footer_contact_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">التواصل المباشر</h3>
+              <div class="mt-4 flex flex-col gap-3">
+                <a
+                  href="tel:+97470032233"
+                  class="inline-flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:border-cyanvolt active:scale-[0.98]"
+                >
+                  <span class="inline-flex items-center gap-2">
+                    <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span data-i18n="cta_call">اتصال مباشر</span>
+                  </span>
+                  <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">+974 7003 2233</span>
+                </a>
+
+                <a
+                  data-wa-link
+                  href="https://wa.me/97470032233"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-between gap-3 rounded-xl bg-whatsapp px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-whatsapp-hover active:scale-[0.98]"
+                >
+                  <span class="inline-flex items-center gap-2">
+                    <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                    <span data-i18n="footer_wa">تواصل عبر واتساب</span>
+                  </span>
+                  <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
+                </a>
+
+                <div class="mt-2 border-t border-white/10 pt-3">
+                  <p data-i18n="footer_pay_label" class="text-[11px] font-bold text-ice-slate/65">طرق الدفع المعتمدة:</p>
+                  <p data-i18n-html="footer_pay_list" class="mt-1 text-xs font-semibold text-white">
+                    نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
+                  </p>
+                  <p data-i18n-html="pay_warranty" class="mt-1.5 text-xs font-bold text-cyanvolt">
+                    فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="faq-item reveal-item" data-open="false" style="--stagger:1;">
-            <button
-              type="button"
-              onclick="toggleFaq(1)"
-              aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
-            >
-              <span data-i18n="faq_2_q">هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟</span>
-              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <line x1="2.5" y1="8" x2="13.5" y2="8" />
-                <line x1="8" y1="2.5" x2="8" y2="13.5" />
-              </svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p data-i18n-html="faq_2_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
-                  لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr text-white">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal-item" data-open="false" style="--stagger:2;">
-            <button
-              type="button"
-              onclick="toggleFaq(2)"
-              aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
-            >
-              <span data-i18n="faq_3_q">هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟</span>
-              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <line x1="2.5" y1="8" x2="13.5" y2="8" />
-                <line x1="8" y1="2.5" x2="8" y2="13.5" />
-              </svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p data-i18n="faq_3_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
-                  نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal-item" data-open="false" style="--stagger:3;">
-            <button
-              type="button"
-              onclick="toggleFaq(3)"
-              aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
-            >
-              <span data-i18n="faq_4_q">ما هي طرق الدفع المتاحة عندكم؟</span>
-              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                <line x1="2.5" y1="8" x2="13.5" y2="8" />
-                <line x1="8" y1="2.5" x2="8" y2="13.5" />
-              </svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p data-i18n-html="faq_4_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
-                  نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr text-white">(POS)</span>، و <span dir="ltr" class="bidi-ltr text-white">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Integrated 3-Column Footer -->
-      <footer class="mx-auto mt-16 max-w-6xl border-t border-white/10 px-4 pt-14 sm:px-6">
-        <div class="grid gap-10 pb-12 md:grid-cols-12">
-          <div class="md:col-span-5">
-            <a href="#hero" data-scroll-link="hero" class="inline-flex items-center">
-              <img src="images/logo-main.png" alt="يلا فولت | Yalla Volt" class="h-10 w-auto object-contain" />
-            </a>
-            <p data-i18n="footer_desc" class="mt-4 max-w-sm text-sm leading-relaxed text-ice-slate/85">
-              خدمة متنقلة متخصصة في توصيل وفحص وتركيب بطاريات السيارات الأصلية في الدوحة وجميع مناطق قطر مع ضمان معتمد وفاتورة رسمية.
+          <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-ice-slate/70 sm:flex-row">
+            <p data-i18n-html="footer_copy">
+              © <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> يلا فولت - قطر. جميع الحقوق محفوظة.
             </p>
-            <div class="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-cyanvolt">
-              <span class="h-1.5 w-1.5 rounded-full bg-whatsapp" aria-hidden="true"></span>
-              <span data-i18n-html="footer_hours">متاحون <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> على مدار الساعة في جميع مناطق قطر</span>
+            <div class="flex items-center gap-5">
+              <span dir="ltr" class="bidi-ltr font-semibold text-ice-slate/50">yalla-volt.qa</span>
+              <button
+                type="button"
+                onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+                class="inline-flex items-center gap-1.5 font-extrabold text-cyanvolt transition-colors hover:text-white focus:outline-none"
+              >
+                <span data-i18n="back_to_top">العودة للأعلى</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+              </button>
             </div>
           </div>
-
-          <div class="md:col-span-3">
-            <h3 data-i18n="footer_links_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">روابط سريعة</h3>
-            <ul class="mt-4 space-y-2.5 text-sm font-semibold text-ice-slate/85">
-              <li><a href="#promise" data-scroll-link="promise" data-i18n="nav_link_promise" class="transition-colors hover:text-white">السرعة والضمان</a></li>
-              <li><a href="#brands" data-scroll-link="brands" data-i18n="nav_link_brands" class="transition-colors hover:text-white">الماركات</a></li>
-              <li><a href="#estimator" data-scroll-link="estimator" data-i18n="nav_link_est" class="transition-colors hover:text-white">تقدير فوري</a></li>
-              <li><a href="#how-it-works" data-scroll-link="how-it-works" data-i18n="footer_link_steps" class="transition-colors hover:text-white">خطوات الطلب</a></li>
-              <li><a href="#coverage" data-scroll-link="coverage" data-i18n="nav_link_cov" class="transition-colors hover:text-white">مناطق التغطية</a></li>
-              <li><a href="#reviews" data-scroll-link="reviews" data-i18n="footer_link_rev" class="transition-colors hover:text-white">آراء العملاء</a></li>
-            </ul>
-          </div>
-
-          <div class="md:col-span-4">
-            <h3 data-i18n="footer_contact_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">التواصل المباشر</h3>
-            <div class="mt-4 flex flex-col gap-3">
-              <a
-                href="tel:+97470032233"
-                class="inline-flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-2.5 text-sm font-extrabold text-white transition-all hover:border-cyanvolt active:scale-[0.98]"
-              >
-                <span class="inline-flex items-center gap-2">
-                  <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span data-i18n="cta_call">اتصال مباشر</span>
-                </span>
-                <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">+974 7003 2233</span>
-              </a>
-
-              <a
-                data-wa-link
-                href="https://wa.me/97470032233"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-between gap-3 rounded-xl bg-whatsapp px-4 py-2.5 text-sm font-extrabold text-white transition-all hover:bg-whatsapp-hover active:scale-[0.98]"
-              >
-                <span class="inline-flex items-center gap-2">
-                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                  <span data-i18n="footer_wa">تواصل عبر واتساب</span>
-                </span>
-                <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
-              </a>
-
-              <div class="mt-2 border-t border-white/10 pt-3">
-                <p data-i18n="footer_pay_label" class="text-[11px] font-bold text-ice-slate/65">طرق الدفع المعتمدة:</p>
-                <p data-i18n-html="footer_pay_list" class="mt-1 text-xs font-semibold text-white">
-                  نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
-                </p>
-                <p data-i18n-html="pay_warranty" class="mt-1.5 text-xs font-bold text-cyanvolt">
-                  فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-ice-slate/70 sm:flex-row">
-          <p data-i18n-html="footer_copy">
-            © <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> يلا فولت - قطر. جميع الحقوق محفوظة.
-          </p>
-          <div class="flex items-center gap-5">
-            <span dir="ltr" class="bidi-ltr font-semibold text-ice-slate/50">yalla-volt.qa</span>
-            <button
-              type="button"
-              onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-              class="inline-flex items-center gap-1.5 font-extrabold text-cyanvolt transition-colors hover:text-white focus:outline-none"
-            >
-              <span data-i18n="back_to_top">العودة للأعلى</span>
-              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </footer>
-    </section>
+        </footer>
+      </section>
+    </div>
   </main>
 
-  <!-- Enlarged Crisp Floating Battery Mascot Assistant (Desktop lg+ Only, Hidden on Mobile < lg) -->
-  <div
-    id="floating-guide"
-    class="fixed bottom-6 right-6 z-[75] hidden lg:flex flex-col items-end"
-  >
+  <!-- Enlarged Right-Pinned Floating Battery Mascot (Desktop lg+ Only, Hidden on Mobile < lg) -->
+  <!-- Pinned strictly at right: 20px; bottom: 20px; speech bubble is position:absolute so wrapper never shifts left! -->
+  <div id="floating-guide" class="hidden lg:block">
     <div
       id="guide-speech-bubble"
       data-open="false"
       role="dialog"
       aria-label="Yalla Volt Quick Assistant"
-      class="mb-3 w-[260px] rounded-xl border border-white/15 bg-navy-midnight/95 p-4 text-white shadow-xl"
+      class="rounded-xl border border-white/15 bg-navy-midnight/95 p-4 text-white shadow-xl"
     >
       <div class="flex items-start justify-between gap-2">
         <p id="guide-speech-text" class="text-xs font-semibold leading-relaxed text-white">
@@ -1868,15 +1742,14 @@
       onclick="toggleGuideBubble()"
       aria-label="Yalla Volt Assistant"
       aria-expanded="false"
-      class="floating-mascot-motion relative flex h-[114px] w-[114px] xl:h-[132px] xl:w-[132px] items-center justify-center bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
+      class="floating-mascot-motion relative block h-[132px] w-[132px] xl:h-[164px] xl:w-[164px] overflow-hidden bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
     >
       <img
         id="guide-mascot-img"
         src="images/mascot-animated.webp"
-        onerror="this.onerror=null;this.src='images/mascot-wave.png';"
         alt="مساعد يلا فولت"
         decoding="async"
-        class="h-full w-full object-contain"
+        class="mascot-crop-img"
       />
     </button>
   </div>
@@ -2286,7 +2159,7 @@
         const line = btn.querySelector('.brand-underline');
         if (label) {
           label.classList.toggle('text-navy', active);
-          label.classList.toggle('text-navy/65', !active);
+          label.classList.toggle('text-navy/70', !active);
         }
         if (line) {
           line.classList.toggle('scale-x-100', active);
@@ -2309,7 +2182,7 @@
         setTimeout(() => {
           applyDetail();
           wrap.classList.remove('is-updating');
-        }, 100);
+        }, 95);
       } else {
         applyDetail();
       }
@@ -2334,16 +2207,13 @@
       const t = translations[currentLang];
 
       document.querySelectorAll('.est-car-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-car') === selectedCar;
-        btn.setAttribute('data-selected', active ? 'true' : 'false');
+        btn.setAttribute('data-selected', btn.getAttribute('data-car') === selectedCar ? 'true' : 'false');
       });
 
       document.querySelectorAll('.est-area-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-area') === selectedArea;
-        btn.setAttribute('data-selected', active ? 'true' : 'false');
+        btn.setAttribute('data-selected', btn.getAttribute('data-area') === selectedArea ? 'true' : 'false');
       });
 
-      // Crisp 3px SVG Ring Progress: 0% initial -> 50% after 1st choice -> 100% + checkmark after both
       let pct = 0;
       let hintText = t.est_hint_start;
       if (selectedCar && selectedArea) {
@@ -2363,9 +2233,8 @@
       const boltIcon = document.getElementById('est-icon-bolt');
       const checkIcon = document.getElementById('est-icon-check');
 
-      const circumference = 169.646; // 2 * pi * 27
+      const circumference = 169.646;
       if (ring) {
-        // Show subtle initial 8% spark arc at 0% so ring presence is unmistakably legible, then 50% -> 100%
         const visualPct = pct === 0 ? 8 : pct;
         ring.style.strokeDashoffset = (circumference * (1 - visualPct / 100)).toFixed(3);
         ring.setAttribute('stroke', pct === 100 ? '#16A34A' : pct === 50 ? '#22BBFB' : 'rgba(0,178,240,0.45)');
@@ -2382,7 +2251,6 @@
         const complete = pct === 100;
         boltIcon.classList.toggle('opacity-0', complete);
         boltIcon.classList.toggle('scale-50', complete);
-        boltIcon.classList.toggle('text-cyanvolt', pct === 50);
         checkIcon.classList.toggle('opacity-100', complete);
         checkIcon.classList.toggle('scale-100', complete);
         checkIcon.classList.toggle('opacity-0', !complete);
@@ -2416,7 +2284,7 @@
         setTimeout(() => {
           applyOutput();
           outputWrap.classList.remove('is-updating');
-        }, 115);
+        }, 100);
       } else {
         applyOutput();
       }
@@ -2544,7 +2412,6 @@
       if (iconClose) iconClose.classList.add('hidden');
     }
 
-    // Desktop Floating Mascot Popover (Closed by Default)
     const guideMessages = {
       hero: {
         ar: 'بطاريتك تعطلت؟ راسلنا بموقعك وسيتجه إليك أقرب فني فوراً.',
@@ -2635,10 +2502,6 @@
       updateEstimator(false);
       selectCoverageArea(selectedCoverageArea);
       updateGuideBubbleText();
-      // Re-measure sticky offsets after language layout reflow
-      if (typeof updateStickyOffsets === 'function') {
-        requestAnimationFrame(updateStickyOffsets);
-      }
     }
 
     function toggleLanguage() {
@@ -2647,7 +2510,7 @@
       applyLanguage(nextLang);
     }
 
-    // Hero ETA Smooth Count-Up (0-0 -> 20-30 once on load, ~0.68s)
+    // Smooth One-Time ETA Count-Up (20-30)
     function animateHeroEtaCountUp() {
       const nodes = document.querySelectorAll('.hero-eta-count');
       if (!nodes.length) return;
@@ -2655,8 +2518,8 @@
         nodes.forEach((n) => { n.textContent = '20–30'; });
         return;
       }
-      const duration = 680;
-      const startTime = performance.now() + 220;
+      const duration = 640;
+      const startTime = performance.now() + 180;
       function frame(now) {
         if (now < startTime) {
           requestAnimationFrame(frame);
@@ -2664,98 +2527,29 @@
         }
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        const a = Math.round(eased * 20);
-        const b = Math.round(eased * 30);
-        const val = `${a}–${b}`;
+        const val = `${Math.round(eased * 20)}–${Math.round(eased * 30)}`;
         nodes.forEach((n) => { n.textContent = val; });
         if (t < 1) requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     }
 
-    // Smart Sticky Offset Guard for BOTH Desktop & Mobile (Zero Bottom Clipping on Tall Layers!)
-    const storyLayers = Array.from(document.querySelectorAll('[data-story-layer]'));
-    let layerNaturalTops = [];
-
-    function updateStickyOffsets() {
-      const vh = window.innerHeight;
-      let cumulativeY = 0;
-      layerNaturalTops = [];
-
-      storyLayers.forEach((layer, idx) => {
-        const mt = parseFloat(window.getComputedStyle(layer).marginTop) || 0;
-        cumulativeY += mt;
-        layerNaturalTops[idx] = Math.max(0, cumulativeY);
-        const h = layer.offsetHeight;
-        cumulativeY += h;
-
-        if (layer.classList.contains('story-layer')) {
-          const overflowH = h - vh;
-          // Tall layers scroll freely to their very bottom before sticking!
-          layer.style.top = overflowH > 0 ? `${-Math.ceil(overflowH)}px` : '0px';
-        }
-      });
-    }
-
-    // Smooth Accurate Anchor Navigation Across Sticky Layers (Works Scrolling Up & Down)
-    function initStickyAnchorLinks() {
-      document.querySelectorAll('[data-scroll-link]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('data-scroll-link');
-          if (!targetId) return;
-          e.preventDefault();
-          if (targetId === 'hero') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-          }
-          if (targetId === 'reviews') {
-            const covIdx = storyLayers.findIndex((s) => s.id === 'coverage');
-            const revEl = document.getElementById('reviews');
-            if (covIdx >= 0 && revEl) {
-              const offsetInside = revEl.offsetTop;
-              window.scrollTo({ top: Math.max(0, (layerNaturalTops[covIdx] || 0) + offsetInside - 80), behavior: 'smooth' });
-              return;
-            }
-          }
-          const idx = storyLayers.findIndex((s) => s.id === targetId);
-          if (idx >= 0 && typeof layerNaturalTops[idx] === 'number') {
-            window.scrollTo({ top: Math.max(0, layerNaturalTops[idx]), behavior: 'smooth' });
-          }
-        });
-      });
-    }
-
-    // 3-Level Real Mouse Parallax + 3D Tilt on Desktop Fine-Pointer Devices
-    (function initHeroParallax() {
+    // Subtle Desktop Mouse Parallax on Hero Logo (Auto-stops rAF when cursor rests; disabled on touch)
+    (function initHeroLogoParallax() {
       const hero = document.getElementById('hero');
       if (!hero) return;
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (prefersReduced || !finePointer) return;
 
-      let targetPx = 0, targetPy = 0;
-      let curPx = 0, curPy = 0;
-      let targetMx = 28, targetMy = 34;
-      let curMx = 28, curMy = 34;
-      let rafId = null;
+      let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0, rafId = null;
 
       function tick() {
-        curPx += (targetPx - curPx) * 0.065;
-        curPy += (targetPy - curPy) * 0.065;
-        curMx += (targetMx - curMx) * 0.065;
-        curMy += (targetMy - curMy) * 0.065;
-
+        curPx += (targetPx - curPx) * 0.08;
+        curPy += (targetPy - curPy) * 0.08;
         hero.style.setProperty('--px', curPx.toFixed(4));
         hero.style.setProperty('--py', curPy.toFixed(4));
-        hero.style.setProperty('--mx', `${curMx.toFixed(2)}%`);
-        hero.style.setProperty('--my', `${curMy.toFixed(2)}%`);
-
-        if (
-          Math.abs(targetPx - curPx) > 0.002 ||
-          Math.abs(targetPy - curPy) > 0.002 ||
-          Math.abs(targetMx - curMx) > 0.05 ||
-          Math.abs(targetMy - curMy) > 0.05
-        ) {
+        if (Math.abs(targetPx - curPx) > 0.003 || Math.abs(targetPy - curPy) > 0.003) {
           rafId = requestAnimationFrame(tick);
         } else {
           rafId = null;
@@ -2765,12 +2559,8 @@
       hero.addEventListener('pointermove', (e) => {
         const rect = hero.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        targetPx = Math.max(-1, Math.min(1, (nx - 0.5) * 2));
-        targetPy = Math.max(-1, Math.min(1, (ny - 0.5) * 2));
-        targetMx = Math.min(90, Math.max(10, nx * 100));
-        targetMy = Math.min(86, Math.max(12, ny * 100));
+        targetPx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+        targetPy = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
         if (!rafId) rafId = requestAnimationFrame(tick);
       }, { passive: true });
 
@@ -2781,12 +2571,14 @@
       }, { passive: true });
     })();
 
-    // Core 60fps+ Scrollytelling Engine: Batched Read-Then-Write rAF (Zero Layout Thrashing!)
-    (function initScrollytellingEngine() {
+    // Ultra-Light 60fps Scroll Controller (Natural Flow — ZERO Sticky Overlap, ZERO Layout Thrashing!)
+    (function initSmoothSiteEngine() {
       const navbar = document.getElementById('main-navbar');
       const heroEl = document.getElementById('hero');
       const progressBar = document.getElementById('scroll-progress');
       const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
+      const sections = Array.from(document.querySelectorAll('[data-story-layer]'));
+      const stepsEl = document.getElementById('how-it-works');
       const stepsPathDesktop = document.getElementById('steps-path-desktop');
       const stepsTipDesktop = document.getElementById('steps-tip-desktop');
       const stepsPathMobile = document.getElementById('steps-path-mobile');
@@ -2797,32 +2589,43 @@
         lit: false
       }));
       const guideWrap = document.getElementById('floating-guide');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Pre-cache all layer references & last-applied values to avoid redundant DOM writes
-      const layerMeta = storyLayers.map((el) => ({
-        el,
-        inner: el.querySelector('.layer-inner'),
-        scrim: el.querySelector('.layer-scrim'),
-        theme: el.getAttribute('data-nav-theme') || 'navy',
-        id: el.id,
-        lastScale: 1,
-        lastTy: 0,
-        lastScrim: 0
-      }));
-      const stepsLayerIdx = layerMeta.findIndex((m) => m.id === 'how-it-works');
+      // Programmatic smooth scroll ONLY when user clicks anchor links
+      document.querySelectorAll('[data-scroll-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('data-scroll-link');
+          if (!targetId) return;
+          e.preventDefault();
+          if (targetId === 'hero') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const el = document.getElementById(targetId);
+          if (el) {
+            const top = el.getBoundingClientRect().top + window.scrollY - 68;
+            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+          }
+        });
+      });
 
       let lastNavTheme = 'navy';
       let lastActiveId = 'hero';
-      let lastHeroOffscreen = false;
       let lastStepProgress = -1;
+      let stepsInView = true;
       let cachedDocScrollable = 1;
+      let cachedSectionTops = [];
 
-      function recalcDocMetrics() {
+      function recalcMetrics() {
         cachedDocScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        cachedSectionTops = sections.map((sec) => ({
+          id: sec.id,
+          theme: sec.getAttribute('data-nav-theme') || 'navy',
+          top: sec.getBoundingClientRect().top + window.scrollY
+        }));
       }
 
       if ('IntersectionObserver' in window) {
+        // 1. One-shot crisp internal reveals
         const revealObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -2831,73 +2634,59 @@
             }
           });
         }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
-
         document.querySelectorAll('.reveal-item').forEach((el) => revealObs.observe(el));
+
+        // 2. Pause Hero speed-line SVG animations whenever Hero is off-screen
+        if (heroEl) {
+          const heroObs = new IntersectionObserver((entries) => {
+            heroEl.classList.toggle('hero-offscreen', !entries[0].isIntersecting);
+          }, { threshold: 0.01 });
+          heroObs.observe(heroEl);
+        }
+
+        // 3. Only compute Layer 5 SVG step progress while Layer 5 is near viewport
+        if (stepsEl) {
+          const stepsObs = new IntersectionObserver((entries) => {
+            stepsInView = entries[0].isIntersecting;
+          }, { rootMargin: '120px 0px 120px 0px' });
+          stepsObs.observe(stepsEl);
+        }
       } else {
         document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-visible'));
       }
 
-      if ('ResizeObserver' in window) {
-        let resizeRaf = null;
-        const ro = new ResizeObserver(() => {
-          if (!resizeRaf) {
-            resizeRaf = requestAnimationFrame(() => {
-              resizeRaf = null;
-              updateStickyOffsets();
-              recalcDocMetrics();
-            });
-          }
-        });
-        storyLayers.forEach((l) => ro.observe(l));
-      }
-
       let ticking = false;
-      const rectsTop = new Float64Array(layerMeta.length);
-      const rectsBottom = new Float64Array(layerMeta.length);
-      const rectsHeight = new Float64Array(layerMeta.length);
-
       function renderScrollFrame() {
         ticking = false;
 
-        // ============================================================
-        // PHASE 1: BATCHED DOM READS ONLY (Zero Style Writes Here!)
-        // ============================================================
-        const scrollY = window.scrollY;
+        // PHASE 1: Minimal Reads (Zero Forced Layout!)
+        const sy = window.scrollY;
         const vh = window.innerHeight;
-        const isDesktop = window.innerWidth >= 1024;
-        const navBottomY = isDesktop ? 72 : 68;
-
-        for (let i = 0; i < layerMeta.length; i++) {
-          const r = layerMeta[i].el.getBoundingClientRect();
-          rectsTop[i] = r.top;
-          rectsBottom[i] = r.bottom;
-          rectsHeight[i] = r.height;
+        const navLineY = sy + (window.innerWidth >= 1024 ? 72 : 68);
+        let stepsRect = null;
+        if (stepsInView && stepsEl) {
+          stepsRect = stepsEl.getBoundingClientRect();
         }
 
-        // ============================================================
-        // PHASE 2: BATCHED GPU / STYLE WRITES ONLY (Zero Layout Reads!)
-        // ============================================================
-
-        // 1. GPU-only Scroll Progress Bar (scaleX, zero reflow)
+        // PHASE 2: Minimal Writes (GPU-Only, Skip No-Ops!)
         if (progressBar) {
-          const ratio = Math.min(1, Math.max(0, scrollY / cachedDocScrollable));
+          const ratio = Math.min(1, Math.max(0, sy / cachedDocScrollable));
           progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
 
-        // 2. Instant Adaptive Navbar Flip right at navBottomY (70px line)
-        let activeIdx = 0;
-        for (let i = 0; i < layerMeta.length; i++) {
-          if (rectsTop[i] <= navBottomY && rectsBottom[i] > navBottomY) {
-            activeIdx = i;
+        // Instant Navbar Flip using pre-cached natural document tops (zero getBoundingClientRect per section!)
+        let activeSec = cachedSectionTops[0];
+        for (let i = 0; i < cachedSectionTops.length; i++) {
+          if (cachedSectionTops[i].top <= navLineY) {
+            activeSec = cachedSectionTops[i];
           }
         }
-        const activeMeta = layerMeta[activeIdx];
-        if (navbar && activeMeta && activeMeta.theme !== lastNavTheme) {
-          lastNavTheme = activeMeta.theme;
+        if (navbar && activeSec && activeSec.theme !== lastNavTheme) {
+          lastNavTheme = activeSec.theme;
           navbar.setAttribute('data-nav-state', lastNavTheme);
         }
-        if (activeMeta && activeMeta.id !== lastActiveId) {
-          lastActiveId = activeMeta.id;
+        if (activeSec && activeSec.id !== lastActiveId) {
+          lastActiveId = activeSec.id;
           for (let i = 0; i < navLinks.length; i++) {
             const link = navLinks[i];
             link.setAttribute('data-active', link.getAttribute('data-nav-target') === lastActiveId ? 'true' : 'false');
@@ -2912,57 +2701,12 @@
           }
         }
 
-        // 3. Pause Offscreen Hero Animations when Layer 2 covers Hero completely
-        if (heroEl && layerMeta.length > 1) {
-          const heroOff = rectsTop[1] <= 0;
-          if (heroOff !== lastHeroOffscreen) {
-            lastHeroOffscreen = heroOff;
-            heroEl.classList.toggle('hero-offscreen', heroOff);
-          }
-        }
-
-        // 4. Lightweight Silky Depth Recede (scale 1 -> 0.97, ty 0 -> -20px, delayed crisp scrim)
-        if (!prefersReduced) {
-          const maxScaleDelta = 0.03; // 1 -> 0.97 silky & ultra-light on GPU
-          const maxShiftY = isDesktop ? 20 : 14;
-
-          for (let i = 0; i < layerMeta.length - 1; i++) {
-            const cur = layerMeta[i];
-            if (!cur.inner || !cur.scrim) continue;
-
-            const nextTop = rectsTop[i + 1];
-            const p = Math.min(1, Math.max(0, 1 - nextTop / vh));
-
-            const targetScale = p <= 0.002 ? 1 : Number((1 - p * maxScaleDelta).toFixed(4));
-            const targetTy = p <= 0.002 ? 0 : Number((-p * maxShiftY).toFixed(1));
-
-            // Scrim ONLY starts after incoming layer enters > 20%, capped at 0.22 (navy) / 0.08 (white)!
-            const scrimRaw = p > 0.20 ? (p - 0.20) / 0.80 : 0;
-            const maxScrim = cur.theme === 'navy' ? 0.22 : 0.08;
-            const targetScrim = Number((scrimRaw * maxScrim).toFixed(3));
-
-            if (targetScale !== cur.lastScale || targetTy !== cur.lastTy) {
-              cur.lastScale = targetScale;
-              cur.lastTy = targetTy;
-              cur.inner.style.transform = targetScale === 1 && targetTy === 0
-                ? 'none'
-                : `translate3d(0, ${targetTy}px, 0) scale(${targetScale})`;
-            }
-            if (targetScrim !== cur.lastScrim) {
-              cur.lastScrim = targetScrim;
-              cur.scrim.style.opacity = String(targetScrim);
-            }
-          }
-        }
-
-        // 5. Layer 5 Scroll-Driven Electric Cyan SVG Path (using pre-read rects, zero extra reflow!)
-        if (stepsLayerIdx >= 0) {
-          const sTop = rectsTop[stepsLayerIdx];
-          const sHeight = rectsHeight[stepsLayerIdx];
+        // Layer 5 Scroll-Driven Electric Cyan Path
+        if (stepsRect) {
           const start = vh * 0.88;
-          const end = vh * 0.18;
-          const span = Math.max(240, start - end + sHeight * 0.32);
-          const progress = Number(Math.min(1, Math.max(0, (start - sTop) / span)).toFixed(3));
+          const end = vh * 0.20;
+          const span = Math.max(240, start - end + stepsRect.height * 0.30);
+          const progress = Number(Math.min(1, Math.max(0, (start - stepsRect.top) / span)).toFixed(3));
 
           if (progress !== lastStepProgress) {
             lastStepProgress = progress;
@@ -3006,15 +2750,23 @@
       }, { passive: true });
 
       window.addEventListener('resize', () => {
-        updateStickyOffsets();
-        recalcDocMetrics();
+        recalcMetrics();
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(renderScrollFrame);
         }
       }, { passive: true });
 
-      // Mascot desktop hover & outside click
+      // Recalculate cached section tops if FAQ toggles change document height
+      document.addEventListener('click', (e) => {
+        if (guideWrap && !guideWrap.contains(e.target)) {
+          closeGuideBubble();
+        }
+        if (e.target.closest && e.target.closest('.faq-item')) {
+          setTimeout(recalcMetrics, 260);
+        }
+      });
+
       if (guideWrap && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         guideWrap.addEventListener('mouseenter', () => {
           clearTimeout(hoverCloseTimer);
@@ -3027,23 +2779,14 @@
         });
       }
 
-      document.addEventListener('click', (e) => {
-        if (guideWrap && !guideWrap.contains(e.target)) {
-          closeGuideBubble();
-        }
-      });
-
-      // Init sequence
+      // Initialize cleanly
       const savedLang = localStorage.getItem('yalla_lang');
       applyLanguage(savedLang === 'en' ? 'en' : 'ar');
-      initStickyAnchorLinks();
-      updateStickyOffsets();
-      recalcDocMetrics();
+      recalcMetrics();
       renderScrollFrame();
       animateHeroEtaCountUp();
       window.addEventListener('load', () => {
-        updateStickyOffsets();
-        recalcDocMetrics();
+        recalcMetrics();
         renderScrollFrame();
       });
     })();
