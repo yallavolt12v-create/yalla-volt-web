@@ -109,29 +109,29 @@
     }
 
     /* ================================================================
-       ADAPTIVE MORPHING NAVBAR (320ms smooth theme blending)
+       ADAPTIVE MORPHING NAVBAR (Fast 180ms flip, lightweight blur)
        ================================================================ */
     #main-navbar {
-      transition: background-color 320ms ease, border-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
 
     #main-navbar[data-nav-state="navy"] {
-      background-color: rgba(3, 18, 39, 0.80);
+      background-color: rgba(3, 18, 39, 0.90);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
-      box-shadow: 0 4px 24px rgba(2, 10, 28, 0.28);
+      box-shadow: 0 4px 18px rgba(2, 10, 28, 0.22);
     }
 
     #main-navbar[data-nav-state="ice"] {
-      background-color: rgba(244, 247, 250, 0.88);
+      background-color: rgba(244, 247, 250, 0.92);
       border-bottom: 1px solid rgba(6, 30, 64, 0.10);
       color: #061E40;
-      box-shadow: 0 4px 20px rgba(6, 30, 64, 0.07);
+      box-shadow: 0 4px 16px rgba(6, 30, 64, 0.06);
     }
 
     /* Sleek tight deep-navy capsule around logo ONLY when navbar is in ice state */
     #nav-logo-wrap {
-      transition: background-color 320ms ease, padding 320ms ease, box-shadow 320ms ease;
+      transition: background-color 180ms ease, padding 180ms ease;
     }
     #main-navbar[data-nav-state="navy"] #nav-logo-wrap {
       background-color: transparent;
@@ -278,13 +278,24 @@
     .hero-mesh-wave-a {
       background: radial-gradient(ellipse 62% 54% at 26% 30%, rgba(0, 178, 240, 0.17) 0%, rgba(11, 42, 86, 0.42) 45%, transparent 74%);
       animation: meshWaveA 15s ease-in-out infinite;
-      will-change: transform;
     }
 
     .hero-mesh-wave-b {
       background: radial-gradient(ellipse 56% 50% at 80% 78%, rgba(237, 28, 36, 0.075) 0%, rgba(11, 42, 86, 0.36) 44%, transparent 72%);
       animation: meshWaveB 19s ease-in-out infinite;
-      will-change: transform;
+    }
+
+    /* Pause offscreen hero animations when scrolled past Hero for 60fps+ scrolling */
+    #hero.hero-offscreen .hero-mesh-wave-a,
+    #hero.hero-offscreen .hero-mesh-wave-b,
+    #hero.hero-offscreen .speed-line-1,
+    #hero.hero-offscreen .speed-line-2,
+    #hero.hero-offscreen .speed-line-3,
+    #hero.hero-offscreen .hero-logo-float,
+    #hero.hero-offscreen .hero-logo-aura,
+    #hero.hero-offscreen .wa-shimmer-beam,
+    #hero.hero-offscreen .scroll-cue-pulse {
+      animation-play-state: paused !important;
     }
 
     /* 3 Ultra-thin Brand Speed / Energy SVG Lines */
@@ -314,20 +325,16 @@
     /* 3-Level Mouse Parallax Layers (Desktop fine pointer; 0 on mobile) */
     .parallax-bg {
       transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -18px), 0);
-      will-change: transform;
     }
     .parallax-logo-col {
       transform: translate3d(calc(var(--px) * 10px), calc(var(--py) * 10px), 0);
-      will-change: transform;
     }
     .parallax-logo-3d {
       transform: perspective(900px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 5deg));
       transform-style: preserve-3d;
-      will-change: transform;
     }
     .parallax-text-col {
       transform: translate3d(calc(var(--px) * 4px), calc(var(--py) * 4px), 0);
-      will-change: transform;
     }
 
     /* Gentle Continuous Logo Float + Subtle Dual-Tone Mascot Aura */
@@ -337,7 +344,14 @@
     }
     .hero-logo-float {
       animation: logoFloat 4.5s ease-in-out infinite;
-      will-change: transform;
+    }
+
+    @keyframes mascotGentleFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+    .floating-mascot-motion {
+      animation: mascotGentleFloat 5s ease-in-out infinite;
     }
 
     @keyframes mascotAuraPulse {
@@ -349,7 +363,6 @@
         radial-gradient(circle at 38% 52%, rgba(0, 178, 240, 0.24) 0%, transparent 56%),
         radial-gradient(circle at 68% 48%, rgba(237, 28, 36, 0.14) 0%, transparent 52%);
       animation: mascotAuraPulse 4.5s ease-in-out infinite;
-      will-change: transform, opacity;
     }
 
     /* Mount Choreography (Runs Once Smoothly on Initial Load ~0.85s) */
@@ -417,17 +430,18 @@
     }
 
     /* ================================================================
-       STACKED STICKY LAYERS + DEPTH RECEDE (DESKTOP & MOBILE 60fps!)
+       STACKED STICKY LAYERS + SILKY 60FPS DEPTH RECEDE (DESKTOP & MOBILE)
        ================================================================ */
     .story-layer {
       position: sticky;
       top: 0;
       isolation: isolate;
-      will-change: transform;
+      contain: layout style;
     }
     .story-layer-final {
       position: relative;
       isolation: isolate;
+      contain: layout style;
     }
 
     .story-curtain-navy {
@@ -435,14 +449,14 @@
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
       border-top: 1px solid rgba(0, 178, 240, 0.24);
-      box-shadow: 0 -24px 60px rgba(2, 10, 28, 0.48);
+      box-shadow: 0 -12px 28px rgba(2, 10, 28, 0.28);
     }
     .story-curtain-ice {
       margin-top: -28px;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
       border-top: 1px solid rgba(6, 30, 64, 0.09);
-      box-shadow: 0 -24px 60px rgba(2, 10, 28, 0.34);
+      box-shadow: 0 -10px 24px rgba(2, 10, 28, 0.12);
     }
     @media (min-width: 1024px) {
       .story-curtain-navy,
@@ -453,13 +467,12 @@
       }
     }
 
-    /* Inner wrapper receives smooth GPU scale + translateY recede */
+    /* Inner wrapper receives pure GPU translate3d + gentle scale (NO CSS transition fighting rAF!) */
     .layer-inner {
       transform-origin: 50% 62%;
-      will-change: transform;
     }
 
-    /* Progressive Scrim Overlay (No heavy filter:blur!) */
+    /* Progressive Scrim Overlay (Starts only after 20% overlap, ultra-clean caps so white sections never fade!) */
     .layer-scrim {
       position: absolute;
       inset: 0;
@@ -468,25 +481,33 @@
       opacity: 0;
       border-top-left-radius: inherit;
       border-top-right-radius: inherit;
-      will-change: opacity;
     }
     .layer-scrim-dark {
-      background: linear-gradient(180deg, rgba(2, 10, 28, 0.85) 0%, rgba(2, 10, 28, 0.96) 100%);
+      background: #020A1C;
     }
     .layer-scrim-light {
-      background: linear-gradient(180deg, rgba(6, 30, 64, 0.72) 0%, rgba(6, 30, 64, 0.92) 100%);
+      background: #061E40;
     }
 
-    /* Staggered Internal Reveal (translateY 28px -> 0, opacity 0 -> 1, 70ms stagger) */
+    /* Snappy Crisp Internal Reveal (Never leaves white sections washed out during fast scroll!) */
     .reveal-item {
-      opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: calc(var(--stagger, 0) * 70ms);
+      opacity: 0.82;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--stagger, 0) * 42ms);
     }
     .reveal-item.is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+
+    /* GPU Scroll Progress Bar (Zero layout width reflows, zero conflicting CSS transition) */
+    #scroll-progress {
+      transform: scaleX(0);
+      transform-origin: right center;
+    }
+    html[dir="ltr"] #scroll-progress {
+      transform-origin: left center;
     }
 
     /* ================================================================
@@ -581,6 +602,7 @@
       .speed-line-2,
       .speed-line-3,
       .hero-logo-float,
+      .floating-mascot-motion,
       .hero-logo-aura,
       .wa-shimmer-beam,
       .scroll-cue-pulse {
@@ -609,7 +631,7 @@
   <header
     id="main-navbar"
     data-nav-state="navy"
-    class="fixed top-0 inset-x-0 z-50 backdrop-blur-md"
+    class="fixed top-0 inset-x-0 z-[80] backdrop-blur-sm"
   >
     <div class="mx-auto flex h-[68px] lg:h-[72px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
       <a href="#hero" data-scroll-link="hero" class="flex items-center flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt rounded-full" aria-label="يلا فولت - Yalla Volt">
@@ -682,9 +704,9 @@
       </div>
     </div>
 
-    <!-- Ultra-thin 2px Scroll Progress Bar along navbar bottom -->
-    <div class="h-[2px] w-full bg-transparent pointer-events-none">
-      <div id="scroll-progress" class="h-full w-0 bg-cyanvolt transition-[width] duration-75 ease-out"></div>
+    <!-- Ultra-thin 2px GPU Scroll Progress Bar along navbar bottom -->
+    <div class="h-[2px] w-full bg-transparent pointer-events-none overflow-hidden">
+      <div id="scroll-progress" class="h-full w-full bg-cyanvolt"></div>
     </div>
 
     <!-- Responsive Mobile Drawer -->
@@ -754,7 +776,7 @@
                 <img
                   src="images/logo-main.png"
                   alt="يلا فولت | Yalla Volt"
-                  class="hero-logo-float relative h-16 w-auto max-w-[240px] object-contain drop-shadow-[0_10px_22px_rgba(2,10,28,0.45)]"
+                  class="hero-logo-float relative h-16 w-auto max-w-[240px] object-contain"
                 />
               </div>
             </div>
@@ -864,7 +886,7 @@
                 <img
                   src="images/logo-main.png"
                   alt="يلا فولت | Yalla Volt"
-                  class="hero-logo-float relative w-full h-auto object-contain drop-shadow-[0_14px_30px_rgba(2,10,28,0.52)]"
+                  class="hero-logo-float relative w-full h-auto object-contain"
                 />
               </div>
 
@@ -1803,17 +1825,17 @@
     </section>
   </main>
 
-  <!-- Frameless Floating Mascot Assistant (Desktop lg+ Only — Hidden on Mobile) -->
+  <!-- Enlarged Crisp Floating Battery Mascot Assistant (Desktop lg+ Only, Hidden on Mobile < lg) -->
   <div
     id="floating-guide"
-    class="fixed bottom-6 right-6 z-40 hidden lg:flex flex-col rtl:items-start ltr:items-end"
+    class="fixed bottom-6 right-6 z-[75] hidden lg:flex flex-col items-end"
   >
     <div
       id="guide-speech-bubble"
       data-open="false"
       role="dialog"
       aria-label="Yalla Volt Quick Assistant"
-      class="mb-2.5 w-[250px] rounded-xl border border-white/15 bg-navy-midnight/95 p-4 text-white shadow-2xl backdrop-blur-md"
+      class="mb-3 w-[260px] rounded-xl border border-white/15 bg-navy-midnight/95 p-4 text-white shadow-xl"
     >
       <div class="flex items-start justify-between gap-2">
         <p id="guide-speech-text" class="text-xs font-semibold leading-relaxed text-white">
@@ -1846,20 +1868,21 @@
       onclick="toggleGuideBubble()"
       aria-label="Yalla Volt Assistant"
       aria-expanded="false"
-      class="relative flex h-24 w-24 items-center justify-center bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
+      class="floating-mascot-motion relative flex h-[114px] w-[114px] xl:h-[132px] xl:w-[132px] items-center justify-center bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
     >
       <img
         id="guide-mascot-img"
         src="images/mascot-animated.webp"
         onerror="this.onerror=null;this.src='images/mascot-wave.png';"
         alt="مساعد يلا فولت"
-        class="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(3,16,36,0.4)]"
+        decoding="async"
+        class="h-full w-full object-contain"
       />
     </button>
   </div>
 
   <!-- Mobile-Only Fixed Bottom Sticky Action Bar -->
-  <div class="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-navy-midnight/95 px-3 py-2.5 backdrop-blur-md md:hidden">
+  <div class="fixed bottom-0 inset-x-0 z-[80] border-t border-white/10 bg-navy-midnight/95 px-3 py-2.5 md:hidden">
     <div class="grid grid-cols-2 gap-2.5">
       <a
         href="tel:+97470032233"
@@ -2758,66 +2781,48 @@
       }, { passive: true });
     })();
 
-    // Core 60fps Scrollytelling Engine: Depth Recede (Desktop & Mobile) + Morphing Navbar + Steps SVG
+    // Core 60fps+ Scrollytelling Engine: Batched Read-Then-Write rAF (Zero Layout Thrashing!)
     (function initScrollytellingEngine() {
       const navbar = document.getElementById('main-navbar');
+      const heroEl = document.getElementById('hero');
       const progressBar = document.getElementById('scroll-progress');
-      const navLinks = document.querySelectorAll('[data-nav-target]');
-      const stepsSec = document.getElementById('how-it-works');
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-target]'));
       const stepsPathDesktop = document.getElementById('steps-path-desktop');
       const stepsTipDesktop = document.getElementById('steps-tip-desktop');
       const stepsPathMobile = document.getElementById('steps-path-mobile');
       const stepsTipMobile = document.getElementById('steps-tip-mobile');
-      const stepNodes = Array.from(document.querySelectorAll('.step-node'));
+      const stepNodes = Array.from(document.querySelectorAll('.step-node')).map((node) => ({
+        threshold: parseFloat(node.getAttribute('data-step-threshold') || '0'),
+        badge: node.querySelector('.step-badge'),
+        lit: false
+      }));
       const guideWrap = document.getElementById('floating-guide');
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Pre-cache inner & scrim handles for zero DOM queries during scroll
+      // Pre-cache all layer references & last-applied values to avoid redundant DOM writes
       const layerMeta = storyLayers.map((el) => ({
         el,
         inner: el.querySelector('.layer-inner'),
         scrim: el.querySelector('.layer-scrim'),
         theme: el.getAttribute('data-nav-theme') || 'navy',
-        id: el.id
+        id: el.id,
+        lastScale: 1,
+        lastTy: 0,
+        lastScrim: 0
       }));
+      const stepsLayerIdx = layerMeta.findIndex((m) => m.id === 'how-it-works');
 
-      function syncNavbarAndContext() {
-        const probeY = 74;
-        let activeMeta = layerMeta[0];
-        for (let i = 0; i < layerMeta.length; i++) {
-          const rect = layerMeta[i].el.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom > probeY) {
-            activeMeta = layerMeta[i];
-          }
-        }
-        if (navbar && activeMeta) {
-          if (navbar.getAttribute('data-nav-state') !== activeMeta.theme) {
-            navbar.setAttribute('data-nav-state', activeMeta.theme);
-          }
-        }
+      let lastNavTheme = 'navy';
+      let lastActiveId = 'hero';
+      let lastHeroOffscreen = false;
+      let lastStepProgress = -1;
+      let cachedDocScrollable = 1;
 
-        const activeId = activeMeta ? activeMeta.id : '';
-        navLinks.forEach((link) => {
-          link.setAttribute('data-active', link.getAttribute('data-nav-target') === activeId ? 'true' : 'false');
-        });
-
-        let nextGuide = 'hero';
-        if (activeId === 'faq') nextGuide = 'faq';
-        else if (activeId === 'coverage') nextGuide = 'coverage';
-        else if (activeId === 'estimator') nextGuide = 'estimator';
-        if (nextGuide !== currentGuideSection) {
-          currentGuideSection = nextGuide;
-          updateGuideBubbleText();
-        }
+      function recalcDocMetrics() {
+        cachedDocScrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       }
 
       if ('IntersectionObserver' in window) {
-        const themeObs = new IntersectionObserver(syncNavbarAndContext, {
-          rootMargin: '-68px 0px -80% 0px',
-          threshold: [0, 0.02, 0.1]
-        });
-        storyLayers.forEach((l) => themeObs.observe(l));
-
         const revealObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -2825,97 +2830,171 @@
               revealObs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
+        }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
         document.querySelectorAll('.reveal-item').forEach((el) => revealObs.observe(el));
       } else {
         document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-visible'));
       }
 
-      // Keep sticky offsets updated if accordion/content heights change
       if ('ResizeObserver' in window) {
+        let resizeRaf = null;
         const ro = new ResizeObserver(() => {
-          updateStickyOffsets();
+          if (!resizeRaf) {
+            resizeRaf = requestAnimationFrame(() => {
+              resizeRaf = null;
+              updateStickyOffsets();
+              recalcDocMetrics();
+            });
+          }
         });
         storyLayers.forEach((l) => ro.observe(l));
       }
 
       let ticking = false;
+      const rectsTop = new Float64Array(layerMeta.length);
+      const rectsBottom = new Float64Array(layerMeta.length);
+      const rectsHeight = new Float64Array(layerMeta.length);
+
       function renderScrollFrame() {
         ticking = false;
+
+        // ============================================================
+        // PHASE 1: BATCHED DOM READS ONLY (Zero Style Writes Here!)
+        // ============================================================
+        const scrollY = window.scrollY;
         const vh = window.innerHeight;
         const isDesktop = window.innerWidth >= 1024;
+        const navBottomY = isDesktop ? 72 : 68;
 
-        // 1. Navbar 2px Scroll Progress Bar
-        const docH = document.documentElement.scrollHeight - vh;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        if (progressBar) progressBar.style.width = `${pct.toFixed(1)}%`;
+        for (let i = 0; i < layerMeta.length; i++) {
+          const r = layerMeta[i].el.getBoundingClientRect();
+          rectsTop[i] = r.top;
+          rectsBottom[i] = r.bottom;
+          rectsHeight[i] = r.height;
+        }
 
-        // 2. Adaptive Navbar Theme & Active Section Link
-        syncNavbarAndContext();
+        // ============================================================
+        // PHASE 2: BATCHED GPU / STYLE WRITES ONLY (Zero Layout Reads!)
+        // ============================================================
 
-        // 3. Cinematic Depth Recede on EVERY Layer (0..5) for BOTH Desktop & Mobile!
+        // 1. GPU-only Scroll Progress Bar (scaleX, zero reflow)
+        if (progressBar) {
+          const ratio = Math.min(1, Math.max(0, scrollY / cachedDocScrollable));
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+
+        // 2. Instant Adaptive Navbar Flip right at navBottomY (70px line)
+        let activeIdx = 0;
+        for (let i = 0; i < layerMeta.length; i++) {
+          if (rectsTop[i] <= navBottomY && rectsBottom[i] > navBottomY) {
+            activeIdx = i;
+          }
+        }
+        const activeMeta = layerMeta[activeIdx];
+        if (navbar && activeMeta && activeMeta.theme !== lastNavTheme) {
+          lastNavTheme = activeMeta.theme;
+          navbar.setAttribute('data-nav-state', lastNavTheme);
+        }
+        if (activeMeta && activeMeta.id !== lastActiveId) {
+          lastActiveId = activeMeta.id;
+          for (let i = 0; i < navLinks.length; i++) {
+            const link = navLinks[i];
+            link.setAttribute('data-active', link.getAttribute('data-nav-target') === lastActiveId ? 'true' : 'false');
+          }
+          let nextGuide = 'hero';
+          if (lastActiveId === 'faq') nextGuide = 'faq';
+          else if (lastActiveId === 'coverage') nextGuide = 'coverage';
+          else if (lastActiveId === 'estimator') nextGuide = 'estimator';
+          if (nextGuide !== currentGuideSection) {
+            currentGuideSection = nextGuide;
+            updateGuideBubbleText();
+          }
+        }
+
+        // 3. Pause Offscreen Hero Animations when Layer 2 covers Hero completely
+        if (heroEl && layerMeta.length > 1) {
+          const heroOff = rectsTop[1] <= 0;
+          if (heroOff !== lastHeroOffscreen) {
+            lastHeroOffscreen = heroOff;
+            heroEl.classList.toggle('hero-offscreen', heroOff);
+          }
+        }
+
+        // 4. Lightweight Silky Depth Recede (scale 1 -> 0.97, ty 0 -> -20px, delayed crisp scrim)
         if (!prefersReduced) {
-          const maxScaleDelta = isDesktop ? 0.075 : 0.06; // 1 -> 0.925 desktop, 1 -> 0.94 mobile
-          const maxShiftY = isDesktop ? 36 : 24;
+          const maxScaleDelta = 0.03; // 1 -> 0.97 silky & ultra-light on GPU
+          const maxShiftY = isDesktop ? 20 : 14;
 
           for (let i = 0; i < layerMeta.length - 1; i++) {
             const cur = layerMeta[i];
-            const next = layerMeta[i + 1];
             if (!cur.inner || !cur.scrim) continue;
 
-            const nextTop = next.el.getBoundingClientRect().top;
-            // Progress 0 when next layer is at bottom of viewport, 1 when next layer reaches top
+            const nextTop = rectsTop[i + 1];
             const p = Math.min(1, Math.max(0, 1 - nextTop / vh));
 
-            if (p <= 0.001) {
-              cur.inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
-              cur.scrim.style.opacity = '0';
-            } else {
-              const scale = 1 - p * maxScaleDelta;
-              const ty = -p * maxShiftY;
-              const maxScrim = cur.theme === 'navy' ? 0.42 : 0.16;
-              cur.inner.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-              cur.scrim.style.opacity = (p * maxScrim).toFixed(3);
+            const targetScale = p <= 0.002 ? 1 : Number((1 - p * maxScaleDelta).toFixed(4));
+            const targetTy = p <= 0.002 ? 0 : Number((-p * maxShiftY).toFixed(1));
+
+            // Scrim ONLY starts after incoming layer enters > 20%, capped at 0.22 (navy) / 0.08 (white)!
+            const scrimRaw = p > 0.20 ? (p - 0.20) / 0.80 : 0;
+            const maxScrim = cur.theme === 'navy' ? 0.22 : 0.08;
+            const targetScrim = Number((scrimRaw * maxScrim).toFixed(3));
+
+            if (targetScale !== cur.lastScale || targetTy !== cur.lastTy) {
+              cur.lastScale = targetScale;
+              cur.lastTy = targetTy;
+              cur.inner.style.transform = targetScale === 1 && targetTy === 0
+                ? 'none'
+                : `translate3d(0, ${targetTy}px, 0) scale(${targetScale})`;
+            }
+            if (targetScrim !== cur.lastScrim) {
+              cur.lastScrim = targetScrim;
+              cur.scrim.style.opacity = String(targetScrim);
             }
           }
         }
 
-        // 4. Layer 5 Scroll-Driven Electric Cyan Path (Desktop Horizontal + Mobile Vertical)
-        if (stepsSec) {
-          const rect = stepsSec.getBoundingClientRect();
+        // 5. Layer 5 Scroll-Driven Electric Cyan SVG Path (using pre-read rects, zero extra reflow!)
+        if (stepsLayerIdx >= 0) {
+          const sTop = rectsTop[stepsLayerIdx];
+          const sHeight = rectsHeight[stepsLayerIdx];
           const start = vh * 0.88;
           const end = vh * 0.18;
-          const span = Math.max(240, start - end + rect.height * 0.32);
-          const progress = Math.min(1, Math.max(0, (start - rect.top) / span));
+          const span = Math.max(240, start - end + sHeight * 0.32);
+          const progress = Number(Math.min(1, Math.max(0, (start - sTop) / span)).toFixed(3));
 
-          if (stepsPathDesktop) {
-            stepsPathDesktop.style.strokeDashoffset = (1000 * (1 - progress)).toFixed(1);
-          }
-          if (stepsTipDesktop) {
-            const tipX = currentLang === 'ar' ? 1000 * (1 - progress) : 1000 * progress;
-            stepsTipDesktop.setAttribute('cx', tipX.toFixed(1));
-            stepsTipDesktop.setAttribute('opacity', progress > 0.02 && progress < 0.99 ? '1' : '0');
-          }
-          if (stepsPathMobile) {
-            stepsPathMobile.style.strokeDashoffset = (400 * (1 - progress)).toFixed(1);
-          }
-          if (stepsTipMobile) {
-            stepsTipMobile.setAttribute('cy', (400 * progress).toFixed(1));
-            stepsTipMobile.setAttribute('opacity', progress > 0.02 && progress < 0.99 ? '1' : '0');
-          }
+          if (progress !== lastStepProgress) {
+            lastStepProgress = progress;
+            if (stepsPathDesktop) {
+              stepsPathDesktop.style.strokeDashoffset = (1000 * (1 - progress)).toFixed(1);
+            }
+            if (stepsTipDesktop) {
+              const tipX = currentLang === 'ar' ? 1000 * (1 - progress) : 1000 * progress;
+              stepsTipDesktop.setAttribute('cx', tipX.toFixed(1));
+              stepsTipDesktop.setAttribute('opacity', progress > 0.02 && progress < 0.99 ? '1' : '0');
+            }
+            if (stepsPathMobile) {
+              stepsPathMobile.style.strokeDashoffset = (400 * (1 - progress)).toFixed(1);
+            }
+            if (stepsTipMobile) {
+              stepsTipMobile.setAttribute('cy', (400 * progress).toFixed(1));
+              stepsTipMobile.setAttribute('opacity', progress > 0.02 && progress < 0.99 ? '1' : '0');
+            }
 
-          stepNodes.forEach((node) => {
-            const thresh = parseFloat(node.getAttribute('data-step-threshold') || '0');
-            const badge = node.querySelector('.step-badge');
-            if (!badge) return;
-            const lit = progress >= thresh;
-            badge.classList.toggle('border-cyanvolt', lit);
-            badge.classList.toggle('text-cyanvolt', lit);
-            badge.classList.toggle('shadow-[0_0_18px_rgba(0,178,240,0.34)]', lit);
-            badge.classList.toggle('border-white/20', !lit);
-            badge.classList.toggle('text-ice-slate', !lit);
-          });
+            for (let i = 0; i < stepNodes.length; i++) {
+              const item = stepNodes[i];
+              if (!item.badge) continue;
+              const lit = progress >= item.threshold;
+              if (lit !== item.lit) {
+                item.lit = lit;
+                item.badge.classList.toggle('border-cyanvolt', lit);
+                item.badge.classList.toggle('text-cyanvolt', lit);
+                item.badge.classList.toggle('border-white/20', !lit);
+                item.badge.classList.toggle('text-ice-slate', !lit);
+              }
+            }
+          }
         }
       }
 
@@ -2928,7 +3007,11 @@
 
       window.addEventListener('resize', () => {
         updateStickyOffsets();
-        renderScrollFrame();
+        recalcDocMetrics();
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(renderScrollFrame);
+        }
       }, { passive: true });
 
       // Mascot desktop hover & outside click
@@ -2955,10 +3038,12 @@
       applyLanguage(savedLang === 'en' ? 'en' : 'ar');
       initStickyAnchorLinks();
       updateStickyOffsets();
+      recalcDocMetrics();
       renderScrollFrame();
       animateHeroEtaCountUp();
       window.addEventListener('load', () => {
         updateStickyOffsets();
+        recalcDocMetrics();
         renderScrollFrame();
       });
     })();
