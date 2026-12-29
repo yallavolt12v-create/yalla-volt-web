@@ -170,11 +170,9 @@
       color: var(--yv-navy);
       box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px rgba(6, 30, 64, 0.06);
     }
-    html[data-site-theme="ice"] .hero-logo-shield-light {
-      background-color: #061E40;
-      padding: 12px 22px;
-      border-radius: 20px;
-      box-shadow: 0 14px 32px rgba(6, 30, 64, 0.16);
+    /* Transparent animated hero logo on Cool Ice White: ZERO box, only crisp static drop-shadow for contrast */
+    html[data-site-theme="ice"] .hero-anim-logo-img {
+      filter: drop-shadow(0 2px 6px rgba(6, 30, 64, 0.14));
     }
     html[data-site-theme="ice"] #promise-band-wrap { background-color: #E5EDF6; }
     html[data-site-theme="ice"] #promise {
@@ -546,7 +544,22 @@
     }
 
     .parallax-logo-3d {
-      transform: perspective(900px) rotateX(calc(var(--py) * -4deg)) rotateY(calc(var(--px) * 4deg)) translate3d(calc(var(--px) * 8px), calc(var(--py) * 8px), 0);
+      transform: perspective(900px) rotateX(calc(var(--py) * -5deg)) rotateY(calc(var(--px) * 5deg));
+      transform-style: preserve-3d;
+    }
+
+    .hero-anim-logo-trigger {
+      display: block;
+      background: transparent;
+      transition: transform 240ms var(--spring-bounce);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-anim-logo-trigger:hover {
+        transform: scale(1.03);
+      }
+    }
+    .hero-anim-logo-trigger:active {
+      transform: scale(0.97);
     }
 
     @keyframes logoFloat {
@@ -1165,16 +1178,27 @@
       <div class="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6">
         <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
 
-          <!-- Mobile-First Official Floating Logo FIRST at Top (< lg only) -->
-          <div class="mount-logo relative flex justify-start lg:hidden">
-            <div class="hero-logo-shield-light relative inline-flex items-center transition-all duration-300">
-              <span class="hero-logo-aura pointer-events-none absolute -inset-4 rounded-full" aria-hidden="true"></span>
-              <img
-                src="images/logo-main.png"
-                alt="يلا فولت | Yalla Volt"
-                class="hero-logo-float relative h-16 w-auto max-w-[240px] object-contain"
-              />
-            </div>
+          <!-- Mobile-First Animated Logo FIRST at Top (< lg only, Compact & Frameless) -->
+          <div class="mount-logo relative flex justify-center pt-2 mb-3 lg:hidden">
+            <a
+              href="#estimator"
+              data-scroll-link="estimator"
+              aria-label="يلا فولت - احسب وقت الوصول"
+              class="hero-anim-logo-trigger relative mx-auto w-full max-w-[218px] bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt rounded-xl"
+            >
+              <picture class="block w-full bg-transparent">
+                <source srcset="images/yalla-volt-loop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp" />
+                <img
+                  src="images/yalla-volt-loop.webp"
+                  alt="يلا فولت | Yalla Volt"
+                  width="680"
+                  height="172"
+                  decoding="async"
+                  fetchpriority="high"
+                  class="hero-anim-logo-img block h-auto w-full bg-transparent object-contain"
+                />
+              </picture>
+            </a>
           </div>
 
           <!-- Editorial Copy & Instant CTAs -->
@@ -1273,15 +1297,28 @@
             </div>
           </div>
 
-          <!-- Desktop Visual Anchor Column: Proud Official Logo + Count-Up ETA -->
+          <!-- Desktop Visual Anchor Column: Frameless Animated Logo (3D Mouse Tilt + Click to Estimator) -->
           <div class="mount-logo hero-theme-border hidden lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:justify-center lg:border-s lg:border-white/10 lg:ps-10">
-            <div class="parallax-logo-3d hero-logo-shield-light relative w-full max-w-[385px] transition-all duration-300">
-              <span class="hero-logo-aura pointer-events-none absolute -inset-6 rounded-full" aria-hidden="true"></span>
-              <img
-                src="images/logo-main.png"
-                alt="يلا فولت | Yalla Volt"
-                class="hero-logo-float relative w-full h-auto object-contain"
-              />
+            <div class="parallax-logo-3d relative w-full max-w-[340px] bg-transparent">
+              <a
+                href="#estimator"
+                data-scroll-link="estimator"
+                aria-label="يلا فولت - احسب وقت الوصول"
+                class="hero-anim-logo-trigger w-full bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt rounded-xl"
+              >
+                <picture class="block w-full bg-transparent">
+                  <source srcset="images/yalla-volt-loop-poster.webp" media="(prefers-reduced-motion: reduce)" type="image/webp" />
+                  <img
+                    src="images/yalla-volt-loop.webp"
+                    alt="يلا فولت | Yalla Volt"
+                    width="680"
+                    height="172"
+                    decoding="async"
+                    fetchpriority="high"
+                    class="hero-anim-logo-img block h-auto w-full bg-transparent object-contain"
+                  />
+                </picture>
+              </a>
             </div>
 
             <div class="hero-theme-divider my-7 h-px w-full bg-white/10"></div>
