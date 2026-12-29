@@ -21,18 +21,23 @@
           colors: {
             navy: {
               DEFAULT: '#061E40',
+              banner: '#0A183C',
               deep: '#04152E',
-              hover: '#0A2954',
+              abyss: '#031024',
+              lift: '#0B2E5C',
             },
-            surface: {
-              DEFAULT: '#F4F7FA',
+            ice: {
+              DEFAULT: '#EEF2F7',
+              bright: '#F4F7FA',
+              slate: '#D3DDE8',
             },
-            electric: {
-              DEFAULT: '#20BCFC',
+            cyanvolt: {
+              DEFAULT: '#22BBFB',
               hover: '#3CC6FF',
+              deep: '#008EC4',
             },
             yallared: {
-              DEFAULT: '#FC2028',
+              DEFAULT: '#F92127',
               deep: '#D61920',
             },
             whatsapp: {
@@ -49,12 +54,35 @@
   </script>
 
   <style>
+    :root {
+      /* Exact hex palette sampled directly from official Yalla Volt logo & banner */
+      --yv-navy: #061E40;
+      --yv-navy-banner: #0A183C;
+      --yv-navy-deep: #04152E;
+      --yv-navy-abyss: #031024;
+      --yv-navy-lift: #0B2E5C;
+      --yv-ice: #EEF2F7;
+      --yv-ice-bright: #F4F7FA;
+      --yv-ice-text: #D3DDE8;
+      --yv-cyan: #22BBFB;
+      --yv-cyan-deep: #008EC4;
+      --yv-red: #F92127;
+      --yv-red-deep: #D61920;
+      --yv-whatsapp: #16A34A;
+      --yv-whatsapp-hover: #15803D;
+
+      /* Living Hero Interactive Coordinates */
+      --mx: 28%;
+      --my: 34%;
+    }
+
     html, body {
       overflow-x: clip;
     }
+
     body {
       font-family: 'Cairo', system-ui, sans-serif;
-      background-color: #061E40;
+      background-color: var(--yv-navy-abyss);
       color: #FFFFFF;
     }
 
@@ -62,6 +90,7 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
+
     .bidi-ltr {
       direction: ltr;
       unicode-bidi: isolate;
@@ -69,17 +98,310 @@
       white-space: nowrap;
     }
 
-    /* Active navbar link highlight */
-    .yv-nav-link[data-active="true"] {
-      color: #20BCFC;
+    /* ================================================================
+       ADAPTIVE MORPHING NAVBAR (320ms smooth theme blending)
+       ================================================================ */
+    #main-navbar {
+      transition: background-color 320ms ease, border-color 320ms ease, color 320ms ease, box-shadow 320ms ease;
     }
 
-    /* Smooth 200ms flat hairline FAQ Accordion */
+    #main-navbar[data-nav-state="navy"] {
+      background-color: rgba(6, 30, 64, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      box-shadow: 0 4px 24px rgba(3, 16, 36, 0.22);
+    }
+
+    #main-navbar[data-nav-state="ice"] {
+      background-color: rgba(244, 247, 250, 0.86);
+      border-bottom: 1px solid rgba(6, 30, 64, 0.10);
+      color: #061E40;
+      box-shadow: 0 4px 20px rgba(6, 30, 64, 0.06);
+    }
+
+    /* Logo legibility shield ONLY when navbar flips to light ice state */
+    #nav-logo-wrap {
+      transition: background-color 320ms ease, padding 320ms ease, box-shadow 320ms ease;
+    }
+    #main-navbar[data-nav-state="navy"] #nav-logo-wrap {
+      background-color: transparent;
+      padding: 0;
+      box-shadow: none;
+    }
+    #main-navbar[data-nav-state="ice"] #nav-logo-wrap {
+      background-color: #061E40;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      box-shadow: 0 3px 12px rgba(6, 30, 64, 0.18);
+    }
+
+    /* Nav link colors & animated thin cyan active underline */
+    .yv-nav-link {
+      position: relative;
+      transition: color 240ms ease;
+    }
+    .yv-nav-link::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: -4px;
+      height: 2px;
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease;
+    }
+    #main-navbar[data-nav-state="navy"] .yv-nav-link {
+      color: rgba(211, 221, 232, 0.88);
+    }
+    #main-navbar[data-nav-state="navy"] .yv-nav-link:hover,
+    #main-navbar[data-nav-state="navy"] .yv-nav-link[data-active="true"] {
+      color: #FFFFFF;
+    }
+    #main-navbar[data-nav-state="navy"] .yv-nav-link::after {
+      background-color: var(--yv-cyan);
+    }
+    #main-navbar[data-nav-state="ice"] .yv-nav-link {
+      color: rgba(6, 30, 64, 0.72);
+    }
+    #main-navbar[data-nav-state="ice"] .yv-nav-link:hover,
+    #main-navbar[data-nav-state="ice"] .yv-nav-link[data-active="true"] {
+      color: #061E40;
+    }
+    #main-navbar[data-nav-state="ice"] .yv-nav-link::after {
+      background-color: var(--yv-cyan-deep);
+    }
+    .yv-nav-link[data-active="true"]::after {
+      transform: scaleX(1);
+    }
+
+    /* Adaptive phone link & mobile menu icon */
+    #main-navbar[data-nav-state="navy"] .nav-phone-link {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.16);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+    #main-navbar[data-nav-state="navy"] .nav-phone-link:hover {
+      border-color: var(--yv-cyan);
+      color: var(--yv-cyan);
+    }
+    #main-navbar[data-nav-state="ice"] .nav-phone-link {
+      color: #061E40;
+      border-color: rgba(6, 30, 64, 0.16);
+      background-color: rgba(6, 30, 64, 0.03);
+    }
+    #main-navbar[data-nav-state="ice"] .nav-phone-link:hover {
+      border-color: var(--yv-cyan-deep);
+      color: var(--yv-cyan-deep);
+    }
+
+    /* Tactile Sliding AR | EN Switch */
+    .lang-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      width: 74px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 9999px;
+      direction: ltr;
+      transition: background-color 300ms ease, border-color 300ms ease;
+    }
+    #main-navbar[data-nav-state="navy"] .lang-switch {
+      background-color: rgba(3, 16, 36, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    #main-navbar[data-nav-state="ice"] .lang-switch {
+      background-color: rgba(6, 30, 64, 0.08);
+      border: 1px solid rgba(6, 30, 64, 0.14);
+    }
+    .lang-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 33px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--yv-cyan);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+      box-shadow: 0 2px 6px rgba(3, 16, 36, 0.25);
+    }
+    #main-navbar[data-nav-state="ice"] .lang-switch-thumb {
+      background-color: #061E40;
+    }
+    .lang-switch[data-lang="en"] .lang-switch-thumb {
+      transform: translateX(33px);
+    }
+    .lang-switch-opt {
+      position: relative;
+      z-index: 1;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+      transition: color 240ms ease;
+      user-select: none;
+    }
+    #main-navbar[data-nav-state="navy"] .lang-switch[data-lang="ar"] .lang-opt-ar { color: #04152E; }
+    #main-navbar[data-nav-state="navy"] .lang-switch[data-lang="ar"] .lang-opt-en { color: rgba(211, 221, 232, 0.72); }
+    #main-navbar[data-nav-state="navy"] .lang-switch[data-lang="en"] .lang-opt-en { color: #04152E; }
+    #main-navbar[data-nav-state="navy"] .lang-switch[data-lang="en"] .lang-opt-ar { color: rgba(211, 221, 232, 0.72); }
+
+    #main-navbar[data-nav-state="ice"] .lang-switch[data-lang="ar"] .lang-opt-ar { color: #FFFFFF; }
+    #main-navbar[data-nav-state="ice"] .lang-switch[data-lang="ar"] .lang-opt-en { color: rgba(6, 30, 64, 0.65); }
+    #main-navbar[data-nav-state="ice"] .lang-switch[data-lang="en"] .lang-opt-en { color: #FFFFFF; }
+    #main-navbar[data-nav-state="ice"] .lang-switch[data-lang="en"] .lang-opt-ar { color: rgba(6, 30, 64, 0.65); }
+
+    /* Mobile nav drawer adaptive styling */
+    #main-navbar[data-nav-state="navy"] #mobile-menu {
+      background-color: #04152E;
+      border-top-color: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+    }
+    #main-navbar[data-nav-state="ice"] #mobile-menu {
+      background-color: #F4F7FA;
+      border-top-color: rgba(6, 30, 64, 0.10);
+      color: #061E40;
+    }
+
+    /* ================================================================
+       LAYER 1: LIVING DEEP-NAVY BACKGROUND (Zero Stars / Zero Noise)
+       ================================================================ */
+    .living-hero-bg {
+      background:
+        radial-gradient(680px circle at var(--mx) var(--my), rgba(34, 187, 251, 0.13), transparent 62%),
+        radial-gradient(840px circle at 84% 88%, rgba(249, 33, 39, 0.045), transparent 58%),
+        linear-gradient(145deg, #031024 0%, #061E40 48%, #0A254D 100%);
+    }
+
+    @keyframes heroBreath {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.62;
+      }
+      50% {
+        transform: translate3d(3%, -3%, 0) scale(1.07);
+        opacity: 0.92;
+      }
+    }
+
+    .living-aura-layer {
+      background: radial-gradient(circle at 30% 35%, rgba(34, 187, 251, 0.16) 0%, rgba(11, 46, 92, 0.28) 42%, transparent 72%);
+      animation: heroBreath 14s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .living-aura-layer {
+        animation: none !important;
+      }
+    }
+
+    /* Gentle scroll cue bounce */
+    @keyframes cuePulse {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .scroll-cue-line {
+      animation: cuePulse 2.4s ease-in-out infinite;
+    }
+
+    /* ================================================================
+       STACKED STICKY LAYERS (Free Native Scroll, Zero Scroll-Jacking)
+       ================================================================ */
+    .story-curtain {
+      position: relative;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      margin-top: -26px;
+      box-shadow: 0 -18px 46px rgba(3, 16, 36, 0.24);
+    }
+    .story-curtain-dark {
+      box-shadow: 0 -22px 54px rgba(3, 16, 36, 0.42);
+    }
+    @media (min-width: 1024px) {
+      .story-curtain {
+        border-top-left-radius: 36px;
+        border-top-right-radius: 36px;
+        margin-top: -34px;
+      }
+      .sticky-layer-desktop {
+        position: sticky;
+        top: 0;
+      }
+    }
+
+    /* Soft Scroll Stagger Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ================================================================
+       LAYER 4: SINGLE SCULPTED SOFT-SKEUOMORPHISM ESTIMATOR CARD
+       ================================================================ */
+    .estimator-sculpted {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F4F7FA 100%);
+      border: 1px solid rgba(6, 30, 64, 0.10);
+      box-shadow:
+        0 24px 56px rgba(6, 30, 64, 0.08),
+        0 2px 8px rgba(6, 30, 64, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .est-option-btn {
+      background: #F4F7FA;
+      border: 1px solid rgba(6, 30, 64, 0.11);
+      color: #061E40;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(6, 30, 64, 0.04);
+      transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .est-option-btn:hover {
+      border-color: rgba(0, 142, 196, 0.48);
+      background: #FFFFFF;
+    }
+    .est-option-btn[data-selected="true"] {
+      background: #061E40;
+      border-color: #061E40;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(6, 30, 64, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Cross-fade animation for estimator result updates */
+    .est-crossfade {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+    .est-crossfade.is-updating {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
+    /* Progress ring smooth stroke */
+    #est-ring-progress {
+      transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1), stroke 320ms ease;
+    }
+
+    /* ================================================================
+       LAYER 7: SMOOTH FAQ ACCORDION (+ rotates smoothly to x)
+       ================================================================ */
     .faq-panel {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 200ms ease, opacity 200ms ease;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
     }
     .faq-item[data-open="true"] .faq-panel {
       grid-template-rows: 1fr;
@@ -88,16 +410,17 @@
     .faq-panel-inner {
       overflow: hidden;
     }
-    .faq-plus-v {
-      transform-origin: center;
-      transition: transform 200ms ease, opacity 200ms ease;
+    .faq-icon-plus {
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
     }
-    .faq-item[data-open="true"] .faq-plus-v {
-      transform: scaleY(0);
-      opacity: 0;
+    .faq-item[data-open="true"] .faq-icon-plus {
+      transform: rotate(45deg);
+      color: var(--yv-cyan);
     }
 
-    /* Mascot popover transition (closed by default) */
+    /* ================================================================
+       DESKTOP MASCOT ASSISTANT POPOVER (Closed by default)
+       ================================================================ */
     #guide-speech-bubble {
       transition: opacity 180ms ease, transform 180ms ease;
     }
@@ -113,844 +436,1162 @@
     }
   </style>
 </head>
-<body class="bg-navy text-white antialiased selection:bg-electric selection:text-navy">
+<body class="bg-navy-abyss text-white antialiased selection:bg-cyanvolt selection:text-navy-deep">
 
-  <!-- Top 2px Scroll Indicator -->
-  <div class="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none">
-    <div id="scroll-progress" class="h-full w-0 bg-electric transition-[width] duration-75 ease-out"></div>
-  </div>
-
-  <!-- 1. Full-Width Flat Navbar (70px) -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-navy/95 backdrop-blur-md">
-    <div class="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-      <!-- Official Logo Once Only (No Frame) -->
-      <a href="#" class="flex items-center flex-shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-electric rounded" aria-label="Yalla Volt - يلا فولت">
-        <img
-          id="navbar-mascot-logo"
-          src="images/logo-main.png"
-          alt="شعار يلا فولت Yalla Volt"
-          class="h-8 sm:h-9 w-auto object-contain flex-shrink-0"
-        />
+  <!-- ====================================================================
+       ADAPTIVE MORPHING NAVBAR (68px-72px, Navy <-> Ice auto-morph)
+       ==================================================================== -->
+  <header
+    id="main-navbar"
+    data-nav-state="navy"
+    class="fixed top-0 inset-x-0 z-50 backdrop-blur-md"
+  >
+    <div class="mx-auto flex h-[68px] lg:h-[72px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <!-- Brand Logo (Auto-shielded with sleek tight navy pill ONLY when navbar is in ice state) -->
+      <a href="#hero" class="flex items-center flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt rounded-full" aria-label="يلا فولت - Yalla Volt">
+        <span id="nav-logo-wrap" class="inline-flex items-center">
+          <img
+            id="navbar-mascot-logo"
+            src="images/logo-main.png"
+            alt="يلا فولت | Yalla Volt"
+            class="h-8 sm:h-9 w-auto object-contain"
+          />
+        </span>
       </a>
 
-      <!-- Center Navigation Links (Desktop) -->
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-200">
-        <a href="#estimator" data-nav-target="estimator" data-i18n="nav_link_est" class="yv-nav-link transition-colors hover:text-white">تقدير فوري</a>
-        <a href="#features" data-nav-target="features" data-i18n="nav_link_feat" class="yv-nav-link transition-colors hover:text-white">المميزات</a>
-        <a href="#coverage" data-nav-target="coverage" data-i18n="nav_link_cov" class="yv-nav-link transition-colors hover:text-white">مناطق التغطية</a>
-        <a href="#faq" data-nav-target="faq" data-i18n="nav_link_faq" class="yv-nav-link transition-colors hover:text-white">الأسئلة الشائعة</a>
+      <!-- Center Layer Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-[13px] font-bold" aria-label="Primary">
+        <a href="#promise" data-nav-target="promise" data-active="false" data-i18n="nav_link_promise" class="yv-nav-link py-1">السرعة والضمان</a>
+        <a href="#brands" data-nav-target="brands" data-active="false" data-i18n="nav_link_brands" class="yv-nav-link py-1">الماركات</a>
+        <a href="#estimator" data-nav-target="estimator" data-active="false" data-i18n="nav_link_est" class="yv-nav-link py-1">تقدير فوري</a>
+        <a href="#how-it-works" data-nav-target="how-it-works" data-active="false" data-i18n="nav_link_steps" class="yv-nav-link py-1">الخطوات</a>
+        <a href="#coverage" data-nav-target="coverage" data-active="false" data-i18n="nav_link_cov" class="yv-nav-link py-1">التغطية</a>
+        <a href="#faq" data-nav-target="faq" data-active="false" data-i18n="nav_link_faq" class="yv-nav-link py-1">الأسئلة</a>
       </nav>
 
-      <!-- Left Controls (RTL): Plain Phone Link + Sharp 1px EN Button + Mobile Menu -->
-      <div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+      <!-- Left / End Controls: Direct Visible Phone + Quick WhatsApp + Sliding AR|EN Switch -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
         <a
           href="tel:+97470032233"
-          class="inline-flex items-center gap-1.5 text-xs font-bold text-white transition-colors hover:text-electric sm:text-sm"
+          class="nav-phone-link hidden sm:inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-extrabold transition-colors"
         >
-          <svg class="h-3.5 w-3.5 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span dir="ltr" class="bidi-ltr tabular-nums hidden sm:inline">+974 7003 2233</span>
-          <span dir="ltr" class="bidi-ltr tabular-nums sm:hidden">7003 2233</span>
+          <svg class="h-3.5 w-3.5 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
         </a>
 
+        <a
+          data-wa-link
+          href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp +974 7003 2233"
+          class="inline-flex h-8 w-8 sm:w-auto sm:px-3 items-center justify-center gap-1.5 rounded-lg bg-whatsapp text-xs font-extrabold text-white transition-colors hover:bg-whatsapp-hover"
+        >
+          <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <span data-i18n="nav_wa_short" class="hidden md:inline">واتساب</span>
+        </a>
+
+        <!-- Sliding Tactile AR | EN Toggle -->
         <button
           id="lang-toggle"
           type="button"
           onclick="toggleLanguage()"
-          aria-label="Switch Language"
-          class="inline-flex items-center justify-center rounded-md border border-white/20 px-2.5 py-1.5 text-xs font-bold text-white transition-colors hover:border-electric hover:text-electric sm:px-3"
+          data-lang="ar"
+          aria-label="Switch language between Arabic and English"
+          class="lang-switch focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
         >
-          <span id="lang-toggle-label">EN</span>
+          <span class="lang-switch-thumb" aria-hidden="true"></span>
+          <span class="lang-switch-opt lang-opt-ar">AR</span>
+          <span class="lang-switch-opt lang-opt-en">EN</span>
         </button>
 
+        <!-- Mobile Menu Button -->
         <button
           id="mobile-menu-btn"
           type="button"
           onclick="toggleMobileMenu()"
-          aria-label="Toggle navigation menu"
+          aria-label="Toggle Menu"
           aria-expanded="false"
-          class="inline-flex lg:hidden items-center justify-center rounded-md border border-white/20 p-1.5 text-slate-200 transition-colors hover:border-electric hover:text-white"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-current/20 lg:hidden"
         >
-          <svg id="mobile-menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-          <svg id="mobile-menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          <svg id="mobile-menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg id="mobile-menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/[0.08] bg-navy-deep">
-      <nav class="mx-auto flex max-w-6xl flex-col divide-y divide-white/[0.08] px-4 text-sm font-bold text-slate-100">
-        <a href="#estimator" onclick="closeMobileMenu()" data-i18n="nav_link_est" class="py-3.5 transition-colors hover:text-electric">تقدير فوري</a>
-        <a href="#features" onclick="closeMobileMenu()" data-i18n="nav_link_feat" class="py-3.5 transition-colors hover:text-electric">المميزات</a>
-        <a href="#coverage" onclick="closeMobileMenu()" data-i18n="nav_link_cov" class="py-3.5 transition-colors hover:text-electric">مناطق التغطية</a>
-        <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_link_faq" class="py-3.5 transition-colors hover:text-electric">الأسئلة الشائعة</a>
-      </nav>
+    <!-- Ultra-thin 2px Scroll Progress Bar along navbar bottom -->
+    <div class="h-[2px] w-full bg-transparent pointer-events-none">
+      <div id="scroll-progress" class="h-full w-0 bg-cyanvolt transition-[width] duration-75 ease-out"></div>
+    </div>
+
+    <!-- Responsive Mobile Drawer -->
+    <div id="mobile-menu" class="hidden border-t lg:hidden transition-colors duration-300">
+      <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-1 text-sm font-bold">
+        <a href="#promise" onclick="closeMobileMenu()" data-i18n="nav_link_promise" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">السرعة والضمان</a>
+        <a href="#brands" onclick="closeMobileMenu()" data-i18n="nav_link_brands" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">الماركات</a>
+        <a href="#estimator" onclick="closeMobileMenu()" data-i18n="nav_link_est" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">تقدير فوري</a>
+        <a href="#how-it-works" onclick="closeMobileMenu()" data-i18n="nav_link_steps" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">الخطوات</a>
+        <a href="#coverage" onclick="closeMobileMenu()" data-i18n="nav_link_cov" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">التغطية</a>
+        <a href="#faq" onclick="closeMobileMenu()" data-i18n="nav_link_faq" class="rounded-lg px-3 py-2.5 hover:bg-cyanvolt/10">الأسئلة</a>
+        <div class="mt-2 border-t border-current/10 pt-3 flex items-center justify-between gap-2">
+          <a href="tel:+97470032233" class="inline-flex items-center gap-2 text-xs font-extrabold">
+            <svg class="h-4 w-4 text-yallared" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
+          </a>
+          <a data-wa-link href="https://wa.me/97470032233" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-whatsapp px-3.5 py-2 text-xs font-extrabold text-white">
+            <span data-i18n="mobile_bar_wa">واتساب الآن</span>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- 2. Hero Section (Deep Midnight Navy #061E40 — Clean Architectural Split) -->
-    <section id="hero-section" class="bg-navy pt-5 pb-0 sm:pt-7 lg:pt-16">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid items-center gap-10 pb-12 lg:grid-cols-12 lg:gap-12 lg:pb-16">
+    <!-- ====================================================================
+         LAYER 1: INSTANT READINESS HERO (Living Deep-Navy, min-h-[100svh])
+         ==================================================================== -->
+    <section
+      id="hero"
+      data-nav-theme="navy"
+      class="sticky-layer-desktop living-hero-bg relative z-[10] flex min-h-[100svh] flex-col justify-between overflow-x-clip pt-[84px] pb-14 lg:pt-[96px] lg:pb-16"
+    >
+      <!-- Organic Breathing Aura Overlay (Mobile & Subtle Desktop Depth) -->
+      <div class="living-aura-layer pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-          <!-- Right Column (RTL): Headline, Copy & Flat CTAs -->
-          <div class="lg:col-span-7 text-start">
-            <!-- Mobile-Only Top Hero Logo (< lg) -->
-            <div class="mb-5 lg:hidden">
-              <img
-                src="images/logo-main.png"
-                alt="شعار يلا فولت Yalla Volt لخدمة البطاريات المتنقلة في قطر"
-                class="mx-auto h-auto w-full max-w-[225px] object-contain"
-              />
+      <!-- Subtle Recede Overlay controlled gently as Layer 2 slides up on Desktop -->
+      <div id="hero-recede-veil" class="pointer-events-none absolute inset-0 bg-navy-abyss opacity-0 transition-opacity duration-150" aria-hidden="true"></div>
+
+      <div id="hero-content-wrap" class="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 sm:px-6 transition-transform duration-150 will-change-transform">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Mobile-First Official Logo at Top (Visible < lg only) -->
+          <div class="flex justify-start lg:hidden">
+            <img
+              src="images/logo-main.png"
+              alt="يلا فولت | Yalla Volt"
+              class="h-14 w-auto max-w-[210px] object-contain"
+            />
+          </div>
+
+          <!-- Primary Readiness Column (Right in RTL) -->
+          <div class="lg:col-span-7">
+            <!-- Pulsing Readiness Line (Editorial Text, ZERO Pill Box) -->
+            <div class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-ice-slate">
+              <span class="relative flex h-2.5 w-2.5 flex-shrink-0" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-whatsapp opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-whatsapp"></span>
+              </span>
+              <span data-i18n="hero_ready_line">جاهزون الآن للانطلاق فوراً إليك — في جميع مناطق قطر</span>
             </div>
 
-            <!-- Unframed Status Line -->
-            <div class="mb-5 flex items-center gap-2.5 text-xs font-bold text-slate-200 sm:text-sm">
-              <span class="h-2 w-2 flex-shrink-0 rounded-full bg-yallared" aria-hidden="true"></span>
-              <span data-i18n="hero_badge">فنيونا جاهزون للانطلاق الآن في جميع مناطق قطر</span>
-            </div>
-
-            <!-- Heavy, Cohesive 2-Line H1 (line-height: 1.28) -->
-            <h1 class="text-[1.85rem] leading-[1.28] font-black tracking-tight text-white sm:text-4xl sm:leading-[1.28] lg:text-[2.85rem] lg:leading-[1.28] xl:text-[3.15rem] xl:leading-[1.28]">
+            <!-- Bold 2-Line H1 -->
+            <h1 class="mt-4 text-[2rem] leading-[1.26] font-black tracking-tight text-white sm:text-5xl sm:leading-[1.24] lg:text-[3.25rem] lg:leading-[1.24]">
               <span data-i18n="hero_h1_line1" class="block">تعطلت بطاريتك في قطر؟</span>
-              <span data-i18n="hero_h1_line2" class="mt-1.5 block text-electric">نوصلك ونركبها بمكانك.</span>
+              <span data-i18n="hero_h1_line2" class="mt-1 block text-cyanvolt">نوصلك ونركبها بمكانك.</span>
             </h1>
 
-            <p data-i18n="hero_sub" class="mt-5 max-w-xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
+            <p data-i18n="hero_sub" class="mt-4 max-w-xl text-sm leading-relaxed text-ice-slate sm:text-base sm:leading-relaxed">
               خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.
             </p>
 
-            <!-- Flat Sharp Buttons -->
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <!-- TWO EQUAL HIGH-CLARITY CTA BUTTONS WITH EXPLICIT VISIBLE NUMBER (+974 7003 2233) -->
+            <div class="mt-7 grid max-w-xl grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <!-- 1. WhatsApp Instant CTA -->
               <a
                 data-wa-link
                 href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2.5 rounded-lg bg-whatsapp px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-whatsapp-hover"
+                class="group flex min-h-[60px] items-center justify-between gap-3 rounded-xl bg-whatsapp px-4 py-3 text-white shadow-[0_10px_28px_rgba(22,163,74,0.28)] transition-all duration-200 hover:bg-whatsapp-hover hover:-translate-y-0.5"
               >
-                <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-white/15">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  </span>
+                  <div class="text-start leading-tight">
+                    <span data-i18n="hero_cta_wa_title" class="block text-xs font-extrabold text-white">اطلب عبر واتساب الآن</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-white">+974 7003 2233</span>
+                  </div>
+                </div>
+                <svg class="h-4 w-4 flex-shrink-0 opacity-80 transition-transform duration-200 group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
               </a>
 
+              <!-- 2. Direct Emergency Call CTA -->
               <a
                 href="tel:+97470032233"
-                class="inline-flex items-center justify-center gap-2.5 rounded-lg border border-white/[0.22] bg-transparent px-6 py-3.5 text-base font-bold text-white transition-colors hover:border-electric hover:text-electric"
+                class="group flex min-h-[60px] items-center justify-between gap-3 rounded-xl border border-white/20 bg-navy-deep/75 px-4 py-3 text-white backdrop-blur-sm transition-all duration-200 hover:border-cyanvolt hover:bg-navy-lift/70 hover:-translate-y-0.5"
               >
-                <svg class="h-5 w-5 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span data-i18n="cta_call">اتصال مباشر</span>
-              </a>
-            </div>
-
-            <div class="mt-4">
-              <a
-                href="#estimator"
-                class="inline-flex items-center gap-1.5 text-sm font-bold text-[#CBD5E1] underline-offset-4 transition-colors hover:text-electric hover:underline"
-              >
-                <span data-i18n="hero_est_link">احسب وقت الوصول ←</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Left Column (RTL): Seamless Official Logo (lg+) + Direct Operational Metrics on Deep Navy -->
-          <div class="lg:col-span-5 lg:border-s lg:border-white/10 lg:ps-10">
-            <div class="hidden lg:block mb-6">
-              <img
-                id="hero-mascot-banner"
-                src="images/logo-main.png"
-                alt="شعار يلا فولت Yalla Volt لخدمة البطاريات المتنقلة في قطر"
-                class="h-auto w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[340px] object-contain"
-              />
-            </div>
-
-            <div class="divide-y divide-white/10 border-t border-white/10">
-              <!-- Primary Metric: Average Arrival Time -->
-              <div class="py-5">
-                <div data-i18n-html="hero_frame_eta_val" class="text-4xl sm:text-5xl font-black text-white leading-tight tabular-nums">
-                  <span dir="ltr" class="bidi-ltr tabular-nums text-electric">20–30</span> دقيقة
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                    <svg class="h-4 w-4 text-yallared" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <div class="text-start leading-tight">
+                    <span data-i18n="hero_cta_call_title" class="block text-xs font-extrabold text-ice-slate">اتصل بالمحل / الطوارئ الآن</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums mt-0.5 block text-[15px] font-black tracking-wide text-cyanvolt">+974 7003 2233</span>
+                  </div>
                 </div>
-                <p data-i18n="hero_frame_eta_lbl" class="mt-2 text-sm font-semibold text-[#CBD5E1]">متوسط زمن الوصول</p>
-              </div>
+                <svg class="h-4 w-4 flex-shrink-0 text-ice-slate/70 transition-transform duration-200 group-hover:text-cyanvolt group-hover:-translate-x-0.5 ltr:rotate-180 ltr:group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              </a>
+            </div>
 
-              <!-- Row 1: 24/7 Dispatch -->
-              <div class="flex items-baseline justify-between gap-4 py-4">
-                <span data-i18n="hero_frame_label" class="text-sm font-semibold text-[#CBD5E1]">وحدة الخدمة المتنقلة — قطر</span>
-                <span dir="ltr" class="bidi-ltr tabular-nums text-xl font-black text-white">24/7</span>
-              </div>
+            <!-- Quiet Utility Row: Copy Number + Jump to Estimator -->
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-ice-slate/85">
+              <button
+                id="copy-phone-btn"
+                type="button"
+                onclick="copyPhoneNumber()"
+                class="inline-flex items-center gap-1.5 transition-colors hover:text-cyanvolt focus:outline-none"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="copy-phone-label" data-i18n="hero_copy_num">نسخ الرقم</span>
+              </button>
 
-              <!-- Row 2: Official Warranty -->
-              <div class="flex items-baseline justify-between gap-4 py-4 lg:pb-0">
-                <span data-i18n="hero_trust_4" class="text-sm font-semibold text-[#CBD5E1]">ضمان معتمد وفاتورة رسمية</span>
-                <span data-i18n-html="hero_metric_warranty" class="text-xl font-black text-white tabular-nums"><span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً</span>
+              <span class="h-3 w-px bg-white/15" aria-hidden="true"></span>
+
+              <a href="#estimator" data-i18n="hero_est_link" class="inline-flex items-center gap-1.5 text-cyanvolt transition-colors hover:text-cyanvolt-hover">
+                احسب وقت الوصول ←
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Visual Anchor Column (Left in RTL): Seamless Official Logo + Architectural ETA -->
+          <div class="hidden lg:col-span-5 lg:flex lg:flex-col lg:items-start lg:justify-center lg:border-s lg:border-white/10 lg:ps-10">
+            <img
+              src="images/logo-main.png"
+              alt="يلا فولت | Yalla Volt"
+              class="w-full max-w-[320px] h-auto object-contain"
+            />
+
+            <div class="my-7 h-px w-full bg-white/10"></div>
+
+            <div class="w-full">
+              <p data-i18n="hero_frame_label" class="text-[11px] font-extrabold tracking-widest text-ice-slate/70 uppercase">
+                وحدة الخدمة المتنقلة — قطر
+              </p>
+              <div class="mt-3 flex items-baseline justify-between gap-4">
+                <div>
+                  <p data-i18n="hero_frame_eta_lbl" class="text-xs font-semibold text-ice-slate/80">متوسط زمن الوصول</p>
+                  <p data-i18n-html="hero_frame_eta_val" class="mt-1 text-3xl font-black text-white">
+                    <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span> دقيقة
+                  </p>
+                </div>
+                <div class="text-end">
+                  <p data-i18n="hero_avail_lbl" class="text-xs font-semibold text-ice-slate/80">تغطية يومية</p>
+                  <p dir="ltr" class="bidi-ltr tabular-nums mt-1 text-2xl font-black text-white">24/7</p>
+                </div>
               </div>
+              <p data-i18n-html="hero_warranty_inline" class="mt-4 text-xs font-bold text-ice-slate/80">
+                فحص مجاني للبطارية والدينامو • ضمان رسمي <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً
+              </p>
             </div>
           </div>
 
         </div>
+      </div>
 
-        <!-- Unified Trust Row (No Outer Box, No Individual Item Frames — Single Top 1px Hairline) -->
-        <div class="border-t border-white/10 py-6">
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            <div class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1"/><path d="m11 7-3 5h4l-3 5"/><line x1="22" x2="22" y1="11" y2="13"/></svg>
-              <span data-i18n-html="hero_trust_1" class="text-sm font-bold text-white">بطاريات أصلية <span dir="ltr" class="bidi-ltr tabular-nums">100%</span></span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
-              <span data-i18n="hero_trust_2" class="text-sm font-bold text-white">فحص دينامو وتوصيل مجاني</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              <span data-i18n="hero_trust_3" class="text-sm font-bold text-white">تغطية جميع مناطق قطر</span>
-            </div>
-            <div class="flex items-center gap-2.5">
-              <svg class="h-4 w-4 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-              <span data-i18n="hero_trust_4" class="text-sm font-bold text-white">ضمان معتمد وفاتورة رسمية</span>
-            </div>
+      <!-- Minimal Bottom Scroll Cue -->
+      <div class="relative z-10 mt-8 hidden sm:flex justify-center">
+        <a href="#promise" class="group inline-flex flex-col items-center gap-1.5 text-[11px] font-bold tracking-wider text-ice-slate/65 transition-colors hover:text-cyanvolt">
+          <span data-i18n="hero_scroll_cue">اسحب للأسفل</span>
+          <span class="scroll-cue-line block h-5 w-px bg-gradient-to-b from-cyanvolt to-transparent" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYER 2: PROMISE & SPEED (Deeper Navy #04152E, Hairline Architecture)
+         ==================================================================== -->
+    <section
+      id="promise"
+      data-nav-theme="navy"
+      class="sticky-layer-desktop story-curtain story-curtain-dark z-[20] border-t border-white/10 bg-navy-deep py-16 sm:py-20 lg:py-24"
+    >
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal-item flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p data-i18n="feat_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">الوعد والسرعة</p>
+            <h2 data-i18n="feat_title" class="mt-2 text-2xl leading-[1.32] font-black text-white sm:text-3xl lg:text-4xl">
+              ليش تختار يلا فولت؟
+            </h2>
+          </div>
+          <p data-i18n="feat_sub" class="max-w-md text-sm leading-relaxed text-ice-slate/85">
+            نوفّر لك تجربة سريعة، موثوقة، ومريحة بدون ما تحتاج سطحة أو تضيع وقتك في الورش.
+          </p>
+        </div>
+
+        <!-- 3 Bold Authentic Metrics separated by 1px hairlines -->
+        <div class="reveal-item mt-10 grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:rtl:divide-x-reverse">
+          <div class="py-6 sm:pe-8">
+            <p class="text-3xl sm:text-4xl font-black text-white">
+              <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span>
+              <span data-i18n="unit_mins" class="text-lg font-extrabold text-ice-slate">دقيقة</span>
+            </p>
+            <p data-i18n="metric_1_sub" class="mt-1.5 text-xs font-semibold text-ice-slate/80">متوسط وصول الفني المجهّز إلى موقعك</p>
+          </div>
+          <div class="py-6 sm:px-8">
+            <p dir="ltr" class="bidi-ltr tabular-nums text-3xl sm:text-4xl font-black text-white">24/7</p>
+            <p data-i18n="metric_2_sub" class="mt-1.5 text-xs font-semibold text-ice-slate/80">استجابة طوارئ على مدار الساعة في قطر</p>
+          </div>
+          <div class="py-6 sm:ps-8">
+            <p class="text-3xl sm:text-4xl font-black text-white">
+              <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">12–24</span>
+              <span data-i18n="unit_months" class="text-lg font-extrabold text-ice-slate">شهراً</span>
+            </p>
+            <p data-i18n="metric_3_sub" class="mt-1.5 text-xs font-semibold text-ice-slate/80">ضمان رسمي معتمد مع فاتورة نظامية</p>
+          </div>
+        </div>
+
+        <!-- 4 Trust Pillars (Open Hairline Grid — Zero Boxes) -->
+        <div class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal-item border-t border-white/15 pt-5" style="transition-delay: 60ms;">
+            <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black text-cyanvolt">01</span>
+            <h3 data-i18n-html="hero_trust_1" class="mt-2 text-base font-extrabold text-white">
+              بطاريات أصلية <span dir="ltr" class="bidi-ltr tabular-nums">100%</span>
+            </h3>
+            <p data-i18n="feat_2_desc" class="mt-2 text-xs leading-relaxed text-ice-slate/80">
+              متوفر لجميع أنواع السيارات (اليابانية، الكورية، الأمريكية، والأوروبية).
+            </p>
+          </div>
+
+          <div class="reveal-item border-t border-white/15 pt-5" style="transition-delay: 120ms;">
+            <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black text-cyanvolt">02</span>
+            <h3 data-i18n="hero_trust_2" class="mt-2 text-base font-extrabold text-white">فحص دينامو وتوصيل مجاني</h3>
+            <p data-i18n="feat_3_desc" class="mt-2 text-xs leading-relaxed text-ice-slate/80">
+              فحص البطارية القديمة والدينامو قبل التركيب للتأكد من المشكلة.
+            </p>
+          </div>
+
+          <div class="reveal-item border-t border-white/15 pt-5" style="transition-delay: 180ms;">
+            <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black text-cyanvolt">03</span>
+            <h3 data-i18n="hero_trust_3" class="mt-2 text-base font-extrabold text-white">تغطية جميع مناطق قطر</h3>
+            <p data-i18n="feat_1_desc" class="mt-2 text-xs leading-relaxed text-ice-slate/80">
+              نصلك أينما كنت في البيت، العمل، أو على الطريق.
+            </p>
+          </div>
+
+          <div class="reveal-item border-t border-white/15 pt-5" style="transition-delay: 240ms;">
+            <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black text-cyanvolt">04</span>
+            <h3 data-i18n="hero_trust_4" class="mt-2 text-base font-extrabold text-white">ضمان معتمد وفاتورة رسمية</h3>
+            <p data-i18n="feat_4_desc" class="mt-2 text-xs leading-relaxed text-ice-slate/80">
+              ضمان شامل على البطارية مع فاتورة رسمية.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2.5 Brands Strip (No Outer Box, No 6 Mini-Boxes — Clean Direct Typography on Deeper Navy #04152E) -->
-    <section aria-label="Trusted Battery Brands" class="border-t border-white/10 bg-navy-deep py-8">
+    <!-- ====================================================================
+         LAYER 3: BRANDS & QUALITY (Rising Cool Ice Curtain #EEF2F7)
+         ==================================================================== -->
+    <section
+      id="brands"
+      data-nav-theme="ice"
+      class="sticky-layer-desktop story-curtain z-[30] border-t border-navy/10 bg-ice text-navy py-16 sm:py-20 lg:py-24"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <p data-i18n="brands_title" class="mb-5 text-xs font-bold tracking-wider text-[#CBD5E1]/80 uppercase">
-          ماركات عالمية أصلية متوفرة لدينا
-        </p>
-        <div class="grid grid-cols-3 gap-y-4 gap-x-4 text-center sm:grid-cols-6 sm:items-center">
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.14em] text-white opacity-70 transition-opacity hover:opacity-100">AMARON</span>
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.14em] text-white opacity-70 transition-opacity hover:opacity-100">VARTA</span>
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.14em] text-white opacity-70 transition-opacity hover:opacity-100">BOSCH</span>
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.12em] text-white opacity-70 transition-opacity hover:opacity-100">ACDelco</span>
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.14em] text-white opacity-70 transition-opacity hover:opacity-100">SOLITE</span>
-          <span dir="ltr" class="text-sm sm:text-base font-black tracking-[0.12em] text-white opacity-70 transition-opacity hover:opacity-100">HANKOOK</span>
+        <div class="reveal-item flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p data-i18n="brands_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">الماركات والجودة</p>
+            <h2 data-i18n="brands_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl lg:text-4xl">
+              ماركات عالمية أصلية متوفرة لدينا
+            </h2>
+          </div>
+          <p data-i18n="brands_hint" class="max-w-md text-xs sm:text-sm font-semibold text-navy/70">
+            مرّر أو اضغط على أي ماركة لمعرفة الفئة المناسبة لها في أجواء قطر.
+          </p>
+        </div>
+
+        <!-- Open Architectural Typographic Strip (NO 6 Separate Boxes!) -->
+        <div class="reveal-item mt-10 grid grid-cols-2 border-y border-navy/12 divide-y divide-navy/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0 lg:divide-x lg:rtl:divide-x-reverse">
+          <button
+            type="button"
+            data-brand="hankook"
+            data-selected="true"
+            onclick="selectBrand('hankook')"
+            onmouseenter="selectBrand('hankook')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy transition-colors">HANKOOK</span>
+            <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/55">كورية أصلية</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-100"></span>
+          </button>
+
+          <button
+            type="button"
+            data-brand="solite"
+            data-selected="false"
+            onclick="selectBrand('solite')"
+            onmouseenter="selectBrand('solite')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">SOLITE</span>
+            <span data-i18n="brand_origin_kr" class="mt-1 text-[11px] font-bold text-navy/55">كورية أصلية</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
+          </button>
+
+          <button
+            type="button"
+            data-brand="acdelco"
+            data-selected="false"
+            onclick="selectBrand('acdelco')"
+            onmouseenter="selectBrand('acdelco')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">ACDelco</span>
+            <span data-i18n="brand_origin_us" class="mt-1 text-[11px] font-bold text-navy/55">معيار أمريكي</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
+          </button>
+
+          <button
+            type="button"
+            data-brand="bosch"
+            data-selected="false"
+            onclick="selectBrand('bosch')"
+            onmouseenter="selectBrand('bosch')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">BOSCH</span>
+            <span data-i18n="brand_origin_de" class="mt-1 text-[11px] font-bold text-navy/55">هندسة ألمانية</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
+          </button>
+
+          <button
+            type="button"
+            data-brand="varta"
+            data-selected="false"
+            onclick="selectBrand('varta')"
+            onmouseenter="selectBrand('varta')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">VARTA</span>
+            <span data-i18n="brand_origin_eu" class="mt-1 text-[11px] font-bold text-navy/55">أوروبية فاخرة</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
+          </button>
+
+          <button
+            type="button"
+            data-brand="amaron"
+            data-selected="false"
+            onclick="selectBrand('amaron')"
+            onmouseenter="selectBrand('amaron')"
+            class="brand-item group relative flex flex-col items-center justify-center py-7 px-3 text-center transition-colors hover:bg-navy/[0.03] focus:outline-none"
+          >
+            <span dir="ltr" class="bidi-ltr text-lg sm:text-xl font-black tracking-wider text-navy/70 group-hover:text-navy transition-colors">AMARON</span>
+            <span data-i18n="brand_origin_hd" class="mt-1 text-[11px] font-bold text-navy/55">تحمّل عالي</span>
+            <span class="brand-underline absolute bottom-0 inset-x-4 h-[2px] bg-cyanvolt-deep transition-transform duration-200 scale-x-0"></span>
+          </button>
+        </div>
+
+        <!-- Calm Dynamic Brand Detail Line (Updates on Hover/Tap) -->
+        <div class="reveal-item mt-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-2.5">
+              <span id="brand-detail-name" dir="ltr" class="bidi-ltr text-base font-black text-navy">HANKOOK</span>
+              <span class="h-3.5 w-px bg-navy/20" aria-hidden="true"></span>
+              <span id="brand-detail-tag" class="text-xs font-extrabold text-cyanvolt-deep">سيدان ودفع رباعي • كورية أصلية</span>
+            </div>
+            <p id="brand-detail-desc" class="mt-1.5 text-sm font-medium leading-relaxed text-navy/80">
+              أداء ثابت وتحمّل عالٍ لحرارة الصيف في قطر، مثالية للسيارات اليابانية والكورية مع عمر تشغيلي طويل وتقنية EFB.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-navy/10 pt-4 text-xs font-bold text-navy/80 md:border-t-0 md:pt-0">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyanvolt-deep" aria-hidden="true"></span>
+              <span data-i18n="brands_note_check">فحص دينامو مجاني قبل التركيب</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-yallared" aria-hidden="true"></span>
+              <span data-i18n="brands_note_install">تركيب احترافي في موقعك</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Interactive Quick Battery & Arrival Estimator (Light Band #F4F7FA + Clean Flat Surfaces) -->
-    <section id="estimator" class="bg-surface text-navy py-16 sm:py-24">
+    <!-- ====================================================================
+         LAYER 4: INTERACTIVE ESTIMATOR (Single Sculpted Soft-Skeuomorphism Card)
+         ==================================================================== -->
+    <section
+      id="estimator"
+      data-nav-theme="ice"
+      class="story-curtain z-[40] border-t border-navy/10 bg-ice-bright text-navy py-16 sm:py-20 lg:py-24"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-2xl">
+        <div class="reveal-item max-w-2xl">
           <p data-i18n="est_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">تقدير فوري</p>
-          <h2 data-i18n="est_title" class="mt-2 text-2xl leading-[1.35] font-black text-navy sm:text-3xl sm:leading-[1.35] lg:text-4xl lg:leading-[1.35]">
+          <h2 data-i18n="est_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl lg:text-4xl">
             احسب وقت الوصول والبطارية المناسبة لسيارتك
           </h2>
-          <p data-i18n="est_sub" class="mt-3 text-sm font-medium leading-relaxed text-[#475569] sm:text-base">
+          <p data-i18n="est_sub" class="mt-2.5 text-sm font-medium leading-relaxed text-navy/75 sm:text-base">
             اختر نوع سيارتك ومنطقتك في قطر لمعرفة وقت الوصول المتوقع وطلب الفني فوراً.
           </p>
         </div>
 
-        <!-- Clean 2-Column Flat Panel (1px Border #E2E8F0, No Puffy/Inset Shadows) -->
-        <div class="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch">
-          <!-- Selection Controls -->
-          <div class="rounded-xl border border-[#E2E8F0] bg-white p-6 sm:p-8 lg:col-span-7">
-            <!-- Step A: Car Type -->
-            <div>
-              <label data-i18n="est_car_label" class="block text-xs font-extrabold tracking-wide text-navy uppercase sm:text-sm">
-                01 / اختر نوع السيارة
-              </label>
-              <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                <button
-                  type="button"
-                  data-car="sedan"
-                  onclick="selectCar('sedan')"
-                  class="est-car-btn flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-bold transition-colors"
-                >
-                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-                  <span data-i18n="car_sedan">سيدان</span>
-                </button>
-                <button
-                  type="button"
-                  data-car="suv"
-                  onclick="selectCar('suv')"
-                  class="est-car-btn flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-bold transition-colors"
-                >
-                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-                  <span data-i18n-html="car_suv">دفع رباعي / <span dir="ltr" class="bidi-ltr">SUV</span></span>
-                </button>
-                <button
-                  type="button"
-                  data-car="luxury"
-                  onclick="selectCar('luxury')"
-                  class="est-car-btn flex items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-bold transition-colors"
-                >
-                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
-                  <span data-i18n="car_luxury">فاخرة / أوروبية</span>
-                </button>
-              </div>
-            </div>
+        <!-- The ONLY Sculpted Soft-Skeuomorphism Card on the Page -->
+        <div class="reveal-item estimator-sculpted mt-9 overflow-hidden rounded-2xl">
+          <div class="grid lg:grid-cols-12">
 
-            <!-- Step B: Area in Qatar (Balanced 3x2 + Full-Width Coverage Row) -->
-            <div class="mt-8 border-t border-[#E2E8F0] pt-7">
-              <label data-i18n="est_area_label" class="block text-xs font-extrabold tracking-wide text-navy uppercase sm:text-sm">
-                02 / اختر منطقتك في قطر
-              </label>
-              <div class="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                <button type="button" data-area="sadd" onclick="selectArea('sadd')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_sadd">السد</button>
-                <button type="button" data-area="lusail" onclick="selectArea('lusail')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_lusail">لوسيل</button>
-                <button type="button" data-area="westbay" onclick="selectArea('westbay')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_westbay">الخليج الغربي</button>
-                <button type="button" data-area="wakrah" onclick="selectArea('wakrah')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_wakrah">الوكرة</button>
-                <button type="button" data-area="rayyan" onclick="selectArea('rayyan')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_rayyan">الريان</button>
-                <button type="button" data-area="industrial" onclick="selectArea('industrial')" class="est-area-btn rounded-lg border px-3.5 py-2.5 text-xs font-bold transition-colors sm:text-sm" data-i18n="est_area_industrial">المنطقة الصناعية</button>
-                <button type="button" data-area="other" onclick="selectArea('other')" class="est-area-btn col-span-2 sm:col-span-3 flex items-center justify-between rounded-lg border px-4 py-2.5 text-xs font-bold transition-colors sm:text-sm">
-                  <span data-i18n="est_area_other">منطقة أخرى في قطر</span>
-                  <span data-i18n="est_area_other_hint" class="est-hint text-xs font-bold">تغطية شاملة</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Clean Deep Navy Result Card -->
-          <div class="flex flex-col justify-between rounded-xl bg-navy p-6 text-white sm:p-8 lg:col-span-5">
-            <div>
-              <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-                <span data-i18n="est_result_badge" class="text-xs font-extrabold tracking-wider text-electric uppercase">وقت الوصول المتوقع</span>
-                <svg class="h-4 w-4 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <!-- Left/Start Interactive Selector Panel -->
+            <div class="p-6 sm:p-8 lg:col-span-7">
+              <!-- Step 01: Car Type -->
+              <div>
+                <p data-i18n="est_car_label" class="text-xs font-extrabold tracking-wide text-navy/70">
+                  01 / اختر نوع السيارة
+                </p>
+                <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <button
+                    type="button"
+                    data-car="sedan"
+                    data-selected="false"
+                    onclick="selectCar('sedan')"
+                    class="est-car-btn est-option-btn rounded-xl px-4 py-3.5 text-start text-sm font-extrabold"
+                  >
+                    <span data-i18n="car_sedan" class="block">سيدان</span>
+                    <span dir="ltr" class="bidi-ltr est-sub-hint mt-0.5 block text-[11px] font-semibold opacity-70">Standard / EFB</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-car="suv"
+                    data-selected="false"
+                    onclick="selectCar('suv')"
+                    class="est-car-btn est-option-btn rounded-xl px-4 py-3.5 text-start text-sm font-extrabold"
+                  >
+                    <span data-i18n-html="car_suv" class="block">دفع رباعي / <span dir="ltr" class="bidi-ltr">SUV</span></span>
+                    <span dir="ltr" class="bidi-ltr est-sub-hint mt-0.5 block text-[11px] font-semibold opacity-70">High-CCA</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-car="luxury"
+                    data-selected="false"
+                    onclick="selectCar('luxury')"
+                    class="est-car-btn est-option-btn rounded-xl px-4 py-3.5 text-start text-sm font-extrabold"
+                  >
+                    <span data-i18n="car_luxury" class="block">فاخرة / أوروبية</span>
+                    <span dir="ltr" class="bidi-ltr est-sub-hint mt-0.5 block text-[11px] font-semibold opacity-70">AGM Varta / Bosch</span>
+                  </button>
+                </div>
               </div>
 
-              <div id="est-eta-text" class="mt-5 text-2xl font-black leading-[1.35] text-white sm:text-3xl sm:leading-[1.35] tabular-nums">
-                <span dir="ltr" class="bidi-ltr tabular-nums text-electric">20–30</span> دقيقة إلى السد
-              </div>
-
-              <p id="est-spec-text" class="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-                بطاريات أصلية قياسية و <span dir="ltr" class="bidi-ltr">EFB</span> مناسبة لسيارات السيدان مع فحص مجاني للدينامو.
-              </p>
-
-              <!-- Clean Flat Memory Saver Specification Line -->
-              <div class="mt-6 border-t border-white/10 pt-5">
-                <div class="flex items-start gap-3">
-                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
-                  <div class="text-xs leading-relaxed text-[#CBD5E1] sm:text-[13px]">
-                    <span data-i18n-html="est_memory_saver">
-                      حماية البرمجة بجهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr font-bold text-white">(Memory Saver)</span> أثناء التبديل للحفاظ على كمبيوتر السيارة وإعدادات الشاشة.
-                    </span>
-                  </div>
+              <!-- Step 02: Area -->
+              <div class="mt-7 border-t border-navy/10 pt-6">
+                <p data-i18n="est_area_label" class="text-xs font-extrabold tracking-wide text-navy/70">
+                  02 / اختر منطقتك في قطر
+                </p>
+                <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  <button type="button" data-area="sadd" data-selected="false" onclick="selectArea('sadd')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_sadd" class="block text-sm font-extrabold">السد</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">20–30 min</span>
+                  </button>
+                  <button type="button" data-area="lusail" data-selected="false" onclick="selectArea('lusail')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_lusail" class="block text-sm font-extrabold">لوسيل</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">25–35 min</span>
+                  </button>
+                  <button type="button" data-area="westbay" data-selected="false" onclick="selectArea('westbay')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_westbay" class="block text-sm font-extrabold">الخليج الغربي</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">20–30 min</span>
+                  </button>
+                  <button type="button" data-area="wakrah" data-selected="false" onclick="selectArea('wakrah')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_wakrah" class="block text-sm font-extrabold">الوكرة</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">25–40 min</span>
+                  </button>
+                  <button type="button" data-area="rayyan" data-selected="false" onclick="selectArea('rayyan')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_rayyan" class="block text-sm font-extrabold">الريان</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">20–35 min</span>
+                  </button>
+                  <button type="button" data-area="industrial" data-selected="false" onclick="selectArea('industrial')" class="est-area-btn est-option-btn rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_industrial" class="block text-sm font-extrabold">المنطقة الصناعية</span>
+                    <span dir="ltr" class="bidi-ltr tabular-nums est-hint mt-0.5 block text-[11px] font-bold opacity-75">20–30 min</span>
+                  </button>
+                  <button type="button" data-area="other" data-selected="false" onclick="selectArea('other')" class="est-area-btn est-option-btn col-span-2 sm:col-span-3 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-start">
+                    <span data-i18n="est_area_other" class="text-sm font-extrabold">منطقة أخرى في قطر</span>
+                    <span data-i18n="est_area_other_hint" class="est-hint text-[11px] font-bold opacity-75">تغطية شاملة</span>
+                  </button>
                 </div>
               </div>
             </div>
 
-            <a
-              id="est-wa-cta"
-              href="https://wa.me/97470032233"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-whatsapp px-5 py-3.5 text-sm font-bold text-white transition-colors hover:bg-whatsapp-hover sm:text-base"
-            >
-              <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-              <span data-i18n="est_cta_btn">اطلب عبر واتساب بهذه التفاصيل</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <!-- Deep Navy Live Result Panel with Crisp Thin SVG Progress Ring (15% -> 50% -> 100% / Check) -->
+            <div class="flex flex-col justify-between bg-navy p-6 text-white sm:p-8 lg:col-span-5">
+              <div>
+                <!-- Thin 3px SVG Progress Ring + Status -->
+                <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+                  <div class="relative flex h-14 w-14 flex-shrink-0 items-center justify-center">
+                    <svg class="h-14 w-14 -rotate-90" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                      <circle cx="28" cy="28" r="24" stroke="rgba(255,255,255,0.12)" stroke-width="3" />
+                      <circle
+                        id="est-ring-progress"
+                        cx="28"
+                        cy="28"
+                        r="24"
+                        stroke="#22BBFB"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-dasharray="150.796"
+                        stroke-dashoffset="128.177"
+                      />
+                    </svg>
+                    <!-- Bolt Icon (0-99%) -> Checkmark Icon (100%) -->
+                    <svg id="est-icon-bolt" class="absolute h-5 w-5 text-cyanvolt transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <svg id="est-icon-check" class="absolute h-5 w-5 text-whatsapp opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span data-i18n="est_result_badge" class="text-[11px] font-extrabold tracking-widest text-cyanvolt uppercase">وقت الوصول المتوقع</span>
+                      <span id="est-pct-label" dir="ltr" class="bidi-ltr tabular-nums text-[11px] font-black text-white/75">15%</span>
+                    </div>
+                    <p id="est-step-hint" data-i18n="est_hint_start" class="mt-0.5 text-xs font-semibold text-ice-slate/85">
+                      اختر نوع السيارة والمنطقة لتخصيص التقدير
+                    </p>
+                  </div>
+                </div>
 
-    <!-- 4. Features Section (Light Band #FFFFFF — Clean Open 2x2 Hairline Grid) -->
-    <section id="features" class="border-t border-[#E2E8F0] bg-white text-navy py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <!-- Sticky Header Column -->
-          <div class="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-            <p data-i18n="feat_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">مميزات الخدمة</p>
-            <h2 data-i18n="feat_title" class="mt-2 text-2xl leading-[1.35] font-black text-navy sm:text-3xl sm:leading-[1.35] lg:text-4xl lg:leading-[1.35]">
-              ليش تختار يلا فولت؟
-            </h2>
-            <p data-i18n="feat_sub" class="mt-4 text-sm font-medium leading-relaxed text-[#475569] sm:text-base">
-              نوفّر لك تجربة سريعة، موثوقة، ومريحة بدون ما تحتاج سطحة أو تضيع وقتك في الورش.
-            </p>
-          </div>
+                <!-- Dynamic Cross-Fade Output -->
+                <div id="est-output-wrap" class="est-crossfade mt-5">
+                  <p id="est-eta-text" class="text-2xl sm:text-3xl font-black leading-snug text-white">
+                    <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span> دقيقة إلى السد
+                  </p>
+                  <p id="est-spec-text" class="mt-3 text-sm font-medium leading-relaxed text-ice-slate">
+                    بطاريات أصلية قياسية و <span dir="ltr" class="bidi-ltr">EFB</span> مناسبة لسيارات السيدان مع فحص مجاني للدينامو.
+                  </p>
+                </div>
 
-          <!-- Open 2x2 Hairline Grid (No Cards, No Shadows) -->
-          <div class="lg:col-span-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-[#E2E8F0]">
-              <div class="border-b border-[#E2E8F0] py-7 sm:pe-8 sm:border-e">
-                <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black tracking-widest text-yallared-deep">01</span>
-                <h3 data-i18n="feat_1_title" class="mt-3 text-lg font-extrabold text-navy">وصول سريع لموقعك</h3>
-                <p data-i18n="feat_1_desc" class="mt-2 text-sm font-medium leading-relaxed text-[#475569]">
-                  نصلك أينما كنت في البيت، العمل، أو على الطريق.
-                </p>
+                <!-- Memory Saver Line -->
+                <div class="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-xs leading-relaxed text-ice-slate/85">
+                  <svg class="mt-0.5 h-4 w-4 flex-shrink-0 text-cyanvolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                  <p data-i18n-html="est_memory_saver">
+                    حماية البرمجة بجهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr font-bold text-white">(Memory Saver)</span> أثناء التبديل للحفاظ على كمبيوتر السيارة وإعدادات الشاشة.
+                  </p>
+                </div>
               </div>
 
-              <div class="border-b border-[#E2E8F0] py-7 sm:ps-8">
-                <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black tracking-widest text-yallared-deep">02</span>
-                <h3 data-i18n-html="feat_2_title" class="mt-3 text-lg font-extrabold text-navy">بطاريات أصلية <span dir="ltr" class="bidi-ltr tabular-nums">100%</span></h3>
-                <p data-i18n="feat_2_desc" class="mt-2 text-sm font-medium leading-relaxed text-[#475569]">
-                  متوفر لجميع أنواع السيارات (اليابانية، الكورية، الأمريكية، والأوروبية).
-                </p>
-              </div>
-
-              <div class="border-b sm:border-b-0 border-[#E2E8F0] py-7 sm:pe-8 sm:border-e">
-                <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black tracking-widest text-yallared-deep">03</span>
-                <h3 data-i18n="feat_3_title" class="mt-3 text-lg font-extrabold text-navy">فحص مجاني شامل</h3>
-                <p data-i18n="feat_3_desc" class="mt-2 text-sm font-medium leading-relaxed text-[#475569]">
-                  فحص البطارية القديمة والدينامو قبل التركيب للتأكد من المشكلة.
-                </p>
-              </div>
-
-              <div class="py-7 sm:ps-8">
-                <span dir="ltr" class="bidi-ltr tabular-nums text-xs font-black tracking-widest text-yallared-deep">04</span>
-                <h3 data-i18n="feat_4_title" class="mt-3 text-lg font-extrabold text-navy">ضمان حقيقي</h3>
-                <p data-i18n="feat_4_desc" class="mt-2 text-sm font-medium leading-relaxed text-[#475569]">
-                  ضمان شامل على البطارية مع فاتورة رسمية.
+              <!-- Pre-filled WhatsApp Dispatch CTA -->
+              <div class="mt-7">
+                <a
+                  id="est-wa-cta"
+                  href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-whatsapp px-5 py-3 text-sm font-extrabold text-white shadow-[0_8px_22px_rgba(22,163,74,0.28)] transition-colors hover:bg-whatsapp-hover"
+                >
+                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  <span data-i18n="est_cta_btn">اطلب عبر واتساب بهذه التفاصيل</span>
+                </a>
+                <p class="mt-2.5 text-center text-[11px] font-bold text-ice-slate/65">
+                  <span data-i18n="est_or_call">أو اتصل مباشرة:</span>
+                  <a href="tel:+97470032233" dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt hover:underline ms-1">+974 7003 2233</a>
                 </p>
               </div>
             </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. How It Works (Deep Midnight Navy #061E40 — Clean Connected Stepper Without Card Boxes) -->
-    <section id="how-it-works" class="bg-navy text-white py-16 sm:py-24">
+    <!-- ====================================================================
+         LAYER 5: HOW IT WORKS (Rising Deep Navy + Scroll-Driven Electric Cyan Path)
+         ==================================================================== -->
+    <section
+      id="how-it-works"
+      data-nav-theme="navy"
+      class="story-curtain story-curtain-dark z-[50] border-t border-white/10 bg-navy text-white py-20 sm:py-24 lg:py-28"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <p data-i18n="steps_eyebrow" class="text-xs font-extrabold tracking-widest text-electric uppercase">بكل سهولة</p>
-          <h2 data-i18n-html="steps_title" class="mt-2 text-2xl leading-[1.35] font-black text-white sm:text-3xl sm:leading-[1.35] lg:text-4xl lg:leading-[1.35]">
+        <div class="reveal-item max-w-2xl">
+          <p data-i18n="steps_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">بكل سهولة</p>
+          <h2 data-i18n-html="steps_title" class="mt-2 text-2xl leading-[1.32] font-black text-white sm:text-3xl lg:text-4xl">
             كيف تطلب الخدمة في <span dir="ltr" class="bidi-ltr tabular-nums">3</span> خطوات؟
           </h2>
         </div>
 
-        <div class="relative mt-12">
-          <div class="pointer-events-none hidden md:block absolute top-5 left-0 right-0 h-px bg-white/15" aria-hidden="true"></div>
-          <div class="pointer-events-none md:hidden absolute top-5 bottom-5 rtl:right-5 ltr:left-5 w-px bg-white/15" aria-hidden="true"></div>
+        <!-- Desktop Horizontal Scroll-Driven Electric Cyan Path (md+) -->
+        <div class="relative mt-14">
+          <div class="pointer-events-none hidden md:block absolute top-6 inset-x-10 h-6" aria-hidden="true">
+            <svg class="h-full w-full overflow-visible" viewBox="0 0 1000 24" preserveAspectRatio="none" fill="none">
+              <line x1="0" y1="12" x2="1000" y2="12" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+              <line
+                id="steps-path-desktop"
+                x1="1000"
+                y1="12"
+                x2="0"
+                y2="12"
+                stroke="#22BBFB"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-dasharray="1000"
+                stroke-dashoffset="1000"
+              />
+            </svg>
+          </div>
 
-          <ol class="grid gap-10 md:grid-cols-3 md:gap-8">
-            <li class="relative flex gap-5 md:flex-col md:gap-6">
-              <div class="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-electric bg-navy text-sm font-black text-electric tabular-nums">
-                01
+          <!-- Mobile Vertical Scroll-Driven Electric Cyan Path (< md) -->
+          <div class="pointer-events-none md:hidden absolute top-6 bottom-6 start-5 w-6" aria-hidden="true">
+            <svg class="h-full w-full overflow-visible" viewBox="0 0 24 400" preserveAspectRatio="none" fill="none">
+              <line x1="12" y1="0" x2="12" y2="400" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+              <line
+                id="steps-path-mobile"
+                x1="12"
+                y1="0"
+                x2="12"
+                y2="400"
+                stroke="#22BBFB"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-dasharray="400"
+                stroke-dashoffset="400"
+              />
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-10">
+            <!-- Step 1 -->
+            <div class="step-node relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.05">
+              <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-cyanvolt/50 bg-navy-deep text-sm font-black text-cyanvolt tabular-nums transition-all duration-300">
+                <span dir="ltr" class="bidi-ltr">01</span>
               </div>
               <div class="pt-1 md:pt-0">
                 <h3 data-i18n="step_1_title" class="text-lg font-extrabold text-white">أرسل موقعك ونوع سيارتك</h3>
-                <p data-i18n-html="step_1_desc" class="mt-2 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                <p data-i18n-html="step_1_desc" class="mt-2 text-sm leading-relaxed text-ice-slate/85">
                   اضغط على زر الواتساب وأرسل لنا موقعك <span dir="ltr" class="bidi-ltr">(Location)</span> ونوع سيارتك.
                 </p>
               </div>
-            </li>
+            </div>
 
-            <li class="relative flex gap-5 md:flex-col md:gap-6">
-              <div class="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-electric bg-navy text-sm font-black text-electric tabular-nums">
-                02
+            <!-- Step 2 -->
+            <div class="step-node relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.45">
+              <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-deep text-sm font-black text-ice-slate tabular-nums transition-all duration-300">
+                <span dir="ltr" class="bidi-ltr">02</span>
               </div>
               <div class="pt-1 md:pt-0">
                 <h3 data-i18n="step_2_title" class="text-lg font-extrabold text-white">تأكيد السعر وانطلاق الفني</h3>
-                <p data-i18n="step_2_desc" class="mt-2 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                <p data-i18n="step_2_desc" class="mt-2 text-sm leading-relaxed text-ice-slate/85">
                   نحدد لك البطارية المناسبة والسعر فوراً ونرسل أقرب فني.
                 </p>
               </div>
-            </li>
+            </div>
 
-            <li class="relative flex gap-5 md:flex-col md:gap-6">
-              <div class="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-electric bg-navy text-sm font-black text-electric tabular-nums">
-                03
+            <!-- Step 3 -->
+            <div class="step-node relative flex items-start gap-5 md:flex-col md:gap-6" data-step-threshold="0.82">
+              <div class="step-badge relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-white/20 bg-navy-deep text-sm font-black text-ice-slate tabular-nums transition-all duration-300">
+                <span dir="ltr" class="bidi-ltr">03</span>
               </div>
               <div class="pt-1 md:pt-0">
                 <h3 data-i18n="step_3_title" class="text-lg font-extrabold text-white">فحص وتركيب في موقعك</h3>
-                <p data-i18n="step_3_desc" class="mt-2 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+                <p data-i18n="step_3_desc" class="mt-2 text-sm leading-relaxed text-ice-slate/85">
                   فحص وتركيب البطارية في مكانك خلال دقائق.
                 </p>
               </div>
-            </li>
-          </ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Coverage, Direct Contact & Payment Strip (Deep Midnight Navy #061E40) -->
-    <section id="coverage" class="border-t border-white/10 bg-navy text-white py-16 sm:py-24">
+    <!-- ====================================================================
+         LAYER 6: INTERACTIVE COVERAGE + WARRANTY + DOHA REVIEWS (Ice White #F4F7FA)
+         ==================================================================== -->
+    <section
+      id="coverage"
+      data-nav-theme="ice"
+      class="story-curtain z-[60] border-t border-navy/10 bg-ice-bright text-navy py-16 sm:py-20 lg:py-24"
+    >
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
 
-          <!-- Right Column (RTL): Flat 2-Column Coverage Index + Hours -->
+        <!-- Part A: Interactive Coverage Areas & Dynamic Area Dispatch Readout -->
+        <div class="reveal-item grid gap-10 lg:grid-cols-12 lg:items-start">
           <div class="lg:col-span-7">
-            <p data-i18n="cov_eyebrow" class="text-xs font-extrabold tracking-widest text-electric uppercase">نطاق الخدمة</p>
-            <h2 data-i18n="cov_title" class="mt-2 text-2xl leading-[1.35] font-black text-white sm:text-3xl sm:leading-[1.35] lg:text-4xl lg:leading-[1.35]">
+            <p data-i18n="cov_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">نطاق الخدمة</p>
+            <h2 data-i18n="cov_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl lg:text-4xl">
               مناطق التغطية والتواصل
             </h2>
-            <p data-i18n="cov_desc" class="mt-3 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
+            <p data-i18n="cov_desc" class="mt-3 max-w-xl text-sm font-medium leading-relaxed text-navy/75">
               فنيونا منتشرون في الدوحة وكافة المناطق الحيوية لنصلك بأسرع وقت ممكن أينما تعطلت سيارتك:
             </p>
 
-            <!-- Flat 2-Column Grid with 1px Hairline Dividers -->
-            <div class="mt-6 grid grid-cols-2 border-t border-white/10">
-              <div class="flex items-center justify-between border-b border-e border-white/10 py-3.5 pe-4 text-sm font-bold text-white">
+            <!-- Interactive Area Selector Grid (Click any area to update live ETA & custom WhatsApp CTA) -->
+            <div class="mt-6 flex flex-wrap gap-2.5" role="group" aria-label="Coverage Areas">
+              <button type="button" data-cov-area="doha" data-selected="true" onclick="selectCoverageArea('doha')" class="cov-area-chip rounded-lg border border-navy bg-navy px-4 py-2 text-xs sm:text-sm font-extrabold text-white transition-all">
                 <span data-i18n="area_doha">الدوحة</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-white/10 py-3.5 ps-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="sadd" data-selected="false" onclick="selectCoverageArea('sadd')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_sadd">السد</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-e border-white/10 py-3.5 pe-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="rayyan" data-selected="false" onclick="selectCoverageArea('rayyan')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_rayyan">الريان</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-white/10 py-3.5 ps-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="wakrah" data-selected="false" onclick="selectCoverageArea('wakrah')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_wakrah">الوكرة</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-e border-white/10 py-3.5 pe-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="lusail" data-selected="false" onclick="selectCoverageArea('lusail')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_lusail">لوسيل</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-white/10 py-3.5 ps-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="khor" data-selected="false" onclick="selectCoverageArea('khor')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_khor">الخور</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-e border-white/10 py-3.5 pe-4 text-sm font-bold text-white">
+              </button>
+              <button type="button" data-cov-area="industrial" data-selected="false" onclick="selectCoverageArea('industrial')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_ind">المنطقة الصناعية</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-electric" aria-hidden="true"></span>
-              </div>
-              <div class="flex items-center justify-between border-b border-white/10 py-3.5 ps-4 text-sm font-extrabold text-electric">
+              </button>
+              <button type="button" data-cov-area="all" data-selected="false" onclick="selectCoverageArea('all')" class="cov-area-chip rounded-lg border border-navy/15 bg-white px-4 py-2 text-xs sm:text-sm font-extrabold text-navy transition-all hover:border-cyanvolt-deep">
                 <span data-i18n="area_all">وجميع مناطق قطر</span>
-                <span class="h-1.5 w-1.5 rounded-full bg-yallared" aria-hidden="true"></span>
-              </div>
-            </div>
-
-            <div class="mt-5 flex items-center gap-2.5 text-sm font-semibold text-[#CBD5E1]">
-              <svg class="h-4 w-4 text-electric flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span data-i18n="hours_text">ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)</span>
+              </button>
             </div>
           </div>
 
-          <!-- Left Column (RTL): Clean Flat Emergency Panel -->
-          <div class="lg:col-span-5">
-            <div class="rounded-xl border border-white/10 bg-navy-deep p-6 sm:p-8">
-              <div class="flex items-center gap-2 text-xs font-extrabold tracking-wider text-yallared uppercase">
-                <span class="h-2 w-2 rounded-full bg-yallared" aria-hidden="true"></span>
-                <span data-i18n="contact_eyebrow">طلب طوارئ فوري</span>
-              </div>
-              <h3 data-i18n="contact_title" class="mt-3 text-xl font-black text-white sm:text-2xl">تحتاج بطارية الآن؟</h3>
-              <p data-i18n="contact_desc" class="mt-2 text-sm leading-relaxed text-[#CBD5E1]">
-                تواصل معنا مباشرة وسيتوجه إليك أقرب فني فوراً مع البطارية المناسبة لسيارتك.
+          <!-- Dynamic Area Dispatch Readout (Clean Hairline Panel) -->
+          <div class="lg:col-span-5 lg:border-s lg:border-navy/12 lg:ps-8">
+            <p data-i18n="cov_live_eyebrow" class="text-[11px] font-extrabold tracking-widest text-cyanvolt-deep uppercase">
+              زمن الوصول المتوقع للمنطقة المختارة
+            </p>
+            <div class="mt-2 flex items-baseline justify-between gap-4">
+              <h3 id="cov-selected-name" class="text-xl sm:text-2xl font-black text-navy">الدوحة</h3>
+              <p id="cov-selected-eta" class="text-xl sm:text-2xl font-black text-cyanvolt-deep">
+                <span dir="ltr" class="bidi-ltr tabular-nums">20–30</span> <span class="text-sm font-extrabold text-navy">دقيقة</span>
               </p>
+            </div>
+            <p id="cov-selected-note" class="mt-2 text-xs sm:text-sm font-medium leading-relaxed text-navy/75">
+              أقرب سيارة خدمة متنقلة جاهزة للانطلاق إلى الدوحة مع بطاريات أصلية وفحص مجاني للدينامو.
+            </p>
 
-              <div class="mt-6 flex flex-col gap-3">
-                <a
-                  data-wa-link
-                  href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-whatsapp px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-whatsapp-hover"
-                >
-                  <svg class="h-5 w-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                  <span data-i18n="cta_wa">راسلنا على واتساب الآن</span>
-                </a>
-
-                <a
-                  href="tel:+97470032233"
-                  class="inline-flex w-full items-center justify-center gap-2.5 rounded-lg border border-white/[0.22] bg-transparent px-6 py-3.5 text-base font-bold text-white transition-colors hover:border-electric hover:text-electric"
-                >
-                  <svg class="h-5 w-5 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  <span class="flex items-center gap-1.5">
-                    <span data-i18n="contact_call_label">اتصال مباشر:</span>
-                    <span dir="ltr" class="bidi-ltr font-extrabold tabular-nums">+974 7003 2233</span>
-                  </span>
-                </a>
-              </div>
+            <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
+              <a
+                id="cov-wa-cta"
+                href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%81%D9%86%D9%8A%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AF%D9%88%D8%AD%D8%A9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white transition-colors hover:bg-whatsapp-hover"
+              >
+                <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                <span id="cov-wa-cta-label">اطلب الفني إلى الدوحة</span>
+              </a>
+              <a
+                href="tel:+97470032233"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-navy transition-colors hover:border-navy"
+              >
+                <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
+              </a>
             </div>
           </div>
-
         </div>
 
-        <!-- Unified Payment & Warranty Strip (Flat 1px Top Divider, No Wrapper Box) -->
-        <div class="mt-14 border-t border-white/10 pt-7">
-          <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs sm:text-sm">
-              <span data-i18n="pay_label" class="font-extrabold text-electric">طرق الدفع:</span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
-                <span data-i18n="pay_cash">نقداً</span>
-              </span>
-              <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-                <span data-i18n="pay_pos">بطاقة / جهاز دفع متنقل</span>
-              </span>
-              <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-                <span dir="ltr" class="bidi-ltr">Apple Pay</span>
-              </span>
-              <span class="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true"></span>
-              <span class="inline-flex items-center gap-1.5 font-semibold text-slate-200">
-                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                <span data-i18n="pay_fawran">فوران</span>
-              </span>
-            </div>
+        <!-- Part B: Official Warranty & Payment Methods Hairline Strip -->
+        <div class="reveal-item mt-12 grid gap-4 border-y border-navy/12 py-6 md:grid-cols-3 md:items-center">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-cyanvolt-deep flex-shrink-0" aria-hidden="true"></span>
+            <p data-i18n-html="cov_warranty_line" class="text-xs sm:text-sm font-extrabold text-navy">
+              فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt-deep">12–24</span> شهراً
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="h-2 w-2 rounded-full bg-navy flex-shrink-0" aria-hidden="true"></span>
+            <p data-i18n-html="footer_pay_list" class="text-xs sm:text-sm font-bold text-navy/80">
+              نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
+            </p>
+          </div>
+          <div class="flex items-center gap-2.5 md:justify-end">
+            <span class="h-2 w-2 rounded-full bg-whatsapp flex-shrink-0" aria-hidden="true"></span>
+            <p data-i18n="hours_text" class="text-xs font-bold text-navy/75">
+              ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)
+            </p>
+          </div>
+        </div>
 
-            <div class="inline-flex items-center gap-2 text-xs font-extrabold text-white sm:text-sm">
-              <svg class="h-4 w-4 flex-shrink-0 text-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg>
-              <span data-i18n-html="pay_warranty" class="whitespace-nowrap">فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums text-electric">12–24</span> شهراً</span>
-            </div>
+        <!-- Part C: Real Doha Driver Reviews (Open Editorial Columns with 1px Hairlines) -->
+        <div id="reviews" class="mt-14">
+          <div class="reveal-item">
+            <p data-i18n="rev_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">آراء عملائنا</p>
+            <h3 data-i18n="rev_title" class="mt-2 text-2xl leading-[1.32] font-black text-navy sm:text-3xl">
+              تقييمات السائقين في الدوحة
+            </h3>
+          </div>
+
+          <div class="reveal-item mt-8 grid grid-cols-1 divide-y divide-navy/12 border-t border-navy/12 md:grid-cols-3 md:divide-y-0 md:divide-x md:rtl:divide-x-reverse">
+            <!-- Review 1 -->
+            <article class="flex flex-col justify-between py-7 md:py-8 md:pe-8">
+              <div>
+                <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p data-i18n-html="rev_1_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  "السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال <span dir="ltr" class="bidi-ltr tabular-nums">25</span> دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-xs">
+                <span data-i18n="rev_1_name" class="font-extrabold text-navy">خالد المنصوري</span>
+                <span data-i18n="rev_1_area" class="font-semibold text-navy/60">لوسيل</span>
+              </div>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="flex flex-col justify-between py-7 md:py-8 md:px-8">
+              <div>
+                <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p data-i18n="rev_2_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  "أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-xs">
+                <span data-i18n="rev_2_name" class="font-extrabold text-navy">طارق الكواري</span>
+                <span data-i18n="rev_2_area" class="font-semibold text-navy/60">السد</span>
+              </div>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="flex flex-col justify-between py-7 md:py-8 md:ps-8">
+              <div>
+                <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p data-i18n-html="rev_3_text" class="mt-4 text-sm font-medium leading-relaxed text-navy/80 sm:text-[15px]">
+                  "تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-xs">
+                <span data-i18n="rev_3_name" class="font-extrabold text-navy">عمر السليطي</span>
+                <span data-i18n="rev_3_area" class="font-semibold text-navy/60">الوكرة</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Customer Reviews (Light Band #F4F7FA — Open Editorial Columns with 1px Dividers) -->
-    <section id="reviews" class="bg-surface text-navy py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <p data-i18n="rev_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">آراء عملائنا</p>
-          <h2 data-i18n="rev_title" class="mt-2 text-2xl leading-[1.35] font-black text-navy sm:text-3xl sm:leading-[1.35] lg:text-4xl lg:leading-[1.35]">
-            تقييمات السائقين في الدوحة
+    <!-- ====================================================================
+         LAYER 7: FAQ ACCORDION + BALANCED 3-COLUMN FOOTER (Deepest Navy #031024)
+         ==================================================================== -->
+    <section
+      id="faq"
+      data-nav-theme="navy"
+      class="story-curtain story-curtain-dark z-[70] border-t border-white/10 bg-navy-abyss text-white pt-16 sm:pt-20 lg:pt-24 pb-24 md:pb-10"
+    >
+      <!-- FAQ Part -->
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="reveal-item">
+          <p data-i18n="faq_eyebrow" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">الأسئلة الشائعة</p>
+          <h2 data-i18n="faq_title" class="mt-2 text-2xl leading-[1.32] font-black text-white sm:text-3xl lg:text-4xl">
+            أسئلة تهمك قبل الطلب
           </h2>
         </div>
 
-        <div class="mt-10 grid grid-cols-1 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0] md:grid-cols-3 md:divide-y-0 md:divide-x rtl:md:divide-x-reverse">
-          <article class="flex flex-col justify-between py-7 md:py-8 md:pe-8">
-            <div>
-              <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <p data-i18n-html="rev_1_text" class="mt-4 text-sm font-medium leading-relaxed text-[#334155] sm:text-[15px]">
-                "السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال <span dir="ltr" class="bidi-ltr tabular-nums">25</span> دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"
-              </p>
-            </div>
-            <div class="mt-6 flex items-center justify-between text-xs">
-              <span data-i18n="rev_1_name" class="font-extrabold text-navy">خالد المنصوري</span>
-              <span data-i18n="rev_1_area" class="font-semibold text-[#475569]">لوسيل</span>
-            </div>
-          </article>
-
-          <article class="flex flex-col justify-between py-7 md:py-8 md:px-8">
-            <div>
-              <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <p data-i18n="rev_2_text" class="mt-4 text-sm font-medium leading-relaxed text-[#334155] sm:text-[15px]">
-                "أسرع خدمة في السد. فحصوا البطارية القديمة والدينامو مجاناً قبل التبديل، والدفع كان بالبطاقة عند السيارة بكل سهولة. أنصح فيهم بقوة."
-              </p>
-            </div>
-            <div class="mt-6 flex items-center justify-between text-xs">
-              <span data-i18n="rev_2_name" class="font-extrabold text-navy">طارق الكواري</span>
-              <span data-i18n="rev_2_area" class="font-semibold text-[#475569]">السد</span>
-            </div>
-          </article>
-
-          <article class="flex flex-col justify-between py-7 md:py-8 md:ps-8">
-            <div>
-              <div class="flex items-center gap-0.5 text-navy" aria-label="5 out of 5 stars">
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              <p data-i18n-html="rev_3_text" class="mt-4 text-sm font-medium leading-relaxed text-[#334155] sm:text-[15px]">
-                "تعامل احترافي وسعر واضح من البداية بدون أي رسوم مخفية. وصلوني الوكرة خلال نص ساعة وركبوا بطارية أمارون أصلية مع ضمان رسمي."
-              </p>
-            </div>
-            <div class="mt-6 flex items-center justify-between text-xs">
-              <span data-i18n="rev_3_name" class="font-extrabold text-navy">عمر السليطي</span>
-              <span data-i18n="rev_3_area" class="font-semibold text-[#475569]">الوكرة</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Clean Flat FAQ Accordion (Light Band #FFFFFF — 1px Hairline Dividers Only) -->
-    <section id="faq" class="border-t border-[#E2E8F0] bg-white text-navy py-16 sm:py-24">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6">
-        <div>
-          <p data-i18n="faq_eyebrow" class="text-xs font-extrabold tracking-widest text-yallared-deep uppercase">الأسئلة الشائعة</p>
-          <h2 data-i18n="faq_title" class="mt-2 text-2xl leading-[1.35] font-black text-navy sm:text-3xl sm:leading-[1.35]">أسئلة تهمك قبل الطلب</h2>
-        </div>
-
-        <div class="mt-9 border-y border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+        <div class="reveal-item mt-9 border-y border-white/10 divide-y divide-white/10">
+          <!-- FAQ 1 -->
           <div class="faq-item" data-open="false">
             <button
               type="button"
               onclick="toggleFaq(0)"
               aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-navy transition-colors hover:text-navy-hover sm:text-base"
+              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
             >
               <span data-i18n="faq_1_q">كم مدة الضمان على البطاريات؟</span>
-              <svg class="h-4 w-4 flex-shrink-0 text-navy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                <line x1="2" y1="8" x2="14" y2="8" />
-                <line class="faq-plus-v" x1="8" y1="2" x2="8" y2="14" />
+              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                <line x1="8" y1="2.5" x2="8" y2="13.5" />
               </svg>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-i18n-html="faq_1_a" class="pb-5 text-sm font-medium leading-relaxed text-[#475569]">
-                  نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.
+                <p data-i18n-html="faq_1_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                  نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.
                 </p>
               </div>
             </div>
           </div>
 
+          <!-- FAQ 2 -->
           <div class="faq-item" data-open="false">
             <button
               type="button"
               onclick="toggleFaq(1)"
               aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-navy transition-colors hover:text-navy-hover sm:text-base"
+              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
             >
               <span data-i18n="faq_2_q">هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟</span>
-              <svg class="h-4 w-4 flex-shrink-0 text-navy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                <line x1="2" y1="8" x2="14" y2="8" />
-                <line class="faq-plus-v" x1="8" y1="2" x2="8" y2="14" />
+              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                <line x1="8" y1="2.5" x2="8" y2="13.5" />
               </svg>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-i18n-html="faq_2_a" class="pb-5 text-sm font-medium leading-relaxed text-[#475569]">
-                  لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.
+                <p data-i18n-html="faq_2_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                  لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr text-white">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.
                 </p>
               </div>
             </div>
           </div>
 
+          <!-- FAQ 3 -->
           <div class="faq-item" data-open="false">
             <button
               type="button"
               onclick="toggleFaq(2)"
               aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-navy transition-colors hover:text-navy-hover sm:text-base"
+              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
             >
               <span data-i18n="faq_3_q">هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟</span>
-              <svg class="h-4 w-4 flex-shrink-0 text-navy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                <line x1="2" y1="8" x2="14" y2="8" />
-                <line class="faq-plus-v" x1="8" y1="2" x2="8" y2="14" />
+              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                <line x1="8" y1="2.5" x2="8" y2="13.5" />
               </svg>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-i18n="faq_3_a" class="pb-5 text-sm font-medium leading-relaxed text-[#475569]">
+                <p data-i18n="faq_3_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
                   نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.
                 </p>
               </div>
             </div>
           </div>
 
+          <!-- FAQ 4 -->
           <div class="faq-item" data-open="false">
             <button
               type="button"
               onclick="toggleFaq(3)"
               aria-expanded="false"
-              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-navy transition-colors hover:text-navy-hover sm:text-base"
+              class="flex w-full items-center justify-between gap-4 py-5 text-start text-sm font-extrabold text-white transition-colors hover:text-cyanvolt sm:text-base"
             >
               <span data-i18n="faq_4_q">ما هي طرق الدفع المتاحة عندكم؟</span>
-              <svg class="h-4 w-4 flex-shrink-0 text-navy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
-                <line x1="2" y1="8" x2="14" y2="8" />
-                <line class="faq-plus-v" x1="8" y1="2" x2="8" y2="14" />
+              <svg class="faq-icon-plus h-4 w-4 flex-shrink-0 text-ice-slate" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <line x1="2.5" y1="8" x2="13.5" y2="8" />
+                <line x1="8" y1="2.5" x2="8" y2="13.5" />
               </svg>
             </button>
             <div class="faq-panel">
               <div class="faq-panel-inner">
-                <p data-i18n-html="faq_4_a" class="pb-5 text-sm font-medium leading-relaxed text-[#475569]">
-                  نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr">(POS)</span>، و <span dir="ltr" class="bidi-ltr">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).
+                <p data-i18n-html="faq_4_a" class="pb-5 text-sm font-medium leading-relaxed text-ice-slate/85">
+                  نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr text-white">(POS)</span>، و <span dir="ltr" class="bidi-ltr text-white">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).
                 </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <!-- 9. Clean 3-Column Footer (Deep Midnight Navy #04152E) -->
-  <footer class="border-t border-white/10 bg-navy-deep text-white pt-14 pb-24 md:pb-10">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <div class="grid gap-10 pb-12 md:grid-cols-12">
-        <!-- Column 1: Brand Title + Summary + 24/7 -->
-        <div class="md:col-span-5">
-          <a href="#" class="inline-block text-lg font-black tracking-wide text-white" data-i18n-html="footer_brand_html">
-            يلا فولت <span class="text-yallared">|</span> <span dir="ltr" class="bidi-ltr text-electric">Yalla Volt</span>
-          </a>
-          <p data-i18n="footer_desc" class="mt-3 max-w-sm text-sm leading-relaxed text-[#CBD5E1]">
-            خدمة متنقلة متخصصة في توصيل وفحص وتركيب بطاريات السيارات الأصلية في الدوحة وجميع مناطق قطر مع ضمان معتمد وفاتورة رسمية.
-          </p>
-          <div class="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-electric">
-            <span class="h-1.5 w-1.5 rounded-full bg-yallared" aria-hidden="true"></span>
-            <span data-i18n-html="footer_hours">متاحون <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> على مدار الساعة في جميع مناطق قطر</span>
-          </div>
-        </div>
-
-        <!-- Column 2: Quick Links -->
-        <div class="md:col-span-3">
-          <h3 data-i18n="footer_links_title" class="text-xs font-extrabold tracking-widest text-electric uppercase">روابط سريعة</h3>
-          <ul class="mt-4 space-y-2.5 text-sm font-semibold text-[#CBD5E1]">
-            <li><a href="#estimator" data-i18n="nav_link_est" class="transition-colors hover:text-white">تقدير فوري</a></li>
-            <li><a href="#features" data-i18n="nav_link_feat" class="transition-colors hover:text-white">المميزات</a></li>
-            <li><a href="#how-it-works" data-i18n="footer_link_steps" class="transition-colors hover:text-white">خطوات الطلب</a></li>
-            <li><a href="#coverage" data-i18n="nav_link_cov" class="transition-colors hover:text-white">مناطق التغطية</a></li>
-            <li><a href="#reviews" data-i18n="footer_link_rev" class="transition-colors hover:text-white">آراء العملاء</a></li>
-            <li><a href="#faq" data-i18n="nav_link_faq" class="transition-colors hover:text-white">الأسئلة الشائعة</a></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Direct Contact & Payments -->
-        <div class="md:col-span-4">
-          <h3 data-i18n="footer_contact_title" class="text-xs font-extrabold tracking-widest text-electric uppercase">التواصل المباشر</h3>
-          <div class="mt-4 flex flex-col gap-3">
-            <a
-              href="tel:+97470032233"
-              class="inline-flex items-center gap-2.5 text-base font-extrabold text-white transition-colors hover:text-electric"
-            >
-              <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
+      <!-- Footer Part (Integrated inside Layer 7) -->
+      <footer class="mx-auto mt-16 max-w-6xl border-t border-white/10 px-4 pt-14 sm:px-6">
+        <div class="grid gap-10 pb-12 md:grid-cols-12">
+          <!-- Column 1: Brand + Hours -->
+          <div class="md:col-span-5">
+            <a href="#hero" class="inline-flex items-center">
+              <img src="images/logo-main.png" alt="يلا فولت | Yalla Volt" class="h-10 w-auto object-contain" />
             </a>
+            <p data-i18n="footer_desc" class="mt-4 max-w-sm text-sm leading-relaxed text-ice-slate/85">
+              خدمة متنقلة متخصصة في توصيل وفحص وتركيب بطاريات السيارات الأصلية في الدوحة وجميع مناطق قطر مع ضمان معتمد وفاتورة رسمية.
+            </p>
+            <div class="mt-4 inline-flex items-center gap-2 text-xs font-extrabold text-cyanvolt">
+              <span class="h-1.5 w-1.5 rounded-full bg-whatsapp" aria-hidden="true"></span>
+              <span data-i18n-html="footer_hours">متاحون <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> على مدار الساعة في جميع مناطق قطر</span>
+            </div>
+          </div>
 
-            <div>
+          <!-- Column 2: Quick Links -->
+          <div class="md:col-span-3">
+            <h3 data-i18n="footer_links_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">روابط سريعة</h3>
+            <ul class="mt-4 space-y-2.5 text-sm font-semibold text-ice-slate/85">
+              <li><a href="#promise" data-i18n="nav_link_promise" class="transition-colors hover:text-white">السرعة والضمان</a></li>
+              <li><a href="#brands" data-i18n="nav_link_brands" class="transition-colors hover:text-white">الماركات</a></li>
+              <li><a href="#estimator" data-i18n="nav_link_est" class="transition-colors hover:text-white">تقدير فوري</a></li>
+              <li><a href="#how-it-works" data-i18n="footer_link_steps" class="transition-colors hover:text-white">خطوات الطلب</a></li>
+              <li><a href="#coverage" data-i18n="nav_link_cov" class="transition-colors hover:text-white">مناطق التغطية</a></li>
+              <li><a href="#reviews" data-i18n="footer_link_rev" class="transition-colors hover:text-white">آراء العملاء</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Direct Contact (BOTH Phone & WhatsApp Explicit) + Payments -->
+          <div class="md:col-span-4">
+            <h3 data-i18n="footer_contact_title" class="text-xs font-extrabold tracking-widest text-cyanvolt uppercase">التواصل المباشر</h3>
+            <div class="mt-4 flex flex-col gap-3">
+              <a
+                href="tel:+97470032233"
+                class="inline-flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:border-cyanvolt"
+              >
+                <span class="inline-flex items-center gap-2">
+                  <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span data-i18n="cta_call">اتصال مباشر</span>
+                </span>
+                <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">+974 7003 2233</span>
+              </a>
+
               <a
                 data-wa-link
                 href="https://wa.me/97470032233"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-whatsapp-hover sm:text-sm"
+                class="inline-flex items-center justify-between gap-3 rounded-xl bg-whatsapp px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-whatsapp-hover"
               >
-                <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                <span data-i18n="footer_wa">تواصل عبر واتساب</span>
+                <span class="inline-flex items-center gap-2">
+                  <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  <span data-i18n="footer_wa">تواصل عبر واتساب</span>
+                </span>
+                <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
               </a>
-            </div>
 
-            <div class="mt-2 border-t border-white/10 pt-3">
-              <p data-i18n="footer_pay_label" class="text-[11px] font-bold text-[#CBD5E1]/75">طرق الدفع المعتمدة:</p>
-              <p data-i18n-html="footer_pay_list" class="mt-1 text-xs font-semibold text-white">
-                نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
-              </p>
-              <p data-i18n-html="pay_warranty" class="mt-1.5 text-xs font-bold text-electric">
-                فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً
-              </p>
+              <div class="mt-2 border-t border-white/10 pt-3">
+                <p data-i18n="footer_pay_label" class="text-[11px] font-bold text-ice-slate/65">طرق الدفع المعتمدة:</p>
+                <p data-i18n-html="footer_pay_list" class="mt-1 text-xs font-semibold text-white">
+                  نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران
+                </p>
+                <p data-i18n-html="pay_warranty" class="mt-1.5 text-xs font-bold text-cyanvolt">
+                  فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Copyright Line -->
-      <div class="border-t border-white/10 pt-6 text-center text-xs text-[#CBD5E1]/75 sm:flex sm:items-center sm:justify-between sm:text-start">
-        <p data-i18n-html="footer_copy">
-          © <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> يلا فولت - قطر. جميع الحقوق محفوظة.
-        </p>
-        <p dir="ltr" class="mt-2 sm:mt-0 text-[#CBD5E1]/50 font-semibold">yalla-volt.qa</p>
-      </div>
-    </div>
-  </footer>
+        <!-- Bottom Copyright + Smooth Back to Top -->
+        <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-ice-slate/70 sm:flex-row">
+          <p data-i18n-html="footer_copy">
+            © <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> يلا فولت - قطر. جميع الحقوق محفوظة.
+          </p>
+          <div class="flex items-center gap-5">
+            <span dir="ltr" class="bidi-ltr font-semibold text-ice-slate/50">yalla-volt.qa</span>
+            <button
+              type="button"
+              onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+              class="inline-flex items-center gap-1.5 font-extrabold text-cyanvolt transition-colors hover:text-white focus:outline-none"
+            >
+              <span data-i18n="back_to_top">العودة للأعلى</span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
 
-  <!-- Existing Frameless Floating Mascot Assistant (Desktop lg+ Only — Hidden on Mobile to Prevent Overlap) -->
+  <!-- Frameless Floating Mascot Assistant (Desktop lg+ Only — Hidden on Mobile) -->
   <div
     id="floating-guide"
     class="fixed bottom-6 right-6 z-40 hidden lg:flex flex-col rtl:items-start ltr:items-end"
   >
-    <!-- Popover Speech Panel (Closed by default: data-open="false") -->
     <div
       id="guide-speech-bubble"
       data-open="false"
       role="dialog"
       aria-label="Yalla Volt Quick Assistant"
-      class="mb-2.5 w-[235px] sm:w-[260px] rounded-xl border border-white/15 bg-navy-deep p-4 text-white"
+      class="mb-2.5 w-[250px] rounded-xl border border-white/15 bg-navy-deep/95 p-4 text-white shadow-2xl backdrop-blur-md"
     >
       <div class="flex items-start justify-between gap-2">
         <p id="guide-speech-text" class="text-xs font-semibold leading-relaxed text-white">
@@ -960,7 +1601,7 @@
           type="button"
           onclick="closeGuideBubble()"
           aria-label="Close assistant message"
-          class="flex-shrink-0 rounded p-0.5 text-slate-400 transition-colors hover:text-white"
+          class="flex-shrink-0 rounded p-0.5 text-ice-slate/70 transition-colors hover:text-white"
         >
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
@@ -977,73 +1618,95 @@
       </a>
     </div>
 
-    <!-- Frameless Transparent Mascot Button (Unmodified Asset, No Extra Badges) -->
     <button
       id="guide-mascot-btn"
       type="button"
       onclick="toggleGuideBubble()"
       aria-label="Yalla Volt Assistant"
       aria-expanded="false"
-      class="relative flex h-20 w-20 md:h-28 md:w-28 items-center justify-center bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+      class="relative flex h-24 w-24 items-center justify-center bg-transparent p-0 border-0 transition-transform duration-200 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyanvolt"
     >
       <img
         id="guide-mascot-img"
         src="images/mascot-animated.webp"
         onerror="this.onerror=null;this.src='images/mascot-wave.png';"
         alt="مساعد يلا فولت"
-        class="h-full w-full object-contain drop-shadow-[0_4px_10px_rgba(4,21,46,0.32)]"
+        class="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(3,16,36,0.4)]"
       />
     </button>
   </div>
 
-  <!-- Mobile-Only Fixed Bottom Sticky Action Bar (Preserved Unchanged in Function) -->
-  <div class="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-navy-deep px-3 py-2.5 md:hidden">
+  <!-- Mobile-Only Fixed Bottom Sticky Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-50 border-t border-white/10 bg-navy-deep/95 px-3 py-2.5 backdrop-blur-md md:hidden">
     <div class="grid grid-cols-2 gap-2.5">
       <a
         href="tel:+97470032233"
-        class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/[0.22] bg-transparent py-2.5 text-sm font-bold text-white active:border-electric"
+        class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] py-2 text-xs font-extrabold text-white active:border-cyanvolt"
       >
-        <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span data-i18n="cta_call">اتصال مباشر</span>
+        <svg class="h-4 w-4 text-yallared flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span dir="ltr" class="bidi-ltr tabular-nums">+974 7003 2233</span>
       </a>
       <a
         data-wa-link
         href="https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp py-2.5 text-sm font-bold text-white active:bg-whatsapp-hover"
+        class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-whatsapp py-2 text-xs font-extrabold text-white active:bg-whatsapp-hover"
       >
-        <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <svg class="h-4 w-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
         <span data-i18n="mobile_bar_wa">واتساب الآن</span>
       </a>
     </div>
   </div>
 
   <script>
+    const PHONE_DISPLAY = '+974 7003 2233';
+    const PHONE_WA_DIGITS = '97470032233';
+
     const translations = {
       ar: {
         page_title: 'يلا فولت | Yalla Volt - توصيل وتركيب بطاريات السيارات في قطر',
+        nav_link_promise: 'السرعة والضمان',
+        nav_link_brands: 'الماركات',
         nav_link_est: 'تقدير فوري',
-        nav_link_feat: 'المميزات',
-        nav_link_cov: 'مناطق التغطية',
-        nav_link_faq: 'الأسئلة الشائعة',
-        lang_btn: 'EN',
-        hero_badge: 'فنيونا جاهزون للانطلاق الآن في جميع مناطق قطر',
+        nav_link_steps: 'الخطوات',
+        nav_link_cov: 'التغطية',
+        nav_link_faq: 'الأسئلة',
+        nav_wa_short: 'واتساب',
+        hero_ready_line: 'جاهزون الآن للانطلاق فوراً إليك — في جميع مناطق قطر',
         hero_h1_line1: 'تعطلت بطاريتك في قطر؟',
         hero_h1_line2: 'نوصلك ونركبها بمكانك.',
         hero_sub: 'خدمة توصيل وتركيب بطاريات السيارات المتنقلة في الدوحة وجميع مناطق قطر بأسرع وقت وبضمان معتمد.',
-        cta_wa: 'راسلنا على واتساب الآن',
-        cta_call: 'اتصال مباشر',
+        hero_cta_wa_title: 'اطلب عبر واتساب الآن',
+        hero_cta_call_title: 'اتصل بالمحل / الطوارئ الآن',
+        hero_copy_num: 'نسخ الرقم',
+        hero_copied_num: 'تم نسخ الرقم ✓',
         hero_est_link: 'احسب وقت الوصول ←',
         hero_frame_label: 'وحدة الخدمة المتنقلة — قطر',
         hero_frame_eta_lbl: 'متوسط زمن الوصول',
-        hero_frame_eta_val: '<span dir="ltr" class="bidi-ltr tabular-nums text-electric">20–30</span> دقيقة',
-        hero_metric_warranty: '<span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً',
+        hero_frame_eta_val: '<span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span> دقيقة',
+        hero_avail_lbl: 'تغطية يومية',
+        hero_warranty_inline: 'فحص مجاني للبطارية والدينامو • ضمان رسمي <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً',
+        hero_scroll_cue: 'اسحب للأسفل',
+        unit_mins: 'دقيقة',
+        unit_months: 'شهراً',
+        metric_1_sub: 'متوسط وصول الفني المجهّز إلى موقعك',
+        metric_2_sub: 'استجابة طوارئ على مدار الساعة في قطر',
+        metric_3_sub: 'ضمان رسمي معتمد مع فاتورة نظامية',
         hero_trust_1: 'بطاريات أصلية <span dir="ltr" class="bidi-ltr tabular-nums">100%</span>',
         hero_trust_2: 'فحص دينامو وتوصيل مجاني',
         hero_trust_3: 'تغطية جميع مناطق قطر',
         hero_trust_4: 'ضمان معتمد وفاتورة رسمية',
+        brands_eyebrow: 'الماركات والجودة',
         brands_title: 'ماركات عالمية أصلية متوفرة لدينا',
+        brands_hint: 'مرّر أو اضغط على أي ماركة لمعرفة الفئة المناسبة لها في أجواء قطر.',
+        brand_origin_kr: 'كورية أصلية',
+        brand_origin_us: 'معيار أمريكي',
+        brand_origin_de: 'هندسة ألمانية',
+        brand_origin_eu: 'أوروبية فاخرة',
+        brand_origin_hd: 'تحمّل عالي',
+        brands_note_check: 'فحص دينامو مجاني قبل التركيب',
+        brands_note_install: 'تركيب احترافي في موقعك',
         est_eyebrow: 'تقدير فوري',
         est_title: 'احسب وقت الوصول والبطارية المناسبة لسيارتك',
         est_sub: 'اختر نوع سيارتك ومنطقتك في قطر لمعرفة وقت الوصول المتوقع وطلب الفني فوراً.',
@@ -1061,30 +1724,33 @@
         est_area_other: 'منطقة أخرى في قطر',
         est_area_other_hint: 'تغطية شاملة',
         est_result_badge: 'وقت الوصول المتوقع',
+        est_hint_start: 'اختر نوع السيارة والمنطقة لتخصيص التقدير',
+        est_hint_half_area: 'ممتاز — اختر منطقتك الآن لإكمال التقدير',
+        est_hint_half_car: 'ممتاز — اختر نوع السيارة الآن لإكمال التقدير',
+        est_hint_ready: 'التقدير جاهز — يمكنك طلب الفني فوراً',
         est_memory_saver: 'حماية البرمجة بجهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr font-bold text-white">(Memory Saver)</span> أثناء التبديل للحفاظ على كمبيوتر السيارة وإعدادات الشاشة.',
         est_cta_btn: 'اطلب عبر واتساب بهذه التفاصيل',
-        feat_eyebrow: 'مميزات الخدمة',
+        est_or_call: 'أو اتصل مباشرة:',
+        feat_eyebrow: 'الوعد والسرعة',
         feat_title: 'ليش تختار يلا فولت؟',
         feat_sub: 'نوفّر لك تجربة سريعة، موثوقة، ومريحة بدون ما تحتاج سطحة أو تضيع وقتك في الورش.',
-        feat_1_title: 'وصول سريع لموقعك',
         feat_1_desc: 'نصلك أينما كنت في البيت، العمل، أو على الطريق.',
-        feat_2_title: 'بطاريات أصلية <span dir="ltr" class="bidi-ltr tabular-nums">100%</span>',
         feat_2_desc: 'متوفر لجميع أنواع السيارات (اليابانية، الكورية، الأمريكية، والأوروبية).',
-        feat_3_title: 'فحص مجاني شامل',
         feat_3_desc: 'فحص البطارية القديمة والدينامو قبل التركيب للتأكد من المشكلة.',
-        feat_4_title: 'ضمان حقيقي',
         feat_4_desc: 'ضمان شامل على البطارية مع فاتورة رسمية.',
-        steps_eyebrow: 'بكل سهولة',
+        steps_eyebrow: 'كيف نشتغل',
         steps_title: 'كيف تطلب الخدمة في <span dir="ltr" class="bidi-ltr tabular-nums">3</span> خطوات؟',
         step_1_title: 'أرسل موقعك ونوع سيارتك',
         step_1_desc: 'اضغط على زر الواتساب وأرسل لنا موقعك <span dir="ltr" class="bidi-ltr">(Location)</span> ونوع سيارتك.',
         step_2_title: 'تأكيد السعر وانطلاق الفني',
         step_2_desc: 'نحدد لك البطارية المناسبة والسعر فوراً ونرسل أقرب فني.',
         step_3_title: 'فحص وتركيب في موقعك',
-        step_3_desc: 'فحص وتركيب البطارية في مكانك خلال دقائق.',
+        step_3_desc: 'فحص وتركيب البطارية في مكانك خلال دقائق مع فاتورة الضمان.',
         cov_eyebrow: 'نطاق الخدمة',
         cov_title: 'مناطق التغطية والتواصل',
         cov_desc: 'فنيونا منتشرون في الدوحة وكافة المناطق الحيوية لنصلك بأسرع وقت ممكن أينما تعطلت سيارتك:',
+        cov_live_eyebrow: 'زمن الوصول المتوقع للمنطقة المختارة',
+        cov_warranty_line: 'فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt-deep">12–24</span> شهراً',
         area_doha: 'الدوحة',
         area_sadd: 'السد',
         area_rayyan: 'الريان',
@@ -1094,15 +1760,8 @@
         area_ind: 'المنطقة الصناعية',
         area_all: 'وجميع مناطق قطر',
         hours_text: 'ساعات العمل: يومياً طوال أيام الأسبوع (خدمة سريعة على مدار اليوم)',
-        contact_eyebrow: 'طلب طوارئ فوري',
-        contact_title: 'تحتاج بطارية الآن؟',
-        contact_desc: 'تواصل معنا مباشرة وسيتوجه إليك أقرب فني فوراً مع البطارية المناسبة لسيارتك.',
-        contact_call_label: 'اتصال مباشر:',
-        pay_label: 'طرق الدفع:',
-        pay_cash: 'نقداً',
-        pay_pos: 'بطاقة / جهاز دفع متنقل',
-        pay_fawran: 'فوران',
-        pay_warranty: 'فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums text-electric">12–24</span> شهراً',
+        cta_call: 'اتصال مباشر',
+        pay_warranty: 'فاتورة رسمية وضمان <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً',
         rev_eyebrow: 'آراء عملائنا',
         rev_title: 'تقييمات السائقين في الدوحة',
         rev_1_text: '"السيارة طفت علي في لوسيل بالليل، راسلتهم واتساب ووصل الفني خلال <span dir="ltr" class="bidi-ltr tabular-nums">25</span> دقيقة. ركّب بطارية أصلية بجهاز حفظ الذاكرة وعطاني فاتورة ضمان. خدمة ممتازة!"',
@@ -1117,14 +1776,13 @@
         faq_eyebrow: 'الأسئلة الشائعة',
         faq_title: 'أسئلة تهمك قبل الطلب',
         faq_1_q: 'كم مدة الضمان على البطاريات؟',
-        faq_1_a: 'نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.',
+        faq_1_a: 'نوفر ضماناً رسمياً يتراوح بين <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> شهراً حسب الماركة ونوع البطارية، مع فاتورة معتمدة تحفظ حقك بالكامل.',
         faq_2_q: 'هل تتأثر برمجة السيارة أو ذاكرة الكمبيوتر عند التبديل؟',
-        faq_2_a: 'لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.',
+        faq_2_a: 'لا إطلاقاً. نستخدم جهاز حفظ الذاكرة <span dir="ltr" class="bidi-ltr text-white">(Memory Saver)</span> أثناء فك وتركيب البطارية لضمان بقاء إعدادات الكمبيوتر والشاشة والراديو كما هي.',
         faq_3_q: 'هل تقومون بفحص البطارية والدينامو قبل الاستبدال؟',
         faq_3_a: 'نعم، يفحص الفني البطارية القديمة ونظام الشحن (الدينامو) بجهاز فحص رقمي مجاناً للتأكد من أن المشكلة من البطارية فعلاً قبل التركيب.',
         faq_4_q: 'ما هي طرق الدفع المتاحة عندكم؟',
-        faq_4_a: 'نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr">(POS)</span>، و <span dir="ltr" class="bidi-ltr">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).',
-        footer_brand_html: 'يلا فولت <span class="text-yallared">|</span> <span dir="ltr" class="bidi-ltr text-electric">Yalla Volt</span>',
+        faq_4_a: 'نقبل الدفع نقداً (كاش)، بالبطاقة البنكية عبر جهاز الدفع المتنقل <span dir="ltr" class="bidi-ltr text-white">(POS)</span>، و <span dir="ltr" class="bidi-ltr text-white">Apple Pay</span>، بالإضافة إلى التحويل الفوري (فوران).',
         footer_desc: 'خدمة متنقلة متخصصة في توصيل وفحص وتركيب بطاريات السيارات الأصلية في الدوحة وجميع مناطق قطر مع ضمان معتمد وفاتورة رسمية.',
         footer_hours: 'متاحون <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> على مدار الساعة في جميع مناطق قطر',
         footer_links_title: 'روابط سريعة',
@@ -1135,33 +1793,54 @@
         footer_pay_label: 'طرق الدفع المعتمدة:',
         footer_pay_list: 'نقداً • بطاقة (<span dir="ltr" class="bidi-ltr">POS</span>) • <span dir="ltr" class="bidi-ltr">Apple Pay</span> • فوران',
         footer_copy: '© <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> يلا فولت - قطر. جميع الحقوق محفوظة.',
+        back_to_top: 'العودة للأعلى',
         guide_cta: 'اطلب فني عبر واتساب',
         mobile_bar_wa: 'واتساب الآن',
         wa_url: 'https://wa.me/97470032233?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D9%84%D8%A7%20%D9%81%D9%88%D9%84%D8%AA%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9'
       },
       en: {
         page_title: 'Yalla Volt | يلا فولت - 24/7 Mobile Car Battery Replacement in Qatar',
+        nav_link_promise: 'Speed & Trust',
+        nav_link_brands: 'Brands',
         nav_link_est: 'Estimator',
-        nav_link_feat: 'Features',
+        nav_link_steps: 'How It Works',
         nav_link_cov: 'Coverage',
         nav_link_faq: 'FAQ',
-        lang_btn: 'عربي',
-        hero_badge: 'Mobile Technicians Ready to Dispatch Across Qatar',
+        nav_wa_short: 'WhatsApp',
+        hero_ready_line: 'Ready to Dispatch Right Now — Across All Areas of Qatar',
         hero_h1_line1: 'Car Battery Dead in Qatar?',
         hero_h1_line2: 'We Deliver & Install On-Site.',
         hero_sub: 'Fast mobile car battery delivery and installation in Doha and across Qatar with an official warranty.',
-        cta_wa: 'Chat on WhatsApp Now',
-        cta_call: 'Direct Call',
+        hero_cta_wa_title: 'Order on WhatsApp Now',
+        hero_cta_call_title: 'Call Shop / Emergency Now',
+        hero_copy_num: 'Copy Number',
+        hero_copied_num: 'Copied ✓',
         hero_est_link: 'Estimate arrival time →',
         hero_frame_label: 'MOBILE DISPATCH UNIT — QATAR',
         hero_frame_eta_lbl: 'Average Response Time',
-        hero_frame_eta_val: '<span dir="ltr" class="bidi-ltr tabular-nums text-electric">20–30</span> mins',
-        hero_metric_warranty: '<span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> mos',
+        hero_frame_eta_val: '<span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">20–30</span> mins',
+        hero_avail_lbl: 'Daily Dispatch',
+        hero_warranty_inline: 'Free battery & alternator check • Official <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> mo warranty',
+        hero_scroll_cue: 'Scroll to explore',
+        unit_mins: 'mins',
+        unit_months: 'months',
+        metric_1_sub: 'Average arrival time of a stocked technician',
+        metric_2_sub: 'Round-the-clock roadside readiness across Qatar',
+        metric_3_sub: 'Official manufacturer warranty & printed invoice',
         hero_trust_1: '<span dir="ltr" class="bidi-ltr tabular-nums">100%</span> Genuine Batteries',
         hero_trust_2: 'Free Alternator Check & Delivery',
         hero_trust_3: 'Coverage Across All of Qatar',
         hero_trust_4: 'Official Warranty & Invoice',
+        brands_eyebrow: 'Brands & Quality',
         brands_title: 'Trusted Genuine Battery Brands in Stock',
+        brands_hint: 'Hover or tap any brand to see its strength and ideal vehicle match for Qatar.',
+        brand_origin_kr: 'Korean Genuine',
+        brand_origin_us: 'US Heavy-Duty',
+        brand_origin_de: 'German Tech',
+        brand_origin_eu: 'European Luxury',
+        brand_origin_hd: 'High-Heat Life',
+        brands_note_check: 'Free alternator check before swap',
+        brands_note_install: 'Professional on-site installation',
         est_eyebrow: 'Instant Estimate',
         est_title: 'Quick Battery & Arrival Estimator',
         est_sub: 'Select your car type and location in Qatar to see your estimated arrival time and dispatch a technician immediately.',
@@ -1179,18 +1858,19 @@
         est_area_other: 'Other Area in Qatar',
         est_area_other_hint: 'Full Coverage',
         est_result_badge: 'Estimated Arrival Time',
+        est_hint_start: 'Pick your car type & area to customize your estimate',
+        est_hint_half_area: 'Great — now pick your area to complete',
+        est_hint_half_car: 'Great — now pick your car type to complete',
+        est_hint_ready: 'Estimate ready — dispatch your technician now',
         est_memory_saver: 'ECU protection via <span dir="ltr" class="bidi-ltr font-bold text-white">Memory Saver</span> during swap so your car computer and screen settings stay intact.',
         est_cta_btn: 'Order via WhatsApp with These Details',
-        feat_eyebrow: 'Why Yalla Volt',
+        est_or_call: 'Or call directly:',
+        feat_eyebrow: 'Speed & Promise',
         feat_title: 'Why Choose Yalla Volt?',
         feat_sub: 'A fast, reliable, and hassle-free roadside solution—no tow truck needed and no waiting at repair shops.',
-        feat_1_title: 'Fast On-Site Arrival',
         feat_1_desc: 'We come to you wherever you are—at home, work, or stranded on the road.',
-        feat_2_title: '<span dir="ltr" class="bidi-ltr tabular-nums">100%</span> Genuine Batteries',
         feat_2_desc: 'Top brands in stock for all Japanese, Korean, American, and European vehicles.',
-        feat_3_title: 'Free Full Diagnostic',
         feat_3_desc: 'Complimentary battery and alternator testing before replacement to pinpoint the exact issue.',
-        feat_4_title: 'Official Warranty',
         feat_4_desc: 'Full manufacturer warranty backed by an official invoice for peace of mind.',
         steps_eyebrow: 'How It Works',
         steps_title: 'Get Back on the Road in <span dir="ltr" class="bidi-ltr tabular-nums">3</span> Easy Steps',
@@ -1199,10 +1879,12 @@
         step_2_title: 'Instant Quote & Dispatch',
         step_2_desc: 'Get an instant quote for the right battery as we dispatch the nearest technician.',
         step_3_title: 'On-Site Testing & Installation',
-        step_3_desc: 'We test and install your new battery right where you are in minutes.',
+        step_3_desc: 'We test and install your new battery right where you are with an official warranty.',
         cov_eyebrow: 'Service Coverage',
         cov_title: 'Coverage Areas & Direct Contact',
         cov_desc: 'Our mobile service vans are stationed across Doha and major areas to reach you fast wherever you need help:',
+        cov_live_eyebrow: 'Expected Arrival for Selected Area',
+        cov_warranty_line: 'Official Invoice & <span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt-deep">12–24</span> Month Warranty',
         area_doha: 'Doha',
         area_sadd: 'Al Sadd',
         area_rayyan: 'Al Rayyan',
@@ -1212,15 +1894,8 @@
         area_ind: 'Industrial Area',
         area_all: 'All Areas of Qatar',
         hours_text: 'Open 7 Days a Week • Fast All-Day Roadside Assistance',
-        contact_eyebrow: 'Immediate Dispatch',
-        contact_title: 'Need a Battery Right Now?',
-        contact_desc: 'Reach out now and our nearest technician will head straight to your location with the exact battery for your car.',
-        contact_call_label: 'Direct Call:',
-        pay_label: 'Payment Methods:',
-        pay_cash: 'Cash',
-        pay_pos: 'Card / Mobile POS',
-        pay_fawran: 'Fawran',
-        pay_warranty: 'Official Invoice & <span dir="ltr" class="bidi-ltr tabular-nums text-electric">12–24</span> Month Warranty',
+        cta_call: 'Direct Call',
+        pay_warranty: 'Official Invoice & <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> Month Warranty',
         rev_eyebrow: 'Customer Reviews',
         rev_title: 'Trusted by Drivers Across Doha',
         rev_1_text: '"My car wouldn’t start in Lusail late at night. Messaged them on WhatsApp and the technician arrived in <span dir="ltr" class="bidi-ltr tabular-nums">25</span> mins, used a memory saver, and gave me an official warranty invoice."',
@@ -1235,14 +1910,13 @@
         faq_eyebrow: 'FAQ',
         faq_title: 'Frequently Asked Questions',
         faq_1_q: 'How long is the battery warranty?',
-        faq_1_a: 'All batteries include an official <span dir="ltr" class="bidi-ltr tabular-nums">12–24</span> month warranty depending on the brand and model, backed by an official invoice.',
+        faq_1_a: 'All batteries include an official <span dir="ltr" class="bidi-ltr tabular-nums text-white">12–24</span> month warranty depending on the brand and model, backed by an official invoice.',
         faq_2_q: 'Will my car computer or radio settings be lost during replacement?',
-        faq_2_a: 'No. Our technicians connect a <span dir="ltr" class="bidi-ltr">Memory Saver</span> device before disconnecting the old battery so your ECU, screen, and settings stay intact.',
+        faq_2_a: 'No. Our technicians connect a <span dir="ltr" class="bidi-ltr text-white">Memory Saver</span> device before disconnecting the old battery so your ECU, screen, and settings stay intact.',
         faq_3_q: 'Do you test the battery and alternator before replacing it?',
         faq_3_a: 'Yes! We run a complimentary digital battery and alternator charging check first to confirm the battery is actually the issue.',
         faq_4_q: 'What payment methods do you accept on-site?',
-        faq_4_a: 'We accept Cash, On-Site Card / <span dir="ltr" class="bidi-ltr">POS</span> terminal, <span dir="ltr" class="bidi-ltr">Apple Pay</span>, and Qatar’s instant Fawran bank transfer.',
-        footer_brand_html: '<span dir="ltr" class="bidi-ltr text-electric">Yalla Volt</span> <span class="text-yallared">|</span> يلا فولت',
+        faq_4_a: 'We accept Cash, On-Site Card / <span dir="ltr" class="bidi-ltr text-white">POS</span> terminal, <span dir="ltr" class="bidi-ltr text-white">Apple Pay</span>, and Qatar’s instant Fawran bank transfer.',
         footer_desc: 'Specialized mobile roadside service delivering, testing, and installing genuine car batteries across Doha and all areas of Qatar with an official warranty.',
         footer_hours: 'Available <span dir="ltr" class="bidi-ltr tabular-nums">24/7</span> across all areas of Qatar',
         footer_links_title: 'Quick Links',
@@ -1253,9 +1927,55 @@
         footer_pay_label: 'Accepted Payments:',
         footer_pay_list: 'Cash • Card (POS) • Apple Pay • Fawran',
         footer_copy: '© <span dir="ltr" class="bidi-ltr tabular-nums">2026</span> Yalla Volt - Qatar. All rights reserved.',
+        back_to_top: 'Back to top',
         guide_cta: 'Request via WhatsApp',
         mobile_bar_wa: 'WhatsApp Now',
         wa_url: 'https://wa.me/97470032233?text=Hello%20Yalla%20Volt%2C%20I%20need%20a%20car%20battery%20replacement%20service'
+      }
+    };
+
+    const brandDetails = {
+      hankook: {
+        name: 'HANKOOK',
+        tagAr: 'سيدان ودفع رباعي • كورية أصلية',
+        tagEn: 'Sedans & SUVs • Genuine Korean',
+        descAr: 'أداء ثابت وتحمّل عالٍ لحرارة الصيف في قطر، مثالية للسيارات اليابانية والكورية مع عمر تشغيلي طويل وتقنية EFB.',
+        descEn: 'Consistent cranking power and strong summer heat durability—ideal for Japanese and Korean sedans & SUVs.'
+      },
+      solite: {
+        name: 'SOLITE',
+        tagAr: 'تويوتا، هيونداي، كيا • جودة مصنع',
+        tagEn: 'Toyota, Hyundai, Kia • OEM Grade',
+        descAr: 'بطارية كورية معتمدة بموثوقية عالية وسرعة تشغيل ممتازة، خيار عملي جداً للاستخدام اليومي داخل الدوحة.',
+        descEn: 'Factory-grade Korean engineering delivering dependable daily starts and great value across Doha.'
+      },
+      acdelco: {
+        name: 'ACDelco',
+        tagAr: 'السيارات الأمريكية والدفع الرباعي',
+        tagEn: 'American & 4x4 Heavy-Duty',
+        descAr: 'قدرة تشغيل عالية (High-CCA) مصممة لتحمّل الأحمال الكهربائية القوية لسيارات الـ SUV والشاحنات الأمريكية.',
+        descEn: 'High-CCA reserve capacity engineered for demanding American vehicles, SUVs, and heavy electrical loads.'
+      },
+      bosch: {
+        name: 'BOSCH',
+        tagAr: 'تقنية AGM و EFB الألمانية',
+        tagEn: 'German AGM & EFB Precision',
+        descAr: 'هندسة ألمانية دقيقة لسيارات الأنظمة الذكية والـ Start-Stop، مع استقرار كهربائي عالٍ لحماية إلكترونيات السيارة.',
+        descEn: 'Precision German technology built for Start-Stop systems and modern vehicles with sensitive electronics.'
+      },
+      varta: {
+        name: 'VARTA',
+        tagAr: 'مرسيدس، BMW، أودي، بورش',
+        tagEn: 'Mercedes, BMW, Audi, Porsche',
+        descAr: 'الخيار الأوروبي الأول ببطاريات AGM الأصلية للسيارات الفاخرة والأوروبية لضمان أعلى كفاءة وعمر طويل.',
+        descEn: 'The premier European AGM battery choice for luxury and performance vehicles requiring OEM-spec power.'
+      },
+      amaron: {
+        name: 'AMARON',
+        tagAr: 'تحمّل فائق لحرارة الخليج',
+        tagEn: 'Extreme Gulf Heat Endurance',
+        descAr: 'معروفة بطول عمرها ومقاومتها العالية للاهتزاز والحرارة الشديدة، مع صيانة صفرية وأداء قوي طوال العام.',
+        descEn: 'Renowned for ultra-long service life, zero maintenance, and exceptional resilience in Qatar heat.'
       }
     };
 
@@ -1291,70 +2011,229 @@
       }
     };
 
-    let selectedCar = 'sedan';
-    let selectedArea = 'sadd';
+    const coverageAreaData = {
+      doha: { ar: 'الدوحة', en: 'Doha', mins: '20–30' },
+      sadd: { ar: 'السد', en: 'Al Sadd', mins: '20–30' },
+      rayyan: { ar: 'الريان', en: 'Al Rayyan', mins: '20–35' },
+      wakrah: { ar: 'الوكرة', en: 'Al Wakrah', mins: '25–40' },
+      lusail: { ar: 'لوسيل', en: 'Lusail', mins: '25–35' },
+      khor: { ar: 'الخور', en: 'Al Khor', mins: '35–50' },
+      industrial: { ar: 'المنطقة الصناعية', en: 'Industrial Area', mins: '20–30' },
+      all: { ar: 'جميع مناطق قطر', en: 'All Areas of Qatar', mins: '25–45' }
+    };
+
+    let selectedCar = null;
+    let selectedArea = null;
+    let selectedBrand = 'hankook';
+    let selectedCoverageArea = 'doha';
     let currentLang = 'ar';
+    let copyResetTimer = null;
+
+    function selectBrand(brandKey) {
+      if (!brandDetails[brandKey]) return;
+      selectedBrand = brandKey;
+      const b = brandDetails[brandKey];
+      const isAr = currentLang === 'ar';
+
+      document.querySelectorAll('.brand-item').forEach((btn) => {
+        const active = btn.getAttribute('data-brand') === brandKey;
+        btn.setAttribute('data-selected', active ? 'true' : 'false');
+        const label = btn.querySelector('span:first-child');
+        const line = btn.querySelector('.brand-underline');
+        if (label) {
+          label.classList.toggle('text-navy', active);
+          label.classList.toggle('text-navy/65', !active);
+        }
+        if (line) {
+          line.classList.toggle('scale-x-100', active);
+          line.classList.toggle('scale-x-0', !active);
+        }
+      });
+
+      const nameEl = document.getElementById('brand-detail-name');
+      const tagEl = document.getElementById('brand-detail-tag');
+      const descEl = document.getElementById('brand-detail-desc');
+      if (nameEl) nameEl.textContent = b.name;
+      if (tagEl) tagEl.textContent = isAr ? b.tagAr : b.tagEn;
+      if (descEl) descEl.textContent = isAr ? b.descAr : b.descEn;
+    }
 
     function selectCar(car) {
       selectedCar = car;
-      updateEstimator();
+      updateEstimator(true);
     }
 
     function selectArea(area) {
       selectedArea = area;
-      updateEstimator();
+      updateEstimator(true);
     }
 
-    function updateEstimator() {
-      const areaObj = estimatorData.areas[selectedArea];
-      const carObj = estimatorData.cars[selectedCar];
+    function updateEstimator(animate) {
+      const effectiveArea = selectedArea || 'sadd';
+      const effectiveCar = selectedCar || 'sedan';
+      const areaObj = estimatorData.areas[effectiveArea];
+      const carObj = estimatorData.cars[effectiveCar];
       const isAr = currentLang === 'ar';
+      const t = translations[currentLang];
 
       document.querySelectorAll('.est-car-btn').forEach((btn) => {
         const active = btn.getAttribute('data-car') === selectedCar;
-        btn.classList.toggle('border-navy', active);
-        btn.classList.toggle('bg-navy', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border-[#E2E8F0]', !active);
-        btn.classList.toggle('bg-surface', !active);
-        btn.classList.toggle('text-navy', !active);
-        btn.classList.toggle('hover:border-navy/40', !active);
+        btn.setAttribute('data-selected', active ? 'true' : 'false');
       });
 
       document.querySelectorAll('.est-area-btn').forEach((btn) => {
         const active = btn.getAttribute('data-area') === selectedArea;
-        btn.classList.toggle('border-navy', active);
-        btn.classList.toggle('bg-navy', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('border-[#E2E8F0]', !active);
-        btn.classList.toggle('bg-surface', !active);
-        btn.classList.toggle('text-navy', !active);
-        btn.classList.toggle('hover:border-navy/40', !active);
-        const hint = btn.querySelector('.est-hint');
-        if (hint) {
-          hint.classList.toggle('text-electric', active);
-          hint.classList.toggle('text-[#475569]', !active);
-        }
+        btn.setAttribute('data-selected', active ? 'true' : 'false');
       });
 
-      const etaEl = document.getElementById('est-eta-text');
-      const specEl = document.getElementById('est-spec-text');
-      const waCta = document.getElementById('est-wa-cta');
+      // SVG Ring Progress: 15% initial -> 50% after 1 choice -> 100% + checkmark after both
+      let pct = 15;
+      let hintText = t.est_hint_start;
+      if (selectedCar && selectedArea) {
+        pct = 100;
+        hintText = t.est_hint_ready;
+      } else if (selectedCar && !selectedArea) {
+        pct = 50;
+        hintText = t.est_hint_half_area;
+      } else if (!selectedCar && selectedArea) {
+        pct = 50;
+        hintText = t.est_hint_half_car;
+      }
 
+      const ring = document.getElementById('est-ring-progress');
+      const pctLabel = document.getElementById('est-pct-label');
+      const stepHint = document.getElementById('est-step-hint');
+      const boltIcon = document.getElementById('est-icon-bolt');
+      const checkIcon = document.getElementById('est-icon-check');
+
+      const circumference = 150.796;
+      if (ring) {
+        ring.style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(3);
+        ring.setAttribute('stroke', pct === 100 ? '#16A34A' : '#22BBFB');
+      }
+      if (pctLabel) pctLabel.textContent = `${pct}%`;
+      if (stepHint) stepHint.textContent = hintText;
+
+      if (boltIcon && checkIcon) {
+        const complete = pct === 100;
+        boltIcon.classList.toggle('opacity-0', complete);
+        boltIcon.classList.toggle('scale-75', complete);
+        checkIcon.classList.toggle('opacity-100', complete);
+        checkIcon.classList.toggle('scale-100', complete);
+        checkIcon.classList.toggle('opacity-0', !complete);
+        checkIcon.classList.toggle('scale-75', !complete);
+      }
+
+      const outputWrap = document.getElementById('est-output-wrap');
+      const applyOutput = () => {
+        const etaEl = document.getElementById('est-eta-text');
+        const specEl = document.getElementById('est-spec-text');
+        const waCta = document.getElementById('est-wa-cta');
+
+        if (etaEl) {
+          etaEl.innerHTML = isAr
+            ? `<span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">${areaObj.mins}</span> دقيقة إلى ${areaObj.ar}`
+            : `<span dir="ltr" class="bidi-ltr tabular-nums text-cyanvolt">${areaObj.mins}</span> mins to ${areaObj.en}`;
+        }
+        if (specEl) {
+          specEl.innerHTML = isAr ? carObj.specAr : carObj.specEn;
+        }
+        if (waCta) {
+          const msg = isAr
+            ? `السلام عليكم يلا فولت، أحتاج خدمة بطارية سيارة.\nنوع السيارة: ${carObj.ar}\nالمنطقة: ${areaObj.ar}`
+            : `Hello Yalla Volt, I need a mobile car battery replacement.\nCar Type: ${carObj.en}\nArea: ${areaObj.en}`;
+          waCta.setAttribute('href', `https://wa.me/${PHONE_WA_DIGITS}?text=${encodeURIComponent(msg)}`);
+        }
+      };
+
+      if (animate && outputWrap) {
+        outputWrap.classList.add('is-updating');
+        setTimeout(() => {
+          applyOutput();
+          outputWrap.classList.remove('is-updating');
+        }, 120);
+      } else {
+        applyOutput();
+      }
+    }
+
+    function selectCoverageArea(areaKey) {
+      if (!coverageAreaData[areaKey]) return;
+      selectedCoverageArea = areaKey;
+      const a = coverageAreaData[areaKey];
+      const isAr = currentLang === 'ar';
+
+      document.querySelectorAll('.cov-area-chip').forEach((btn) => {
+        const active = btn.getAttribute('data-cov-area') === areaKey;
+        btn.setAttribute('data-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-navy', active);
+        btn.classList.toggle('border-navy', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('border-navy/15', !active);
+        btn.classList.toggle('text-navy', !active);
+      });
+
+      const nameEl = document.getElementById('cov-selected-name');
+      const etaEl = document.getElementById('cov-selected-eta');
+      const noteEl = document.getElementById('cov-selected-note');
+      const waBtn = document.getElementById('cov-wa-cta');
+      const waLbl = document.getElementById('cov-wa-cta-label');
+
+      if (nameEl) nameEl.textContent = isAr ? a.ar : a.en;
       if (etaEl) {
         etaEl.innerHTML = isAr
-          ? `<span dir="ltr" class="bidi-ltr tabular-nums text-electric">${areaObj.mins}</span> دقيقة إلى ${areaObj.ar}`
-          : `<span dir="ltr" class="bidi-ltr tabular-nums text-electric">${areaObj.mins}</span> mins to ${areaObj.en}`;
+          ? `<span dir="ltr" class="bidi-ltr tabular-nums">${a.mins}</span> <span class="text-sm font-extrabold text-navy">دقيقة</span>`
+          : `<span dir="ltr" class="bidi-ltr tabular-nums">${a.mins}</span> <span class="text-sm font-extrabold text-navy">mins</span>`;
       }
-      if (specEl) {
-        specEl.innerHTML = isAr ? carObj.specAr : carObj.specEn;
+      if (noteEl) {
+        noteEl.textContent = isAr
+          ? `أقرب سيارة خدمة متنقلة جاهزة للانطلاق إلى ${a.ar} مع بطاريات أصلية وفحص مجاني للدينامو.`
+          : `Our nearest mobile service van is ready to dispatch to ${a.en} with genuine batteries and free alternator check.`;
       }
-      if (waCta) {
+      if (waLbl) {
+        waLbl.textContent = isAr ? `اطلب الفني إلى ${a.ar}` : `Dispatch Technician to ${a.en}`;
+      }
+      if (waBtn) {
         const msg = isAr
-          ? `السلام عليكم يلا فولت، أحتاج خدمة بطارية سيارة.\nنوع السيارة: ${carObj.ar}\nالمنطقة: ${areaObj.ar}`
-          : `Hello Yalla Volt, I need a mobile car battery replacement.\nCar Type: ${carObj.en}\nArea: ${areaObj.en}`;
-        waCta.setAttribute('href', `https://wa.me/97470032233?text=${encodeURIComponent(msg)}`);
+          ? `السلام عليكم يلا فولت، أحتاج فني بطارية سيارة في منطقة: ${a.ar}`
+          : `Hello Yalla Volt, I need a mobile car battery technician in: ${a.en}`;
+        waBtn.setAttribute('href', `https://wa.me/${PHONE_WA_DIGITS}?text=${encodeURIComponent(msg)}`);
       }
+    }
+
+    function copyPhoneNumber() {
+      const label = document.getElementById('copy-phone-label');
+      const t = translations[currentLang];
+      const showDone = () => {
+        if (!label) return;
+        label.textContent = t.hero_copied_num;
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          label.textContent = translations[currentLang].hero_copy_num;
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PHONE_DISPLAY).then(showDone).catch(() => {
+          fallbackCopy(PHONE_DISPLAY);
+          showDone();
+        });
+      } else {
+        fallbackCopy(PHONE_DISPLAY);
+        showDone();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
     }
 
     function toggleFaq(index) {
@@ -1394,7 +2273,7 @@
       if (iconClose) iconClose.classList.add('hidden');
     }
 
-    // Mascot Assistant Popover (Strictly Closed by Default; Opens Only on Click or Desktop Hover)
+    // Desktop Floating Mascot Popover (Closed by Default)
     const guideMessages = {
       hero: {
         ar: 'بطاريتك تعطلت؟ راسلنا بموقعك وسيتجه إليك أقرب فني فوراً.',
@@ -1467,10 +2346,24 @@
         el.setAttribute('href', t.wa_url);
       });
 
-      const toggleLabel = document.getElementById('lang-toggle-label');
-      if (toggleLabel) toggleLabel.textContent = t.lang_btn;
+      const toggleBtn = document.getElementById('lang-toggle');
+      if (toggleBtn) toggleBtn.setAttribute('data-lang', currentLang);
 
-      updateEstimator();
+      // Keep desktop SVG step path direction synced with RTL vs LTR
+      const deskPath = document.getElementById('steps-path-desktop');
+      if (deskPath) {
+        if (currentLang === 'ar') {
+          deskPath.setAttribute('x1', '1000');
+          deskPath.setAttribute('x2', '0');
+        } else {
+          deskPath.setAttribute('x1', '0');
+          deskPath.setAttribute('x2', '1000');
+        }
+      }
+
+      selectBrand(selectedBrand);
+      updateEstimator(false);
+      selectCoverageArea(selectedCoverageArea);
       updateGuideBubbleText();
     }
 
@@ -1480,7 +2373,7 @@
       applyLanguage(nextLang);
     }
 
-    // Initialize Language (Default AR unless saved EN)
+    // Initialize Language
     (function initLanguage() {
       const savedLang = localStorage.getItem('yalla_lang');
       if (savedLang === 'ar' || savedLang === 'en') {
@@ -1490,169 +2383,198 @@
       }
     })();
 
-    // Transparent Background Helper for Original Logo Asset (Does Not Modify Source File)
-    const cleanAssetCache = {};
-
-    function loadCleanAsset(src, onReady) {
-      if (cleanAssetCache[src]) {
-        onReady(cleanAssetCache[src]);
-        return;
-      }
-      const img = new Image();
-      img.onload = function () {
-        try {
-          const w = img.width;
-          const h = img.height;
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const imgData = ctx.getImageData(0, 0, w, h);
-          const data = imgData.data;
-
-          const sx = Math.min(2, w - 1);
-          const sy = Math.min(2, h - 1);
-          const si = (sy * w + sx) * 4;
-          const bgR = data[si];
-          const bgG = data[si + 1];
-          const bgB = data[si + 2];
-          const bgA = data[si + 3];
-
-          const isTransparent = bgA < 20;
-          const isWhiteBg = bgR > 235 && bgG > 235 && bgB > 235;
-          const isDarkBg = bgR < 35 && bgG < 35 && bgB < 35;
-
-          if (isTransparent || (!isWhiteBg && !isDarkBg)) {
-            cleanAssetCache[src] = src;
-            onReady(src);
-            return;
-          }
-
-          const hardThresh = 40;
-          const softThresh = 68;
-          const visited = new Uint8Array(w * h);
-          const queue = new Int32Array(w * h);
-          let head = 0;
-          let tail = 0;
-
-          function colorDist(idx) {
-            const i = idx * 4;
-            const dr = data[i] - bgR;
-            const dg = data[i + 1] - bgG;
-            const db = data[i + 2] - bgB;
-            return Math.sqrt(dr * dr + dg * dg + db * db);
-          }
-
-          function enqueueIfBg(x, y) {
-            if (x < 0 || x >= w || y < 0 || y >= h) return;
-            const idx = y * w + x;
-            if (visited[idx]) return;
-            if (colorDist(idx) < softThresh) {
-              visited[idx] = 1;
-              queue[tail++] = idx;
-            }
-          }
-
-          for (let x = 0; x < w; x++) {
-            enqueueIfBg(x, 0);
-            enqueueIfBg(x, h - 1);
-          }
-          for (let y = 0; y < h; y++) {
-            enqueueIfBg(0, y);
-            enqueueIfBg(w - 1, y);
-          }
-
-          while (head < tail) {
-            const idx = queue[head++];
-            const dist = colorDist(idx);
-            const i = idx * 4;
-
-            if (dist <= hardThresh) {
-              data[i + 3] = 0;
-            } else {
-              const alphaFactor = (dist - hardThresh) / (softThresh - hardThresh);
-              data[i + 3] = Math.round(data[i + 3] * Math.min(1, Math.max(0, alphaFactor)));
-            }
-
-            if (dist < softThresh) {
-              const x = idx % w;
-              const y = (idx - x) / w;
-              enqueueIfBg(x + 1, y);
-              enqueueIfBg(x - 1, y);
-              enqueueIfBg(x, y + 1);
-              enqueueIfBg(x, y - 1);
-            }
-          }
-
-          ctx.putImageData(imgData, 0, 0);
-          const pngUrl = canvas.toDataURL('image/png');
-          cleanAssetCache[src] = pngUrl;
-          onReady(pngUrl);
-        } catch (err) {
-          cleanAssetCache[src] = src;
-          onReady(src);
+    // Smart Sticky Offset Guard (Never Clip Tall Sticky Layers on Short Laptop Viewports)
+    function updateStickyOffsets() {
+      const isDesktop = window.innerWidth >= 1024;
+      document.querySelectorAll('.sticky-layer-desktop').forEach((sec) => {
+        if (!isDesktop) {
+          sec.style.top = '';
+          return;
         }
-      };
-      img.src = src;
+        const overflowH = sec.offsetHeight - window.innerHeight;
+        sec.style.top = overflowH > 0 ? `${-overflowH}px` : '0px';
+      });
     }
 
-    (function preloadBrandAssets() {
-      loadCleanAsset('images/logo-main.png', (url) => {
-        const navLogo = document.getElementById('navbar-mascot-logo');
-        if (navLogo) navLogo.src = url;
-      });
+    // Living Deep-Navy Mouse-Follow (Desktop Hover Devices Only, Smooth Lerp via rAF)
+    (function initLivingHeroBackground() {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (prefersReduced || !finePointer) return;
+
+      let targetX = 28;
+      let targetY = 34;
+      let curX = 28;
+      let curY = 34;
+      let rafId = null;
+
+      function tick() {
+        curX += (targetX - curX) * 0.05;
+        curY += (targetY - curY) * 0.05;
+        hero.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+        hero.style.setProperty('--my', `${curY.toFixed(2)}%`);
+
+        if (Math.abs(targetX - curX) > 0.05 || Math.abs(targetY - curY) > 0.05) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = Math.min(88, Math.max(12, ((e.clientX - rect.left) / rect.width) * 100));
+        targetY = Math.min(82, Math.max(14, ((e.clientY - rect.top) / rect.height) * 100));
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }, { passive: true });
     })();
 
-    // Scroll Progress + Active Nav Link + Context-Aware Assistant + Hover/Outside-Click
-    (function initInteractions() {
+    // Adaptive Morphing Navbar + Scroll Progress + Scroll-Driven Steps SVG + Stagger Reveals
+    (function initScrollytelling() {
+      const navbar = document.getElementById('main-navbar');
       const progressBar = document.getElementById('scroll-progress');
-      const estSec = document.getElementById('estimator');
-      const featSec = document.getElementById('features');
-      const covSec = document.getElementById('coverage');
-      const faqSec = document.getElementById('faq');
-      const guideWrap = document.getElementById('floating-guide');
       const navLinks = document.querySelectorAll('[data-nav-target]');
+      const themedLayers = Array.from(document.querySelectorAll('[data-nav-theme]'));
+      const heroWrap = document.getElementById('hero-content-wrap');
+      const heroVeil = document.getElementById('hero-recede-veil');
+      const promiseSec = document.getElementById('promise');
+      const stepsSec = document.getElementById('how-it-works');
+      const stepsPathDesktop = document.getElementById('steps-path-desktop');
+      const stepsPathMobile = document.getElementById('steps-path-mobile');
+      const stepNodes = Array.from(document.querySelectorAll('.step-node'));
+      const guideWrap = document.getElementById('floating-guide');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const updateScroll = () => {
+      // IntersectionObserver for Adaptive Navbar Theme Detection
+      function syncNavbarTheme() {
+        const probeY = 74;
+        let activeLayer = themedLayers[0];
+        // Pick the highest-order (top-most z-index) layer currently covering probeY
+        for (let i = 0; i < themedLayers.length; i++) {
+          const rect = themedLayers[i].getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            activeLayer = themedLayers[i];
+          }
+        }
+        if (navbar && activeLayer) {
+          const nextTheme = activeLayer.getAttribute('data-nav-theme') || 'navy';
+          if (navbar.getAttribute('data-nav-state') !== nextTheme) {
+            navbar.setAttribute('data-nav-state', nextTheme);
+          }
+        }
+
+        // Active section nav link underline
+        const activeId = activeLayer ? activeLayer.id : '';
+        navLinks.forEach((link) => {
+          link.setAttribute('data-active', link.getAttribute('data-nav-target') === activeId ? 'true' : 'false');
+        });
+
+        // Guide assistant contextual tip
+        let nextGuide = 'hero';
+        if (activeId === 'faq') nextGuide = 'faq';
+        else if (activeId === 'coverage') nextGuide = 'coverage';
+        else if (activeId === 'estimator') nextGuide = 'estimator';
+        if (nextGuide !== currentGuideSection) {
+          currentGuideSection = nextGuide;
+          updateGuideBubbleText();
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const themeObserver = new IntersectionObserver(() => {
+          syncNavbarTheme();
+        }, {
+          rootMargin: '-68px 0px -82% 0px',
+          threshold: [0, 0.01, 0.1]
+        });
+        themedLayers.forEach((layer) => themeObserver.observe(layer));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal-item').forEach((el) => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-item').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      let scrollTicking = false;
+      function onScrollFrame() {
+        scrollTicking = false;
+
+        // 1. Navbar scroll progress bar (0% -> 100%)
         const docH = document.documentElement.scrollHeight - window.innerHeight;
         const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
         if (progressBar) progressBar.style.width = `${pct.toFixed(1)}%`;
 
-        const viewMid = window.innerHeight * 0.45;
-        let nextSec = 'hero';
-        if (faqSec && faqSec.getBoundingClientRect().top <= viewMid) {
-          nextSec = 'faq';
-        } else if (covSec && covSec.getBoundingClientRect().top <= viewMid) {
-          nextSec = 'coverage';
-        } else if (estSec && estSec.getBoundingClientRect().top <= viewMid) {
-          nextSec = 'estimator';
+        // 2. Sync navbar theme & active link accurately over sticky curtains
+        syncNavbarTheme();
+
+        // 3. Gentle Hero Recede Effect on Desktop as Layer 2 rises over it
+        if (!prefersReduced && window.innerWidth >= 1024 && promiseSec && heroWrap && heroVeil) {
+          const pTop = promiseSec.getBoundingClientRect().top;
+          const overlapProgress = Math.min(1, Math.max(0, 1 - pTop / window.innerHeight));
+          const scale = 1 - overlapProgress * 0.025;
+          heroWrap.style.transform = `scale(${scale.toFixed(4)})`;
+          heroVeil.style.opacity = (overlapProgress * 0.36).toFixed(3);
+        } else if (heroWrap && heroVeil) {
+          heroWrap.style.transform = '';
+          heroVeil.style.opacity = '0';
         }
 
-        if (nextSec !== currentGuideSection) {
-          currentGuideSection = nextSec;
-          updateGuideBubbleText();
+        // 4. Layer 5 Scroll-Driven Electric Cyan Path (Desktop horizontal & Mobile vertical)
+        if (stepsSec) {
+          const rect = stepsSec.getBoundingClientRect();
+          const start = window.innerHeight * 0.82;
+          const end = window.innerHeight * 0.22;
+          const raw = (start - rect.top) / (start - end + rect.height * 0.35);
+          const progress = Math.min(1, Math.max(0, raw));
+
+          if (stepsPathDesktop) {
+            stepsPathDesktop.style.strokeDashoffset = (1000 * (1 - progress)).toFixed(1);
+          }
+          if (stepsPathMobile) {
+            stepsPathMobile.style.strokeDashoffset = (400 * (1 - progress)).toFixed(1);
+          }
+
+          stepNodes.forEach((node) => {
+            const thresh = parseFloat(node.getAttribute('data-step-threshold') || '0');
+            const badge = node.querySelector('.step-badge');
+            if (!badge) return;
+            const lit = progress >= thresh;
+            badge.classList.toggle('border-cyanvolt', lit);
+            badge.classList.toggle('text-cyanvolt', lit);
+            badge.classList.toggle('shadow-[0_0_16px_rgba(34,187,251,0.28)]', lit);
+            badge.classList.toggle('border-white/20', !lit);
+            badge.classList.toggle('text-ice-slate', !lit);
+          });
         }
+      }
 
-        let activeNav = '';
-        if (faqSec && faqSec.getBoundingClientRect().top <= 160) {
-          activeNav = 'faq';
-        } else if (covSec && covSec.getBoundingClientRect().top <= 160) {
-          activeNav = 'coverage';
-        } else if (featSec && featSec.getBoundingClientRect().top <= 160) {
-          activeNav = 'features';
-        } else if (estSec && estSec.getBoundingClientRect().top <= 160) {
-          activeNav = 'estimator';
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(onScrollFrame);
         }
-        navLinks.forEach((link) => {
-          link.setAttribute('data-active', link.getAttribute('data-nav-target') === activeNav ? 'true' : 'false');
-        });
-      };
+      }, { passive: true });
 
-      window.addEventListener('scroll', updateScroll, { passive: true });
-      updateScroll();
+      window.addEventListener('resize', () => {
+        updateStickyOffsets();
+        onScrollFrame();
+      }, { passive: true });
 
+      updateStickyOffsets();
+      onScrollFrame();
+
+      // Mascot desktop hover & outside click
       if (guideWrap && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         guideWrap.addEventListener('mouseenter', () => {
           clearTimeout(hoverCloseTimer);
